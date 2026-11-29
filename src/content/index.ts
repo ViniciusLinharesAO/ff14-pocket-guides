@@ -107,7 +107,7 @@ export function search(query: string, limit = 30): SearchHit[] {
     for (const variant of duty.variants) {
       const nameScore = Math.max(
         matchScore(q, variant.name),
-        variant.shortName ? matchScore(q, variant.shortName) + 5 : 0,
+        variant.shortName && matchScore(q, variant.shortName) > 0 ? matchScore(q, variant.shortName) + 5 : 0,
       );
       if (nameScore > 0) hits.push({ kind: 'duty', duty, variant, score: nameScore + 20 });
       const guide = getGuide(duty.id, variant.difficulty);

@@ -53,6 +53,7 @@ export const en = {
   'catalog.bulkUnlock': 'Unlocked',
   'catalog.bulkLock': 'Locked',
   'catalog.filterText': 'Filter by name',
+  'catalog.more': 'Expansion, difficulty & level',
 
   'roulette.title': '{name} roulette',
   'roulette.note': 'Shows catalog entries in this roulette. Membership is from game data and pending maintainer review.',

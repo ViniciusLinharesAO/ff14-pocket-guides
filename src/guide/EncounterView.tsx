@@ -54,13 +54,19 @@ export function EncounterView({ encounter: enc, depth, role, strategy, autoplay,
   if (depth === 'summary' || enc.coverage.detailed === 'none' || !enc.phases?.length) {
     return (
       <>
-        {depth === 'detailed' && (
+        {(depth === 'detailed' || enc.coverage.summary === 'partial') && (
           <p className="notice notice-inline">
             <Icon name="info" size={15} />
-            {t('coverage.detailedMissing')}
+            <span>
+              {[
+                depth === 'detailed' ? t('coverage.detailedMissing') : null,
+                enc.coverage.summary === 'partial' ? t('coverage.partialEncounter') : null,
+              ]
+                .filter(Boolean)
+                .join(' ')}
+            </span>
           </p>
         )}
-        {partialNote(enc.coverage.summary)}
         <div className="mech-grid">{summaryMechanics(enc).map((m) => card(m))}</div>
       </>
     );

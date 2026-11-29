@@ -115,10 +115,11 @@ export function SearchBox({
                         {t(`type.${h.duty.type}`)} · {t('duty.level', { n: h.variant.level })}
                         {!hasGuide && <em className="hit-noguide"> · {t('search.noGuide')}</em>}
                       </>
-                    ) : h.kind === 'boss' ? (
-                      h.variant.name
                     ) : (
-                      `${h.encounter.name} · ${h.variant.name}`
+                      <>
+                        <DifficultyTag difficulty={h.variant.difficulty} />
+                        {h.kind === 'boss' ? h.variant.name : `${h.encounter.name} · ${h.variant.name}`}
+                      </>
                     )}
                   </span>
                 </span>

@@ -49,6 +49,7 @@ function CatalogView({
   };
 
   const active = Object.keys(paramsFromFilters(filters)).length > 0;
+  const advancedActive = !!(filters.expansion || filters.difficulty || filters.minLevel !== undefined || filters.maxLevel !== undefined);
 
   return (
     <div className="page catalog">
@@ -89,6 +90,11 @@ function CatalogView({
           </div>
         )}
 
+        <details className="more-filters" open={advancedActive || undefined}>
+          <summary>
+            <Icon name="chevron" size={14} />
+            {t('catalog.more')}
+          </summary>
         <div className="filter-row">
           <label className="select-wrap">
             <span className="filter-label">{t('catalog.expansion')}</span>
@@ -135,6 +141,7 @@ function CatalogView({
             />
           </label>
         </div>
+        </details>
 
         <div className="filter-row toggles">
           <label className="check">

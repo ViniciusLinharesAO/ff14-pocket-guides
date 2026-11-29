@@ -160,7 +160,6 @@
 }
 html {
   -webkit-text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--header-h) + 110px);
 }
 body {
   margin: 0;
@@ -1089,6 +1088,30 @@ select,
   height: 17px;
   accent-color: var(--accent);
 }
+.more-filters summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  color: var(--text-2);
+  font-size: 13.5px;
+  font-weight: 600;
+  list-style: none;
+}
+.more-filters summary::-webkit-details-marker {
+  display: none;
+}
+.more-filters[open] summary {
+  margin-bottom: 10px;
+}
+.more-filters[open] summary .icon {
+  transform: rotate(180deg);
+}
+.no-guide-label {
+  font-size: 12px;
+  color: var(--muted);
+  font-style: italic;
+}
 .results-bar {
   display: flex;
   align-items: center;
@@ -1138,19 +1161,25 @@ select,
   margin-top: 2px;
 }
 .review-banner {
-  display: flex;
-  gap: 8px;
-  align-items: flex-start;
   font-size: 12.5px;
   color: var(--muted);
-  padding: 7px 10px;
-  border-radius: 8px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  margin-bottom: 10px;
+  margin: -4px 0 10px;
+}
+.review-banner summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  list-style: none;
+}
+.review-banner summary::-webkit-details-marker {
+  display: none;
+}
+.review-banner p {
+  margin-top: 4px;
+  max-width: 70ch;
 }
 .review-banner .icon {
-  margin-top: 2px;
   color: var(--warn);
 }
 .review-banner strong {
@@ -1193,7 +1222,7 @@ select,
   top: var(--header-h);
   z-index: 20;
   margin: 0 -16px 14px;
-  padding: 8px 16px;
+  padding: 6px 16px;
   background: color-mix(in srgb, var(--bg) 92%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -1206,6 +1235,7 @@ select,
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
+  margin-bottom: 10px;
 }
 .controls .select-wrap select {
   height: 36px;
@@ -1293,6 +1323,9 @@ select,
   color: var(--muted);
   white-space: nowrap;
 }
+.encounter {
+  scroll-margin-top: calc(var(--header-h) + 58px);
+}
 .encounter + .encounter {
   margin-top: 36px;
   padding-top: 24px;
@@ -1366,7 +1399,7 @@ select,
   background: var(--surface);
   border: 1px solid var(--border);
   border-left: 4px solid var(--low);
-  scroll-margin-top: calc(var(--header-h) + 120px);
+  scroll-margin-top: calc(var(--header-h) + 70px);
 }
 .mech.has-diagram {
   grid-template-columns: minmax(0, 1fr) var(--diagram-size);
@@ -1629,6 +1662,7 @@ select,
   padding: 0 2px;
 }
 .diagram-caption.static {
+  grid-area: auto;
   min-height: 0;
   color: var(--muted);
 }
@@ -1999,15 +2033,17 @@ select,
   opacity: 0.15;
 }
 .crystal.is-breaking {
-  animation: fx-flash-crystal 0.6s;
+  stroke: #fff;
+  stroke-width: 0.9;
+  animation: crystal-pulse 0.9s ease-in-out infinite;
 }
-@keyframes fx-flash-crystal {
-  0% {
-    opacity: 1;
-    transform: scale(1.4);
-  }
+@keyframes crystal-pulse {
+  0%,
   100% {
-    opacity: 0.15;
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
   }
 }
 
@@ -2044,6 +2080,8 @@ select,
 }
 .phase-seq {
   display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 500px), 1fr));
+  align-items: start;
   gap: var(--gap);
   border-left: 2px solid var(--border);
   margin-left: 8px;
@@ -2051,6 +2089,7 @@ select,
 }
 .seq-note,
 .seq-repeat {
+  grid-column: 1 / -1;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -2195,7 +2234,8 @@ select,
 
 /* ───────────────────────── Responsive ───────────────────────── */
 @media (max-width: 1100px) {
-  .mech-grid {
+  .mech-grid,
+  .phase-seq {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -2223,14 +2263,7 @@ select,
     font-size: 15px;
   }
   .controls {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-    margin: 0 -12px;
-    padding: 0 12px;
-  }
-  .controls::-webkit-scrollbar {
-    display: none;
+    gap: 6px;
   }
   .seg-text {
     display: none;
@@ -2247,7 +2280,7 @@ select,
     grid-template-columns: minmax(0, 1fr);
   }
   .mech-diagram {
-    max-width: 340px;
+    max-width: 290px;
     width: 100%;
     justify-self: center;
   }

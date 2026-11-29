@@ -19,6 +19,7 @@ export function DutyRow({ row, showUnlock = true }: { row: CatalogRow; showUnloc
         <span className="duty-row-meta">
           <DifficultyTag difficulty={variant.difficulty} />
           <Meta items={dutyMeta(duty, variant)} />
+          {!guide && <span className="no-guide-label">{t('coverage.none')}</span>}
           {guide && (
             <span className="cov-detail" title={`${t('coverage.summary')} / ${t('coverage.detailed')}`}>
               {t('coverage.summary')} {cov.summary.covered}/{cov.summary.total}
@@ -29,7 +30,7 @@ export function DutyRow({ row, showUnlock = true }: { row: CatalogRow; showUnloc
         </span>
       </a>
       <span className="duty-row-side">
-        <CoverageBadge level={cov.level} compact />
+        {guide && <CoverageBadge level={cov.level} compact />}
         {showUnlock && <UnlockButton dutyKey={key} expansion={duty.expansion} name={variant.name} small />}
         <FavoriteButton dutyId={duty.id} small />
       </span>

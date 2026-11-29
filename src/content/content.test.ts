@@ -104,6 +104,10 @@ describe('search', () => {
     expect(search('sastasha')[0]?.duty.id).toBe('sastasha');
   });
 
+  it('does not match duties by short name unless it matches', () => {
+    expect(search('shack').every((h) => h.kind === 'mechanic')).toBe(true);
+  });
+
   it('ignores very short queries', () => {
     expect(search('a')).toEqual([]);
   });

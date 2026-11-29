@@ -27,24 +27,25 @@ function IntemperanceCrystals({ step, params }: OverlayProps) {
   const stacks = (params.stacks ?? {}) as Record<string, Element[]>;
   const breakSteps = (params.breakSteps ?? []) as number[];
   const direction = (params.direction ?? 'top-down') as 'top-down' | 'bottom-up';
-  const broken = breakSteps.filter((s) => step >= s).length;
   const s = 100 / 3;
   return (
     <g className="ov-crystals">
       {Object.entries(stacks).map(([key, els]) => {
         const [c, r] = key.split(',').map(Number) as [number, number];
-        const cx = -50 + s * c + s / 2;
+        // Crystals hang to the side of the square so player tokens never hide them.
+        const cx = -50 + s * c + s - 5;
         const cy = -50 + s * r + s / 2;
         return (
           <g key={key} transform={`translate(${cx} ${cy})`}>
             {els.map((el, i) => {
               const breakIndex = direction === 'top-down' ? i : els.length - 1 - i;
-              const isBroken = breakIndex < broken;
-              const isBreaking = breakIndex === broken - 1 && breakSteps[breakIndex] === step;
+              const at = breakSteps[breakIndex];
+              const isBroken = at !== undefined && at < step;
+              const isBreaking = at === step;
               return (
                 <path
                   key={i}
-                  transform={`translate(0 ${(i - 1) * 7.2})`}
+                  transform={`translate(0 ${(i - 1) * 8})`}
                   d="M 0 -3.2 L 2.6 0 L 0 3.2 L -2.6 0 Z"
                   className={`crystal crystal-${el}${isBroken ? ' is-broken' : ''}${isBreaking ? ' is-breaking' : ''}`}
                 />

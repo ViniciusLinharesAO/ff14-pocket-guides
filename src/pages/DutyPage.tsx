@@ -158,7 +158,6 @@ function GuideView({
     update((s) => ({ ...s, lastBoss: { ...s.lastBoss, [key]: enc.id } }));
     if (prefs.view === 'full') {
       document.getElementById(`enc-${enc.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      setActiveSection(enc.id);
       return;
     }
     navigate(href.duty(duty.id, variant.difficulty, enc.id), { replace: true });
@@ -180,23 +179,48 @@ function GuideView({
     el?.scrollIntoView({ block: 'center' });
   }, [mechanic, current.id]);
 
-  // Track visible section in full view.
+  // Track the section under the sticky nav in full view.
   useEffect(() => {
-    if (prefs.view !== 'full' || typeof IntersectionObserver === 'undefined') return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        const first = visible[0];
-        if (first) setActiveSection(first.target.id.replace(/^enc-/, ''));
-      },
-      { rootMargin: '-140px 0px -55% 0px' },
-    );
-    encounters.forEach((e) => {
-      const el = document.getElementById(`enc-${e.id}`);
-      if (el) io.observe(el);
-    });
-    return () => io.disconnect();
+    if (prefs.view !== 'full') return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const nav = document.querySelector('.sticky-bar');
+      const line = (nav?.getBoundingClientRect().bottom ?? 120) + 24;
+      let currentId = encounters[0]!.id;
+      for (const e of encounters) {
+        const el = document.getElementById(`enc-${e.id}`);
+        if (el && el.getBoundingClientRect().top <= line) currentId = e.id;
+      }
+      // At the very bottom, the last section is current even if short.
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        currentId = encounters[encounters.length - 1]!.id;
+      }
+      setActiveSection(currentId);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(raf);
+    };
   }, [prefs.view, encounters]);
+
+  // Keep the active chip visible inside the horizontally scrolling nav without moving the page.
+  const chipsRef = useRef<HTMLOListElement>(null);
+  const navActiveId = prefs.view === 'full' ? activeSection : current.id;
+  useEffect(() => {
+    const box = chipsRef.current;
+    const chip = box?.querySelector<HTMLElement>('.boss-chip.is-active');
+    if (!box || !chip) return;
+    const left = chip.offsetLeft - box.offsetLeft;
+    if (left < box.scrollLeft || left + chip.offsetWidth > box.scrollLeft + box.clientWidth) {
+      box.scrollTo({ left: Math.max(0, left - 24), behavior: 'smooth' });
+    }
+  }, [navActiveId]);
 
   // Keyboard: [ and ] switch encounters.
   useEffect(() => {
@@ -228,16 +252,16 @@ function GuideView({
   return (
     <>
       {guide.validation.status === 'pending-review' && (
-        <p className="review-banner" title={t('review.pendingBody')}>
-          <Icon name="info" size={14} />
-          <span>
-            <strong>{t('review.pending')}.</strong> {t('review.pendingBody')}
-          </span>
-        </p>
+        <details className="review-banner">
+          <summary>
+            <Icon name="info" size={14} />
+            <strong>{t('review.pending')}</strong>
+          </summary>
+          <p>{t('review.pendingBody')}</p>
+        </details>
       )}
 
-      <div className="sticky-bar">
-        <div className="controls" role="toolbar" aria-label={t('catalog.filter')}>
+      <div className="controls" role="toolbar" aria-label={t('catalog.filter')}>
           <DifficultyControl duty={duty} value={variant.difficulty} onChange={onDifficulty} />
           <Segmented
             label={t('controls.depth')}
@@ -298,9 +322,10 @@ function GuideView({
               </select>
             </label>
           )}
-        </div>
+      </div>
 
-        {encounters.length > 1 && (
+      {encounters.length > 1 && (
+        <div className="sticky-bar">
           <nav className="boss-nav" aria-label={t('duty.encounters')}>
             <button
               type="button"
@@ -311,7 +336,7 @@ function GuideView({
             >
               <Icon name="prev" size={16} />
             </button>
-            <ol className="boss-chips">
+            <ol className="boss-chips" ref={chipsRef}>
               {encounters.map((e, i) => (
                 <li key={e.id}>
                   <button
@@ -319,9 +344,6 @@ function GuideView({
                     className={`boss-chip${e.id === navActive ? ' is-active' : ''} cov-${e.coverage.summary}`}
                     aria-current={e.id === navActive ? 'true' : undefined}
                     onClick={() => select(e)}
-                    ref={(el) => {
-                      if (el && e.id === navActive) el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-                    }}
                   >
                     <span className="boss-num">{i + 1}</span>
                     <span className="boss-name">{e.name}</span>
@@ -340,10 +362,10 @@ function GuideView({
               <Icon name="next" size={16} />
             </button>
           </nav>
-        )}
-      </div>
+        </div>
+      )}
 
-      {strategy && guide.strategies && guide.strategies.length > 1 && (
+      {strategy && (
         <p className="strategy-note">
           <strong>{strategy.name}</strong>
           {strategy.convention && <span className="tag-convention">{t('controls.convention')}</span>}

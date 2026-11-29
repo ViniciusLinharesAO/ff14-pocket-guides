@@ -60,7 +60,12 @@ const blizzardIV: DiagramDef = {
     { kind: 'boss', id: 'boss', pos: [0, -36] },
     ...players(
       FULL_PARTY,
-      Object.fromEntries(FULL_PARTY.map((m, i) => [m.id, [[-18 + (i % 4) * 12, i < 4 ? -4 : 8], [-36, -12 + (i % 4) * 8], [24, -12 + (i % 4) * 8]]])),
+      Object.fromEntries(
+        FULL_PARTY.map((m, i) => {
+          const y = -21 + i * 6;
+          return [m.id, [[-18 + (i % 4) * 12, i < 4 ? -4 : 8], [-34 + (i % 2) * 5, y], [26 + (i % 2) * 3, y * 0.5]]];
+        }),
+      ),
     ),
   ],
   effects: [
