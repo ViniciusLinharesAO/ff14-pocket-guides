@@ -1,0 +1,42 @@
+# Agent instructions
+
+## Read before working
+
+This repository is FF14 Pocket Guides, an unofficial FFXIV visual companion. The maintainer approved the discovery documentation on 2026-11-29. Start with:
+
+- [README](README.md)
+- [Product specification](docs/product-spec.md)
+- [UX guidelines](docs/ux-guidelines.md)
+- [Architecture](docs/architecture.md)
+- [Content guidelines](docs/content-guidelines.md)
+- [Roadmap](docs/roadmap.md)
+
+These documents are the current source of truth. Distinguish approved requirements from proposed implementation details. If instructions conflict or the requested change materially alters scope, explain and ask the maintainer. Update relevant documentation when a new decision is approved.
+
+## Work authorization
+
+Planning documentation is approved; application implementation is a separate step requiring maintainer authorization. Do not start scaffolding, writing application code or generating guides solely because a discussion mentions them. Do not fill catalog gaps autonomously. Once authorized, work only within requested scope and report uncertainties, decisions and actual verification results.
+
+## Development rules
+
+- Optimize for glanceable UX while playing: action-first, visual, clean, responsive and expandable. Summary and one-boss view by default; dark theme default.
+- Keep difficulty, depth, role emphasis, density and strategy independent. Do not hide critical actions behind details or animation.
+- Use React/TypeScript static frontend direction, GitHub Pages/Actions, versioned content, browser-local persistence. No backend/auth/database/Cloudflare. Vite proposed; don't assume dependencies exist before inspecting repository.
+- Prefer declarative data and reusable diagram primitives, with custom exceptions when truly necessary. Dynamic diagrams auto-loop with pause/resume/restart/step controls; simple mechanics static.
+- English MVP; prepare PT-BR and localization. Canonical IDs independent of translations.
+- Basic tests only: unit/content validation, types, lint, build and manual UI checks. Do not introduce E2E, visual regression or Lighthouse CI without approval.
+- Avoid changing unrelated files or adding speculative abstractions/dependencies.
+
+## Guide authoring rules
+
+When asked to add a guide, follow [content guidelines](docs/content-guidelines.md). Inspect existing model/templates first. Research and cite verifiable sources; never invent mechanics, names, markers, timings, roles or patch versions. Flag uncertainty. Verify the difficulty/strategy and consistency of diagrams, not just prose.
+
+Publish incrementally by boss and depth with explicit coverage status. Human approval is required for guides before publication. Do not silently publish an unreviewed AI draft. Treat maintainer-approved contribution workflows as authoritative; external contributions may be submitted through issues/PRs but require maintainer approval.
+
+## Reporting
+
+State what changed, which files, actual checks performed, unresolved problems and assumptions. Do not claim implementation, testing, review or deployment that has not occurred. Respect third-party rights; MIT does not authorize use of Square Enix materials.
+
+## Current status
+
+Documentation-only discovery baseline. The initial representative duty set and near-term progression-based content priority are in the roadmap. Do not assume the application or content schema already exists.
