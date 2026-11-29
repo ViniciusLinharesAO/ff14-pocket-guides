@@ -1,0 +1,427 @@
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { getDuty, getGuide, getVariant, guideCoverage, variantKey } from '../content';
+import { strategyFor } from '../content/resolve';
+import type { Difficulty, Duty, DutyVariant, Encounter, Guide } from '../content/types';
+import { EncounterView } from '../guide/EncounterView';
+import { t } from '../i18n';
+import { href, navigate } from '../router';
+import { pushRecent, setPref, update, useStore } from '../state/store';
+import { useAutoplay } from '../state/useAutoplay';
+import { CoverageBadge, DifficultyTag, Meta, RoleIcon, Segmented, dutyMeta } from '../ui/bits';
+import { Icon } from '../ui/Icon';
+import { FavoriteButton, UnlockButton } from '../ui/Toggles';
+import { NotFound } from './NotFound';
+
+export function DutyPage({
+  id,
+  difficulty,
+  encounter,
+  mechanic,
+}: {
+  id: string;
+  difficulty?: string;
+  encounter?: string;
+  mechanic?: string;
+}) {
+  const duty = getDuty(id);
+  if (!duty) return <NotFound title={t('duty.notFound')} />;
+  const variant = getVariant(duty, difficulty);
+  return (
+    <DutyView key={variantKey(duty.id, variant.difficulty)} duty={duty} variant={variant} encounterId={encounter} mechanic={mechanic} />
+  );
+}
+
+function DutyView({
+  duty,
+  variant,
+  encounterId,
+  mechanic,
+}: {
+  duty: Duty;
+  variant: DutyVariant;
+  encounterId?: string;
+  mechanic?: string;
+}) {
+  const guide = getGuide(duty.id, variant.difficulty);
+  const key = variantKey(duty.id, variant.difficulty);
+
+  useEffect(() => {
+    update((s) => pushRecent(s, duty.id, variant.difficulty));
+  }, [duty.id, variant.difficulty]);
+
+  const setDifficulty = (d: Difficulty) => navigate(href.duty(duty.id, d), { replace: true });
+
+  return (
+    <div className="duty">
+      <header className="duty-head">
+        <a className="back-link" href={href.home()}>
+          <Icon name="back" size={16} />
+          {t('nav.back')}
+        </a>
+        <div className="duty-title-row">
+          <h1 className="duty-title">
+            {variant.name}
+          </h1>
+          <div className="duty-actions">
+            <FavoriteButton dutyId={duty.id} />
+            <UnlockButton dutyKey={key} expansion={duty.expansion} name={variant.name} />
+          </div>
+        </div>
+        <div className="duty-meta">
+          <DifficultyTag difficulty={variant.difficulty} />
+          <Meta
+            items={[
+              ...dutyMeta(duty, variant),
+              ...(variant.itemLevel ? [t('duty.ilvl', { n: variant.itemLevel })] : []),
+              t('duty.players', { n: variant.partySize }),
+              t('duty.patch', { v: variant.patch }),
+            ]}
+          />
+          <CoverageBadge level={guideCoverage(guide).level} />
+        </div>
+      </header>
+
+      {guide ? (
+        <GuideView guide={guide} duty={duty} variant={variant} encounterId={encounterId} mechanic={mechanic} onDifficulty={setDifficulty} />
+      ) : (
+        <>
+          {duty.variants.length > 1 && (
+            <div className="controls">
+              <DifficultyControl duty={duty} value={variant.difficulty} onChange={setDifficulty} />
+            </div>
+          )}
+          <div className="notice notice-empty">
+            <Icon name="book" size={22} />
+            <div>
+              <strong>{t('duty.noGuideTitle')}</strong>
+              <p>{t('duty.noGuideBody')}</p>
+            </div>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+function DifficultyControl({ duty, value, onChange }: { duty: Duty; value: Difficulty; onChange: (d: Difficulty) => void }) {
+  if (duty.variants.length < 2) return null;
+  return (
+    <Segmented
+      label={t('controls.difficulty')}
+      value={value}
+      size="sm"
+      options={duty.variants.map((v) => ({
+        value: v.difficulty,
+        label: (
+          <>
+            {t(`difficulty.${v.difficulty}`)}
+            {!getGuide(duty.id, v.difficulty) && <span className="no-guide-dot" aria-hidden />}
+          </>
+        ),
+        title: getGuide(duty.id, v.difficulty) ? v.name : `${v.name} — ${t('coverage.none')}`,
+      }))}
+      onChange={onChange}
+    />
+  );
+}
+
+function GuideView({
+  guide,
+  duty,
+  variant,
+  encounterId,
+  mechanic,
+  onDifficulty,
+}: {
+  guide: Guide;
+  duty: Duty;
+  variant: DutyVariant;
+  encounterId?: string;
+  mechanic?: string;
+  onDifficulty: (d: Difficulty) => void;
+}) {
+  const key = variantKey(duty.id, variant.difficulty);
+  const prefs = useStore((s) => s.prefs);
+  const lastBoss = useStore((s) => s.lastBoss[key]);
+  const chosenStrategy = useStore((s) => s.strategy[key]);
+  const autoplay = useAutoplay();
+  const strategy = strategyFor(guide, chosenStrategy);
+  const encounters = guide.encounters;
+  const current =
+    encounters.find((e) => e.id === encounterId) ?? encounters.find((e) => e.id === lastBoss) ?? encounters[0]!;
+  const index = encounters.indexOf(current);
+  const compact = prefs.density === 'compact';
+  const contentRef = useRef<HTMLDivElement>(null);
+  const [activeSection, setActiveSection] = useState(current.id);
+
+  const select = (enc: Encounter, scroll = true) => {
+    update((s) => ({ ...s, lastBoss: { ...s.lastBoss, [key]: enc.id } }));
+    if (prefs.view === 'full') {
+      document.getElementById(`enc-${enc.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setActiveSection(enc.id);
+      return;
+    }
+    navigate(href.duty(duty.id, variant.difficulty, enc.id), { replace: true });
+    if (scroll) {
+      const top = contentRef.current?.getBoundingClientRect().top;
+      if (top !== undefined && top < 0) contentRef.current?.scrollIntoView({ block: 'start' });
+    }
+  };
+
+  // Remember which boss was open.
+  useEffect(() => {
+    if (prefs.view === 'single') update((s) => (s.lastBoss[key] === current.id ? s : { ...s, lastBoss: { ...s.lastBoss, [key]: current.id } }));
+  }, [current.id, key, prefs.view]);
+
+  // Jump to a mechanic from search.
+  useLayoutEffect(() => {
+    if (!mechanic) return;
+    const el = document.getElementById(`m-${mechanic}`);
+    el?.scrollIntoView({ block: 'center' });
+  }, [mechanic, current.id]);
+
+  // Track visible section in full view.
+  useEffect(() => {
+    if (prefs.view !== 'full' || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        const first = visible[0];
+        if (first) setActiveSection(first.target.id.replace(/^enc-/, ''));
+      },
+      { rootMargin: '-140px 0px -55% 0px' },
+    );
+    encounters.forEach((e) => {
+      const el = document.getElementById(`enc-${e.id}`);
+      if (el) io.observe(el);
+    });
+    return () => io.disconnect();
+  }, [prefs.view, encounters]);
+
+  // Keyboard: [ and ] switch encounters.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      const i = prefs.view === 'full' ? encounters.findIndex((x) => x.id === activeSection) : index;
+      if (e.key === ']' && i < encounters.length - 1) select(encounters[i + 1]!);
+      if (e.key === '[' && i > 0) select(encounters[i - 1]!);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+
+  const navActive = prefs.view === 'full' ? activeSection : current.id;
+  const navIndex = encounters.findIndex((e) => e.id === navActive);
+
+  const view = (enc: Encounter) => (
+    <EncounterView
+      encounter={enc}
+      depth={prefs.depth}
+      role={prefs.role}
+      strategy={strategy?.id}
+      autoplay={autoplay}
+      compact={compact}
+      highlight={mechanic}
+    />
+  );
+
+  return (
+    <>
+      {guide.validation.status === 'pending-review' && (
+        <p className="review-banner" title={t('review.pendingBody')}>
+          <Icon name="info" size={14} />
+          <span>
+            <strong>{t('review.pending')}.</strong> {t('review.pendingBody')}
+          </span>
+        </p>
+      )}
+
+      <div className="sticky-bar">
+        <div className="controls" role="toolbar" aria-label={t('catalog.filter')}>
+          <DifficultyControl duty={duty} value={variant.difficulty} onChange={onDifficulty} />
+          <Segmented
+            label={t('controls.depth')}
+            value={prefs.depth}
+            size="sm"
+            options={[
+              { value: 'summary', label: t('controls.summary') },
+              { value: 'detailed', label: t('controls.detailed') },
+            ]}
+            onChange={(v) => setPref('depth', v)}
+          />
+          <Segmented
+            label={t('controls.role')}
+            value={prefs.role ?? 'all'}
+            size="sm"
+            options={[
+              { value: 'all', label: t('controls.roleAll') },
+              ...(['tank', 'healer', 'dps'] as const).map((r) => ({
+                value: r,
+                label: (
+                  <>
+                    <RoleIcon role={r} size={14} />
+                    <span className="seg-text">{t(`role.${r}`)}</span>
+                  </>
+                ),
+                title: t(`role.${r}`),
+              })),
+            ]}
+            onChange={(v) => setPref('role', v === 'all' ? null : v)}
+          />
+          {encounters.length > 1 && (
+            <Segmented
+              label={t('controls.view')}
+              value={prefs.view}
+              size="sm"
+              options={[
+                { value: 'single', label: <Icon name="single" size={15} />, title: t('controls.single') },
+                { value: 'full', label: <Icon name="list" size={15} />, title: t('controls.full') },
+              ]}
+              onChange={(v) => setPref('view', v)}
+            />
+          )}
+          {guide.strategies && guide.strategies.length > 1 && (
+            <label className="select-wrap">
+              <span className="sr-only">{t('controls.strategy')}</span>
+              <select
+                value={strategy?.id}
+                onChange={(e) => {
+                  const value = e.target.value;
+                  update((s) => ({ ...s, strategy: { ...s.strategy, [key]: value } }));
+                }}
+              >
+                {guide.strategies.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+        </div>
+
+        {encounters.length > 1 && (
+          <nav className="boss-nav" aria-label={t('duty.encounters')}>
+            <button
+              type="button"
+              className="icon-btn sm"
+              disabled={navIndex <= 0}
+              onClick={() => select(encounters[navIndex - 1]!)}
+              aria-label={t('duty.prevBoss')}
+            >
+              <Icon name="prev" size={16} />
+            </button>
+            <ol className="boss-chips">
+              {encounters.map((e, i) => (
+                <li key={e.id}>
+                  <button
+                    type="button"
+                    className={`boss-chip${e.id === navActive ? ' is-active' : ''} cov-${e.coverage.summary}`}
+                    aria-current={e.id === navActive ? 'true' : undefined}
+                    onClick={() => select(e)}
+                    ref={(el) => {
+                      if (el && e.id === navActive) el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+                    }}
+                  >
+                    <span className="boss-num">{i + 1}</span>
+                    <span className="boss-name">{e.name}</span>
+                    {e.coverage.summary === 'none' && <span className="sr-only"> ({t('coverage.notCovered')})</span>}
+                  </button>
+                </li>
+              ))}
+            </ol>
+            <button
+              type="button"
+              className="icon-btn sm"
+              disabled={navIndex >= encounters.length - 1}
+              onClick={() => select(encounters[navIndex + 1]!)}
+              aria-label={t('duty.nextBoss')}
+            >
+              <Icon name="next" size={16} />
+            </button>
+          </nav>
+        )}
+      </div>
+
+      {strategy && guide.strategies && guide.strategies.length > 1 && (
+        <p className="strategy-note">
+          <strong>{strategy.name}</strong>
+          {strategy.convention && <span className="tag-convention">{t('controls.convention')}</span>}
+          <span>{strategy.description}</span>
+        </p>
+      )}
+
+      <div ref={contentRef} className="encounters">
+        {(prefs.view === 'full' ? encounters : [current]).map((enc) => (
+          <section key={enc.id} id={`enc-${enc.id}`} className="encounter" aria-labelledby={`enc-title-${enc.id}`}>
+            <header className="encounter-head">
+              <h2 id={`enc-title-${enc.id}`}>
+                {encounters.length > 1 && <span className="enc-num">{encounters.indexOf(enc) + 1}</span>}
+                {enc.name}
+              </h2>
+              {enc.subtitle && <span className="enc-sub">{enc.subtitle}</span>}
+              <span className="enc-cov">
+                <span className={`cov-mini cov-${enc.coverage.summary}`}>{t('coverage.summary')}</span>
+                <span className={`cov-mini cov-${enc.coverage.detailed}`}>{t('coverage.detailed')}</span>
+              </span>
+            </header>
+            {enc.overview && <p className="encounter-overview">{enc.overview}</p>}
+            {view(enc)}
+          </section>
+        ))}
+      </div>
+
+      {prefs.view === 'single' && encounters.length > 1 && (
+        <div className="pager">
+          {index > 0 ? (
+            <button type="button" className="pager-btn" onClick={() => select(encounters[index - 1]!)}>
+              <Icon name="prev" size={16} />
+              <span>
+                <small>{t('duty.prevBoss')}</small>
+                {encounters[index - 1]!.name}
+              </span>
+            </button>
+          ) : (
+            <span />
+          )}
+          {index < encounters.length - 1 && (
+            <button type="button" className="pager-btn next" onClick={() => select(encounters[index + 1]!)}>
+              <span>
+                <small>{t('duty.nextBoss')}</small>
+                {encounters[index + 1]!.name}
+              </span>
+              <Icon name="next" size={16} />
+            </button>
+          )}
+        </div>
+      )}
+
+      <details className="sources">
+        <summary>
+          <Icon name="link" size={15} />
+          {t('duty.sources')}
+        </summary>
+        <ul className="validation">
+          <li>{t('duty.researched', { date: guide.validation.researchedOn })}</li>
+          <li>
+            {guide.validation.patchVerified
+              ? t('duty.patchVerified', { v: guide.validation.patchVerified })
+              : t('duty.patchUnknown')}
+          </li>
+          <li>{guide.validation.status === 'pending-review' ? t('review.pending') : t('review.approved')}</li>
+          {guide.validation.notes && <li>{guide.validation.notes}</li>}
+        </ul>
+        <ul className="source-list">
+          {guide.sources.map((s) => (
+            <li key={s.url}>
+              <a href={s.url} target="_blank" rel="noreferrer noopener">
+                {s.title}
+              </a>
+              <span>{s.supports}</span>
+            </li>
+          ))}
+        </ul>
+      </details>
+    </>
+  );
+}

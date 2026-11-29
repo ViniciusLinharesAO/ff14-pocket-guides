@@ -1,0 +1,102 @@
+import type { ReactNode } from 'react';
+import type { CoverageLevel, Duty, DutyVariant, MechanicCategory, Role, Severity } from '../content/types';
+import { expansions } from '../content';
+import { t } from '../i18n';
+import { Icon } from './Icon';
+import { RoleGlyph } from '../diagram/ArenaSvg';
+
+export function Segmented<T extends string>({
+  label,
+  value,
+  options,
+  onChange,
+  size = 'md',
+}: {
+  label: string;
+  value: T;
+  options: { value: T; label: ReactNode; title?: string }[];
+  onChange: (v: T) => void;
+  size?: 'sm' | 'md';
+}) {
+  return (
+    <div className={`segmented ${size}`} role="radiogroup" aria-label={label}>
+      {options.map((o) => (
+        <button
+          key={o.value}
+          type="button"
+          role="radio"
+          aria-checked={o.value === value}
+          title={o.title}
+          className={o.value === value ? 'is-active' : undefined}
+          onClick={() => onChange(o.value)}
+        >
+          {o.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function CoverageBadge({ level, compact }: { level: CoverageLevel; compact?: boolean }) {
+  const text = t(`coverage.${level}`);
+  return (
+    <span className={`badge cov cov-${level}`} title={text}>
+      <span className="cov-pip" aria-hidden />
+      {compact ? <span className="sr-only">{text}</span> : text}
+    </span>
+  );
+}
+
+export function SeverityPill({ severity }: { severity: Severity }) {
+  return (
+    <span className={`sev sev-${severity}`}>
+      {severity === 'lethal' && <Icon name="alert" size={12} />}
+      {t(`severity.${severity}`)}
+    </span>
+  );
+}
+
+export function CategoryTags({ categories, iconsOnly }: { categories: MechanicCategory[]; iconsOnly?: boolean }) {
+  return (
+    <span className="cats">
+      {categories.map((c) => (
+        <span key={c} className="cat" title={t(`cat.${c}`)}>
+          <Icon name={c} size={14} />
+          {iconsOnly ? <span className="sr-only">{t(`cat.${c}`)}</span> : <span className="cat-label">{t(`cat.${c}`)}</span>}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+export function RoleIcon({ role, size = 16 }: { role: Role; size?: number }) {
+  return (
+    <svg className={`role-icon role-${role}`} width={size} height={size} viewBox="-5 -5 10 10" aria-hidden>
+      <RoleGlyph role={role} />
+    </svg>
+  );
+}
+
+export function dutyMeta(duty: Duty, variant: DutyVariant) {
+  const exp = expansions.find((e) => e.id === duty.expansion);
+  return [
+    t(`type.${duty.type}`),
+    t('duty.level', { n: variant.level }),
+    exp?.short,
+  ].filter(Boolean) as string[];
+}
+
+export function Meta({ items }: { items: string[] }) {
+  return (
+    <span className="meta">
+      {items.map((m, i) => (
+        <span key={i}>{m}</span>
+      ))}
+    </span>
+  );
+}
+
+export function DifficultyTag({ difficulty }: { difficulty: DutyVariant['difficulty'] }) {
+  if (difficulty === 'normal') return null;
+  return <span className={`diff diff-${difficulty}`}>{t(`difficulty.${difficulty}`)}</span>;
+}

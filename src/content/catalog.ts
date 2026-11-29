@@ -1,0 +1,208 @@
+import type { Duty, Expansion, Roulette } from './types';
+
+/**
+ * Catalog of duties, independent of guide availability.
+ *
+ * MVP scope: the five representative duties plus a small set of related
+ * catalog-only entries used to exercise search, filters, roulette browsing and
+ * "no guide yet" states. Facts were checked against the community wiki pages
+ * cited in each guide (accessed 2026-11-29). Roulette memberships for Leveling,
+ * Main Scenario, Alliance Raids and Normal Raids were confirmed from summary
+ * extracts of the Duty Roulette page and are flagged for maintainer review.
+ */
+
+export const expansions: { id: Expansion; name: string; short: string }[] = [
+  { id: 'arr', name: 'A Realm Reborn', short: 'ARR' },
+  { id: 'hw', name: 'Heavensward', short: 'HW' },
+  { id: 'sb', name: 'Stormblood', short: 'SB' },
+  { id: 'shb', name: 'Shadowbringers', short: 'ShB' },
+  { id: 'ew', name: 'Endwalker', short: 'EW' },
+  { id: 'dt', name: 'Dawntrail', short: 'DT' },
+];
+
+export const roulettes: Roulette[] = [
+  { id: 'leveling', name: 'Leveling', description: 'Dungeons below the level cap.' },
+  { id: 'high-level-dungeons', name: 'High-level Dungeons', description: 'Level 50, 60, 70, 80 and 90 dungeons.' },
+  { id: 'main-scenario', name: 'Main Scenario', description: 'Castrum Meridianum, The Praetorium, The Porta Decumana.' },
+  { id: 'trials', name: 'Trials', description: 'Normal-difficulty trials you have unlocked.' },
+  { id: 'alliance-raids', name: 'Alliance Raids', description: '24-player raids.' },
+  { id: 'normal-raids', name: 'Normal Raids', description: '8-player normal raid tiers.' },
+];
+
+const dungeon = (
+  id: string,
+  name: string,
+  level: number,
+  roulettes: Duty['variants'][number]['roulettes'],
+  patch = '2.0',
+): Duty => ({
+  id,
+  type: 'dungeon',
+  expansion: 'arr',
+  variants: [{ difficulty: 'normal', name, level, partySize: 4, patch, roulettes }],
+});
+
+export const duties: Duty[] = [
+  // ── A Realm Reborn dungeons (Leveling) ──
+  dungeon('sastasha', 'Sastasha', 15, ['leveling']),
+  dungeon('tam-tara-deepcroft', 'The Tam-Tara Deepcroft', 16, ['leveling']),
+  dungeon('copperbell-mines', 'Copperbell Mines', 17, ['leveling']),
+  dungeon('halatali', 'Halatali', 20, ['leveling']),
+  dungeon('toto-rak', 'The Thousand Maws of Toto-Rak', 24, ['leveling']),
+  dungeon('haukke-manor', 'Haukke Manor', 28, ['leveling']),
+  dungeon('brayflox', "Brayflox's Longstop", 32, ['leveling']),
+  dungeon('qarn', 'The Sunken Temple of Qarn', 35, ['leveling']),
+  dungeon('cutters-cry', "Cutter's Cry", 38, ['leveling']),
+  dungeon('stone-vigil', 'The Stone Vigil', 41, ['leveling']),
+  dungeon('dzemael-darkhold', 'Dzemael Darkhold', 44, ['leveling']),
+  {
+    id: 'aurum-vale',
+    type: 'dungeon',
+    expansion: 'arr',
+    variants: [
+      { difficulty: 'normal', name: 'The Aurum Vale', level: 47, partySize: 4, patch: '2.0', roulettes: ['leveling'] },
+    ],
+  },
+  // ── Level 50 dungeons ──
+  dungeon('wanderers-palace', "The Wanderer's Palace", 50, ['high-level-dungeons']),
+  dungeon('amdapor-keep', 'Amdapor Keep', 50, ['high-level-dungeons']),
+  dungeon('castrum-meridianum', 'Castrum Meridianum', 50, ['main-scenario']),
+  dungeon('praetorium', 'The Praetorium', 50, ['main-scenario']),
+
+  // ── Trials ──
+  ...(
+    [
+      ['bowl-of-embers', 'The Bowl of Embers', 20],
+      ['navel', 'The Navel', 34],
+      ['howling-eye', 'The Howling Eye', 44],
+    ] as const
+  ).map(
+    ([id, name, level]): Duty => ({
+      id,
+      type: 'trial',
+      expansion: 'arr',
+      variants: [{ difficulty: 'normal', name, level, partySize: 8, patch: '2.0', roulettes: ['trials'] }],
+    }),
+  ),
+  {
+    id: 'porta-decumana',
+    type: 'trial',
+    expansion: 'arr',
+    variants: [
+      { difficulty: 'normal', name: 'The Porta Decumana', level: 50, partySize: 8, patch: '2.0', roulettes: ['main-scenario'] },
+    ],
+  },
+  {
+    id: 'dancing-plague',
+    type: 'trial',
+    expansion: 'shb',
+    variants: [
+      { difficulty: 'normal', name: 'The Dancing Plague', level: 73, partySize: 8, patch: '5.0', roulettes: ['trials'] },
+      {
+        difficulty: 'extreme',
+        name: 'The Dancing Plague (Extreme)',
+        shortName: 'Titania EX',
+        level: 80,
+        itemLevel: 430,
+        partySize: 8,
+        patch: '5.0',
+        roulettes: [],
+      },
+    ],
+  },
+  {
+    id: 'crown-of-the-immaculate',
+    type: 'trial',
+    expansion: 'shb',
+    variants: [
+      { difficulty: 'normal', name: 'The Crown of the Immaculate', level: 79, partySize: 8, patch: '5.0', roulettes: ['trials'] },
+    ],
+  },
+  {
+    id: 'dying-gasp',
+    type: 'trial',
+    expansion: 'shb',
+    variants: [{ difficulty: 'normal', name: 'The Dying Gasp', level: 80, partySize: 8, patch: '5.0', roulettes: ['trials'] }],
+  },
+
+  // ── Alliance raids ──
+  {
+    id: 'void-ark',
+    type: 'alliance-raid',
+    expansion: 'hw',
+    variants: [{ difficulty: 'normal', name: 'The Void Ark', level: 60, partySize: 24, patch: '3.1', roulettes: ['alliance-raids'] }],
+  },
+  {
+    id: 'weeping-city',
+    type: 'alliance-raid',
+    expansion: 'hw',
+    variants: [
+      { difficulty: 'normal', name: 'The Weeping City of Mhach', level: 60, partySize: 24, patch: '3.3', roulettes: ['alliance-raids'] },
+    ],
+  },
+  {
+    id: 'dun-scaith',
+    type: 'alliance-raid',
+    expansion: 'hw',
+    variants: [
+      { difficulty: 'normal', name: 'Dun Scaith', level: 60, itemLevel: 235, partySize: 24, patch: '3.5', roulettes: ['alliance-raids'] },
+    ],
+  },
+
+  // ── Normal raids (Pandæmonium: Asphodelos) ──
+  ...(
+    [
+      ['asphodelos-1', 'First', 'P1', 565, 570],
+      ['asphodelos-2', 'Second', 'P2', undefined, undefined],
+      ['asphodelos-3', 'Third', 'P3', undefined, undefined],
+      ['asphodelos-4', 'Fourth', 'P4', undefined, undefined],
+    ] as const
+  ).map(
+    ([id, ordinal, short, ilN, ilS]): Duty => ({
+      id,
+      type: 'normal-raid',
+      expansion: 'ew',
+      variants: [
+        {
+          difficulty: 'normal',
+          name: `Asphodelos: The ${ordinal} Circle`,
+          shortName: `${short}N`,
+          level: 90,
+          itemLevel: ilN,
+          partySize: 8,
+          patch: '6.01',
+          roulettes: ['normal-raids'],
+        },
+        {
+          difficulty: 'savage',
+          name: `Asphodelos: The ${ordinal} Circle (Savage)`,
+          shortName: `${short}S`,
+          level: 90,
+          itemLevel: ilS,
+          partySize: 8,
+          patch: '6.05',
+          roulettes: [],
+        },
+      ],
+    }),
+  ),
+
+  // ── Ultimate ──
+  ...(
+    [
+      ['ucob', 'The Unending Coil of Bahamut (Ultimate)', 'UCoB', 70, 'sb', '4.11', undefined],
+      ['uwu', "The Weapon's Refrain (Ultimate)", 'UWU', 70, 'sb', '4.31', 375],
+      ['tea', 'The Epic of Alexander (Ultimate)', 'TEA', 80, 'shb', '5.11', undefined],
+      ['dsr', "Dragonsong's Reprise (Ultimate)", 'DSR', 90, 'ew', '6.11', undefined],
+      ['top', 'The Omega Protocol (Ultimate)', 'TOP', 90, 'ew', '6.31', undefined],
+      ['fru', 'Futures Rewritten (Ultimate)', 'FRU', 100, 'dt', '7.11', undefined],
+    ] as const
+  ).map(
+    ([id, name, shortName, level, expansion, patch, itemLevel]): Duty => ({
+      id,
+      type: 'ultimate',
+      expansion,
+      variants: [{ difficulty: 'ultimate', name, shortName, level, itemLevel, partySize: 8, patch, roulettes: [] }],
+    }),
+  ),
+];

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Glanceable, visual FFXIV duty guides for quick consultation during dungeons, trials and raids." />
+    <meta name="theme-color" content="#0d111b" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>FF14 Pocket Guides</title>
+    <script>
+      // Apply stored theme before first paint to avoid a flash.
+      try {
+        var s = JSON.parse(localStorage.getItem('ff14-pocket-guides/v1') || 'null');
+        if (s && s.prefs) {
+          document.documentElement.dataset.theme = s.prefs.theme || 'dark';
+          document.documentElement.dataset.density = s.prefs.density || 'comfortable';
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
