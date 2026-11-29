@@ -106,11 +106,17 @@ const p1nIntemperance: DiagramDef = {
   ],
   entities: [
     { kind: 'boss', id: 'boss', pos: [0, 0], size: 5 },
+    // Debuffs are random: one representative group of four per colour.
+    // Group A (red) starts on the ice corner, group B (blue) on the fire corner.
     ...players(FULL_PARTY, {
-      t1: [[-6, -6], [-33, -33], [-33, 33]],
-      d1: [[6, -6], [-28, -36], [-28, 36]],
-      h1: [[-6, 6], [33, 33], [33, -33]],
-      d2: [[6, 6], [28, 36], [28, -36]],
+      t1: [[-11, -11], [-39, -39], [-39, 39]],
+      d1: [[0, -13], [-27, -39], [-27, 39]],
+      h2: [[-13, 0], [-39, -27], [-39, 27]],
+      d3: [[-11, 11], [-27, -27], [-27, 27]],
+      h1: [[11, 11], [39, 39], [39, -39]],
+      d2: [[0, 13], [27, 39], [27, -39]],
+      t2: [[11, -11], [39, 27], [39, -27]],
+      d4: [[13, 0], [27, 27], [27, -27]],
     }),
   ],
   effects: [

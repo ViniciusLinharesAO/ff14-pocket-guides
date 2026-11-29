@@ -78,18 +78,24 @@ const mustardLines: DiagramDef = {
   ],
   entities: [
     { kind: 'add', id: 'mustard', pos: [0, -32], label: 'Mustardseed', size: 4 },
+    // Gaps between lines are centred on x = -20, 0, 20 and outside |x| > 33.
     ...players(FULL_PARTY, {
-      h1: [[-8, 10], [-12, 8]],
-      d1: [[6, 6], [0, 8]],
-      d2: [[14, 14], [12, 8]],
-      d3: [[-4, 20], [0, 22]],
+      t1: [[-12, -2], [-20, 0]],
+      t2: [[12, -2], [20, 0]],
+      h1: [[-28, 14], [-20, 16]],
+      h2: [[28, 14], [20, 16]],
+      d1: [[-6, 10], [0, 4]],
+      d2: [[8, 22], [0, 18]],
+      d3: [[-30, 4], [-41, 8]],
+      d4: [[30, 4], [41, 8]],
     }),
   ],
-  effects: [-18, -6, 6, 18].map(
-    (x): Effect => ({ kind: 'line', from: [x, -40], dir: 180, width: 7, length: 90, resolve: 1 }),
+  effects: [-30, -10, 10, 30].map(
+    (x): Effect => ({ kind: 'line', from: [x, -40], dir: 180, width: 6, length: 90, resolve: 1 }),
   ),
   alt: 'Mustardseed telegraphs several parallel line AoEs across the arena. Players stand in the gaps between them.',
   keyStep: 1,
+  note: 'Line count and spacing illustrative',
   // Lines are illustrative: count and spacing not documented.
 };
 

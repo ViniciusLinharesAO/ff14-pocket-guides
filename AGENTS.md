@@ -34,6 +34,8 @@ Planning documentation is approved; application implementation is a separate ste
 
 When asked to add a guide, follow [content guidelines](docs/content-guidelines.md). Inspect existing model/templates first. Research and cite verifiable sources; never invent mechanics, names, markers, timings, roles or patch versions. Flag uncertainty. Verify the difficulty/strategy and consistency of diagrams, not just prose.
 
+**Mandatory:** before creating, editing or reviewing any guide content (`src/content/guides/`) or diagram code (`src/diagram/`), read and follow the `mechanic-diagrams` skill in [.agents/skills/mechanic-diagrams/SKILL.md](.agents/skills/mechanic-diagrams/SKILL.md), even when the task does not mention diagrams. It defines how every mechanic is drawn and animated, including drawing the full party (4 or 8 tokens) in every diagram.
+
 Publish incrementally by boss and depth with explicit coverage status. Human approval is required for guides before publication. Do not silently publish an unreviewed AI draft. Treat maintainer-approved contribution workflows as authoritative; external contributions may be submitted through issues/PRs but require maintainer approval.
 
 ## Reporting

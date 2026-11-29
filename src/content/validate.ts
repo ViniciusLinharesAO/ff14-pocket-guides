@@ -42,6 +42,7 @@ export function validateContent(duties: Duty[], roulettes: Roulette[], guides: G
     for (const s of g.sources) if (!/^https:\/\//.test(s.url)) err(where, `source must be https: ${s.url}`);
     if (g.validation.status === 'approved' && !g.validation.reviewedBy) err(where, 'approved guides need reviewedBy');
 
+    const partySize = duty?.variants.find((v) => v.difficulty === g.difficulty)?.partySize;
     const strategyIds = new Set((g.strategies ?? []).map((s) => s.id));
     if (g.defaultStrategy && !strategyIds.has(g.defaultStrategy)) err(where, `unknown default strategy ${g.defaultStrategy}`);
 
@@ -65,9 +66,9 @@ export function validateContent(duties: Duty[], roulettes: Roulette[], guides: G
         for (const sid of Object.keys(m.strategies ?? {})) {
           if (!strategyIds.has(sid)) err(mw, `override for unknown strategy ${sid}`);
         }
-        if (m.diagram) for (const p of validateDiagram(m.diagram)) err(mw, `diagram: ${p}`);
+        if (m.diagram) for (const p of validateDiagram(m.diagram, partySize)) err(mw, `diagram: ${p}`);
         for (const o of Object.values(m.strategies ?? {})) {
-          if (o.diagram) for (const p of validateDiagram(o.diagram)) err(mw, `strategy diagram: ${p}`);
+          if (o.diagram) for (const p of validateDiagram(o.diagram, partySize)) err(mw, `strategy diagram: ${p}`);
         }
       }
 
@@ -92,9 +93,32 @@ function perStepLength<T>(v: PerStep<T> | undefined, vec = false): number {
   return Array.isArray(v) ? v.length : 1;
 }
 
-export function validateDiagram(d: DiagramDef): string[] {
+/**
+ * Player tokens every diagram must draw: the duty's full composition, so no
+ * diagram shows a lone token. Alliance raids draw one 8-player party.
+ */
+export function expectedParty(partySize: 4 | 8 | 24): string[] {
+  return partySize === 4 ? ['T1', 'H1', 'D1', 'D2'] : ['T1', 'T2', 'H1', 'H2', 'D1', 'D2', 'D3', 'D4'];
+}
+
+const ROLE_OF: Record<string, string> = { T: 'tank', H: 'healer', D: 'dps' };
+
+export function validateDiagram(d: DiagramDef, partySize?: 4 | 8 | 24): string[] {
   const out: string[] = [];
   const n = d.steps.length;
+  if (partySize) {
+    const want = expectedParty(partySize);
+    const tokens = d.entities.filter((e) => e.kind === 'player');
+    const have = tokens.map((p) => p.label ?? '?');
+    const missing = want.filter((l) => !have.includes(l));
+    const extra = have.filter((l) => !want.includes(l));
+    if (missing.length) out.push(`party incomplete, missing ${missing.join(', ')} (draw the full ${want.length}-player party)`);
+    if (extra.length) out.push(`unexpected player tokens ${extra.join(', ')}`);
+    for (const p of tokens) {
+      const role = ROLE_OF[(p.label ?? '')[0] ?? ''];
+      if (role && p.role !== role) out.push(`token ${p.label} must have role ${role}`);
+    }
+  }
   if (n === 0) out.push('needs at least one step');
   if (!d.alt.trim()) out.push('needs alt text');
   if (d.keyStep !== undefined && (d.keyStep < 0 || d.keyStep >= n)) out.push(`keyStep ${d.keyStep} out of range`);

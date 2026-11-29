@@ -73,6 +73,20 @@ describe('content validation', () => {
     expect(problems).toContain('effect #0 (marker) references unknown entity ghost');
     expect(problems).toContain('keyStep 3 out of range');
   });
+
+  it('requires diagrams to draw the full party composition', () => {
+    const def = {
+      arena: { shape: 'circle' as const },
+      steps: [{ caption: 'a' }],
+      entities: [{ kind: 'player' as const, id: 't1', role: 'healer' as const, label: 'T1', pos: [0, 0] as [number, number] }],
+      effects: [],
+      alt: 'x',
+    };
+    const light = validateDiagram(def, 4);
+    expect(light).toContain('party incomplete, missing H1, D1, D2 (draw the full 4-player party)');
+    expect(light).toContain('token T1 must have role tank');
+    expect(validateDiagram(def, 24).some((p) => p.includes('missing T2, H1, H2, D1, D2, D3, D4'))).toBe(true);
+  });
 });
 
 describe('coverage', () => {
