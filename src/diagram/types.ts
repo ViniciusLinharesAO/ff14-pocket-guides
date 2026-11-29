@@ -25,6 +25,9 @@ export interface ArenaDef {
   shape: 'circle' | 'square';
   /** 'deadly' draws a hazard rim (falling off / death wall). */
   edge?: 'wall' | 'deadly' | 'open';
+  /** Square arenas only: sides that are deadly drops, and sides with solid walls. */
+  hazardSides?: ('n' | 'e' | 's' | 'w')[];
+  wallSides?: ('n' | 'e' | 's' | 'w')[];
   /** Draws a 3×3 floor grid (e.g. P1S Intemperance). */
   grid?: boolean;
   /** Coloured floor wedges (e.g. P1S Shining Cells). */

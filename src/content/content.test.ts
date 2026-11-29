@@ -1,0 +1,155 @@
+import { describe, expect, it } from 'vitest';
+import { duties, getDuty, guideCoverage, guides, roulettes, search } from './index';
+import { validateContent, validateDiagram } from './validate';
+import { filterCatalog } from './filter';
+import { resolveMechanic, strategyFor, summaryMechanics } from './resolve';
+import type { Guide } from './types';
+
+describe('content validation', () => {
+  it('has no reference, coverage or diagram errors', () => {
+    expect(validateContent(duties, roulettes, guides)).toEqual([]);
+  });
+
+  it('covers the five representative MVP duties', () => {
+    const keys = guides.map((g) => `${g.dutyId}:${g.difficulty}`).sort();
+    expect(keys).toEqual(
+      [
+        'asphodelos-1:normal',
+        'asphodelos-1:savage',
+        'aurum-vale:normal',
+        'dancing-plague:extreme',
+        'dancing-plague:normal',
+        'dun-scaith:normal',
+        'uwu:ultimate',
+      ].sort(),
+    );
+  });
+
+  it('keeps every MVP guide pending human review', () => {
+    for (const g of guides) expect(g.validation.status).toBe('pending-review');
+  });
+
+  it('detects broken references', () => {
+    const broken: Guide = {
+      dutyId: 'nope',
+      difficulty: 'normal',
+      encounters: [
+        {
+          id: 'e',
+          name: 'E',
+          coverage: { summary: 'complete', detailed: 'partial' },
+          mechanics: [{ id: 'm', name: 'M', categories: [], severity: 'lethal', action: 'Do it', summary: false }],
+          phases: [{ id: 'p', name: 'P', order: 'fixed', sequence: [{ mechanic: 'missing' }] }],
+        },
+      ],
+      sources: [],
+      validation: { status: 'approved', aiAssisted: true, patchVerified: null, researchedOn: '2026-01-01' },
+    };
+    const errors = validateContent(duties, roulettes, [broken]);
+    expect(errors.some((e) => e.includes('unknown duty'))).toBe(true);
+    expect(errors.some((e) => e.includes('unknown mechanic missing'))).toBe(true);
+    expect(errors.some((e) => e.includes('lethal mechanics must be included'))).toBe(true);
+    expect(errors.some((e) => e.includes('without summary mechanics'))).toBe(true);
+    expect(errors.some((e) => e.includes('reviewedBy'))).toBe(true);
+    expect(errors.some((e) => e.includes('at least one source'))).toBe(true);
+  });
+
+  it('detects diagram anchors to missing entities', () => {
+    const problems = validateDiagram({
+      arena: { shape: 'circle' },
+      steps: [{ caption: 'a' }],
+      entities: [],
+      effects: [{ kind: 'marker', marker: 'stack', on: 'ghost' }],
+      alt: 'x',
+      keyStep: 3,
+    });
+    expect(problems).toContain('effect #0 (marker) references unknown entity ghost');
+    expect(problems).toContain('keyStep 3 out of range');
+  });
+});
+
+describe('coverage', () => {
+  it('reports UWU as partial with uncovered phases', () => {
+    const uwu = guides.find((g) => g.dutyId === 'uwu')!;
+    const cov = guideCoverage(uwu);
+    expect(cov.level).toBe('partial');
+    expect(cov.summary.covered).toBe(2);
+    expect(cov.summary.total).toBe(5);
+  });
+
+  it('reports a missing guide as none', () => {
+    expect(guideCoverage(undefined).level).toBe('none');
+  });
+});
+
+describe('search', () => {
+  it('finds duties by name prefix ignoring "The"', () => {
+    const hits = search('aurum');
+    expect(hits[0]?.kind).toBe('duty');
+    expect(hits[0]?.duty.id).toBe('aurum-vale');
+  });
+
+  it('finds bosses and mechanics', () => {
+    expect(search('titania').some((h) => h.kind === 'boss')).toBe(true);
+    const heavy = search('heavy hand');
+    expect(heavy.some((h) => h.kind === 'mechanic' && h.mechanic.id === 'heavy-hand')).toBe(true);
+  });
+
+  it('finds duties by community short name', () => {
+    expect(search('p1s')[0]?.variant.difficulty).toBe('savage');
+    expect(search('uwu')[0]?.duty.id).toBe('uwu');
+  });
+
+  it('includes catalog-only duties', () => {
+    expect(search('sastasha')[0]?.duty.id).toBe('sastasha');
+  });
+
+  it('ignores very short queries', () => {
+    expect(search('a')).toEqual([]);
+  });
+});
+
+describe('catalog filter', () => {
+  const none = () => false;
+  it('filters by roulette', () => {
+    const rows = filterCatalog(duties, { roulette: 'trials' }, none);
+    expect(rows.every((r) => r.variant.roulettes.includes('trials'))).toBe(true);
+    expect(rows.some((r) => r.duty.id === 'dancing-plague' && r.variant.difficulty === 'normal')).toBe(true);
+    expect(rows.some((r) => r.variant.difficulty === 'extreme')).toBe(false);
+  });
+
+  it('filters by level range and guide availability', () => {
+    const rows = filterCatalog(duties, { minLevel: 40, maxLevel: 50, withGuide: true }, none);
+    expect(rows.map((r) => r.duty.id)).toEqual(['aurum-vale']);
+  });
+
+  it('filters to unlocked duties only', () => {
+    const rows = filterCatalog(duties, { unlockedOnly: true }, (key) => key === 'dun-scaith:normal');
+    expect(rows.map((r) => r.key)).toEqual(['dun-scaith:normal']);
+  });
+});
+
+describe('strategy and summary resolution', () => {
+  const ex = guides.find((g) => g.dutyId === 'dancing-plague' && g.difficulty === 'extreme')!;
+
+  it('falls back to the default strategy', () => {
+    expect(strategyFor(ex, undefined)?.id).toBe('synced');
+    expect(strategyFor(ex, 'bogus')?.id).toBe('synced');
+  });
+
+  it('applies strategy overrides without losing other roles', () => {
+    const m = ex.encounters[0]!.mechanics.find((x) => x.id === 'thunder-rune')!;
+    const synced = resolveMechanic(m, 'synced');
+    const unsynced = resolveMechanic(m, 'unsynced');
+    expect(synced.action).toBe(m.action);
+    expect(unsynced.action).not.toBe(m.action);
+    expect(unsynced.roles?.healer).toBeDefined();
+  });
+
+  it('orders summary mechanics by risk', () => {
+    const enc = getDuty('aurum-vale') && guides.find((g) => g.dutyId === 'aurum-vale')!.encounters[0]!;
+    const order = summaryMechanics(enc!).map((m) => m.severity);
+    const rank = { lethal: 0, high: 1, moderate: 2, low: 3 } as const;
+    expect([...order].sort((a, b) => rank[a] - rank[b])).toEqual(order);
+  });
+});

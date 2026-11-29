@@ -62,6 +62,16 @@ export function ArenaSvg({ def, step, progress, emphasis }: Props) {
           <rect className="arena-hazard" x={-r - 3} y={-r - 3} width={2 * r + 6} height={2 * r + 6} rx={2} />
         ))}
       <g className="arena-floor">{clip}</g>
+      {def.arena.shape === 'square' && (
+        <g>
+          {(def.arena.hazardSides ?? []).map((side) => (
+            <line key={`h${side}`} className="arena-hazard" {...sideLine(side, r + 2.5)} />
+          ))}
+          {(def.arena.wallSides ?? []).map((side) => (
+            <line key={`w${side}`} className="arena-wall" {...sideLine(side, r + 1)} />
+          ))}
+        </g>
+      )}
 
       <g clipPath={`url(#clip-${clipId})`}>
         <ArenaDecor def={def} r={r} />
@@ -95,6 +105,19 @@ export function ArenaSvg({ def, step, progress, emphasis }: Props) {
         ))}
     </svg>
   );
+}
+
+function sideLine(side: 'n' | 'e' | 's' | 'w', d: number) {
+  switch (side) {
+    case 'n':
+      return { x1: -d, y1: -d, x2: d, y2: -d };
+    case 's':
+      return { x1: -d, y1: d, x2: d, y2: d };
+    case 'e':
+      return { x1: d, y1: -d, x2: d, y2: d };
+    case 'w':
+      return { x1: -d, y1: -d, x2: -d, y2: d };
+  }
 }
 
 function isOverlayEffect(e: Effect) {

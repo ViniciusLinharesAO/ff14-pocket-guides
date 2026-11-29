@@ -1,10 +1,14 @@
 import { duties, expansions, roulettes } from './catalog';
 import { aurumVale } from './guides/aurum-vale';
+import { dunScaith } from './guides/dun-scaith';
+import { p1n, p1s } from './guides/asphodelos-1';
+import { titaniaEx, titaniaNormal } from './guides/dancing-plague';
+import { uwu } from './guides/uwu';
 import type { CoverageLevel, Difficulty, Duty, DutyVariant, Encounter, Guide, Mechanic } from './types';
 
 export { duties, expansions, roulettes };
 
-export const guides: Guide[] = [aurumVale];
+export const guides: Guide[] = [aurumVale, dunScaith, p1n, p1s, titaniaNormal, titaniaEx, uwu];
 
 export const variantKey = (dutyId: string, difficulty: Difficulty) => `${dutyId}:${difficulty}`;
 

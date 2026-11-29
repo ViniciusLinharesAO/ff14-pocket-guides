@@ -1704,6 +1704,11 @@ select,
   stroke-width: 4;
   stroke-dasharray: 2 2;
 }
+.arena-wall {
+  stroke: var(--fx-poison);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
 .arena-compass {
   font-size: 4px;
   font-weight: 700;
