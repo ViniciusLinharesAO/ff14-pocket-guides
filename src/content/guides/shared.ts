@@ -1,5 +1,5 @@
 import type { DiagramDef } from '../../diagram/types';
-import type { Guide, Source } from '../types';
+import type { Guide, RoleCues, Source } from '../types';
 
 export const ACCESSED = '2026-11-29';
 
@@ -35,5 +35,25 @@ export function withVisuals(guide: Guide, visuals: Record<string, DiagramDef>): 
   }));
   const unknown = Object.keys(visuals).filter((k) => !used.has(k));
   if (unknown.length) throw new Error(`withVisuals(${guide.dutyId}): unknown mechanic ids ${unknown.join(', ')}`);
+  return { ...guide, encounters };
+}
+
+/**
+ * Merge role tips into mechanics by id (same keys as withVisuals). Only add
+ * tips for responsibilities the cited sources state; never filler.
+ */
+export function withTips(guide: Guide, tips: Record<string, RoleCues>): Guide {
+  const used = new Set<string>();
+  const encounters = guide.encounters.map((e) => ({
+    ...e,
+    mechanics: e.mechanics.map((m) => {
+      const key = tips[`${e.id}/${m.id}`] ? `${e.id}/${m.id}` : tips[m.id] ? m.id : undefined;
+      if (!key) return m;
+      used.add(key);
+      return { ...m, roles: { ...m.roles, ...tips[key] } };
+    }),
+  }));
+  const unknown = Object.keys(tips).filter((k) => !used.has(k));
+  if (unknown.length) throw new Error(`withTips(${guide.dutyId}): unknown mechanic ids ${unknown.join(', ')}`);
   return { ...guide, encounters };
 }

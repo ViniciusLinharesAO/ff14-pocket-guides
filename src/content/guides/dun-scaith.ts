@@ -21,7 +21,7 @@ import {
 import { polar } from '../../diagram/geometry';
 import type { DiagramDef, Effect } from '../../diagram/types';
 import type { Guide } from '../types';
-import { ACCESSED, wiki, withVisuals, xivapi } from './shared';
+import { ACCESSED, wiki, withTips, withVisuals, xivapi } from './shared';
 
 /**
  * Dun Scaith is a 24-player alliance raid. Diagrams show one 8-player party
@@ -194,6 +194,20 @@ const hollowNight: DiagramDef = {
   ],
   alt: 'Hollow Night marks one player with a stack that is also a gaze. The marked player moves slightly away from the boss; everyone else stacks between that player and the boss while facing away from the marked player.',
   keyStep: 1,
+};
+
+const earthShakerBase = spreadOut({
+  targets: ['h1', 'd2', 'd4'],
+  r: 4,
+  captions: ['Three players marked for cones', 'Marked players spread so the cones hit only them'],
+  alt: 'Earth Shaker marks three players and fires cones from Diabolos toward each of them; the marked players spread away from everyone else.',
+});
+const earthShaker: DiagramDef = {
+  ...earthShakerBase,
+  effects: [
+    ...['h1', 'd2', 'd4'].map((on): Effect => ({ kind: 'marker', marker: 'target', on, steps: [0, 1] })),
+    ...['h1', 'd2', 'd4'].map((on): Effect => ({ kind: 'cone', at: 'boss', dir: on, angle: 26, r: 60, steps: [1, 1], resolve: 1 })),
+  ],
 };
 
 const hollowTerror: DiagramDef = {
@@ -848,12 +862,7 @@ const base: Guide = {
           categories: ['cone', 'spread'],
           severity: 'moderate',
           action: 'Marked players spread away from everyone.',
-          diagram: spreadOut({
-            targets: ['h1', 'd2', 'd4'],
-            r: 7,
-            captions: ['Three players marked for cones', 'Marked players spread out'],
-            alt: 'Three players are marked; the cones from Diabolos follow them, so they spread away from others.',
-          }),
+          diagram: earthShaker,
           summary: true,
         },
         {
@@ -1117,7 +1126,7 @@ const atomosPhase = addsAppear({
   note: `${ALLIANCE} Add count and line positions illustrative.`,
 });
 
-export const dunScaith = withVisuals(base, {
+const dunScaithV = withVisuals(base, {
   // Deathgaze Hollow
   'void-death-iv': voidDeathIV,
   'bolt-of-darkness': boltOfDarkness,
@@ -1204,7 +1213,15 @@ export const dunScaith = withVisuals(base, {
       { from: [0, 0], dir: 205, step: 2 },
     ],
     captions: ['No cast bar: first laser in a random direction', 'Step out of it', 'Two more fire 45° to each side'],
-    safe: { d1: [24, 6], d2: [-24, 6], d3: [10, 28], d4: [-12, 28], h1: [26, 16], h2: [-26, 16] },
+    safe: {
+      t2: polar(320, 20),
+      h1: polar(160, 24),
+      h2: polar(160, 32),
+      d1: polar(250, 24),
+      d2: polar(280, 22),
+      d3: polar(60, 22),
+      d4: polar(20, 24),
+    },
     alt: 'Magitek Ray fires one laser in a random direction, then two more at 45 degrees either side of it. Players move clear of all three lines.',
     note: ALLIANCE,
   }),
@@ -1318,8 +1335,8 @@ export const dunScaith = withVisuals(base, {
   'thirty-arrows': linesPattern({
     lines: [0, 45, 90, 135].map((a) => ({ from: polar(a + 180, 60, [10, 6]), dir: a, width: 6, length: 120 })),
     captions: ['Blue pool, then an asterisk of lines', 'Stand between the lines'],
-    safe: { d1: polar(22, 22, [10, 6]), d2: polar(112, 22, [10, 6]), h1: polar(202, 22, [10, 6]), h2: polar(292, 22, [10, 6]) },
-    bossAt: [0, -36],
+    safe: Object.fromEntries(FULL_PARTY.map((m, i) => [m.id, polar(22.5 + i * 45, 20 + (i % 2) * 6, [10, 6])])),
+    bossAt: [-30, -30],
     alt: 'Thirty Arrows marks a blue pool, then fires lines outward from it in an asterisk pattern. Players stand in the wedges between lines.',
     note: `${ALLIANCE} Pattern shows the asterisk variant.`,
   }),
@@ -1395,4 +1412,9 @@ export const dunScaith = withVisuals(base, {
     alt: 'Diabolos gains Keen Edge; heal the tank through stronger hits.',
     note: ALLIANCE,
   }),
+});
+
+export const dunScaith = withTips(dunScaithV, {
+  'shadow-limbs': { dps: 'Kill the limbs before they reach their player.' },
+  cocoon: { dps: 'Kill every add before Scathach emerges.' },
 });

@@ -655,8 +655,8 @@ const aetherflailN: DiagramDef = {
   ],
   effects: [
     { kind: 'half', at: [0, 0], dir: 90, resolve: 1 },
-    { kind: 'wedge', indices: RED, ring: 'outer', tone: 'fire', resolve: 1 },
-    { kind: 'wedge', indices: BLUE, ring: 'inner', tone: 'fire', resolve: 1 },
+    { kind: 'wedge', indices: RED, ring: 'outer', tone: 'danger', resolve: 1 },
+    { kind: 'wedge', indices: BLUE, ring: 'inner', tone: 'danger', resolve: 1 },
   ],
   alt: 'Aetherflail combines a flail on one half of the arena with the orb colour. With red orbs and the flail on the east, players stand on blue wedges on the west half.',
   note: 'Example: red orbs, flail east.',
@@ -678,7 +678,7 @@ const aetherflailS: DiagramDef = {
   ],
   effects: [
     { kind: 'wedge', indices: [0, 1, 2, 3, 4, 5, 6, 7], ring: 'inner', steps: [1, 1], resolve: 1 },
-    { kind: 'wedge', indices: RED, ring: 'outer', tone: 'fire', steps: [1, 2], resolve: 1 },
+    { kind: 'wedge', indices: RED, ring: 'outer', tone: 'danger', steps: [1, 2], resolve: 1 },
     { kind: 'half', at: [0, 0], dir: 90, steps: [2, 2], resolve: 2 },
   ],
   alt: 'Example Aetherflail: red orbs, spike ball then hook. The spike ball hits all inner wedges, red wedges explode with each flail, and the hook covers one half. The only safe spots for both are the outer blue wedges on the far half.',
@@ -702,8 +702,8 @@ const shacklesOfTime: DiagramDef = {
   ],
   effects: [
     { kind: 'marker', marker: 'target', on: 'd2', steps: [0, 2] },
-    { kind: 'wedge', indices: RED, ring: 'outer', tone: 'fire', steps: [2, 2], resolve: 2 },
-    { kind: 'wedge', indices: BLUE, ring: 'inner', tone: 'fire', steps: [2, 2], resolve: 2 },
+    { kind: 'wedge', indices: RED, ring: 'outer', tone: 'danger', steps: [2, 2], resolve: 2 },
+    { kind: 'wedge', indices: BLUE, ring: 'inner', tone: 'danger', steps: [2, 2], resolve: 2 },
   ],
   alt: "Shackles of Time: the chained player stands on one colour (red here) and everyone else on the other. After the boss's next tankbuster, every wedge of the chained player's colour explodes.",
   keyStep: 1,

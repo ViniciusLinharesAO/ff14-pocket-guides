@@ -14,7 +14,7 @@ import {
 import { polar } from '../../diagram/geometry';
 import type { DiagramDef, Effect, Vec } from '../../diagram/types';
 import type { Guide } from '../types';
-import { ACCESSED, wiki, withVisuals, xivapi } from './shared';
+import { ACCESSED, wiki, withTips, withVisuals, xivapi } from './shared';
 
 const SRC = wiki(
   "The_Weapon%27s_Refrain_(Ultimate)",
@@ -644,6 +644,7 @@ const vulcan: DiagramDef = {
     { kind: 'knockback', at: 'boss', r: 30, resolve: 1, tone: 'warn' },
   ],
   alt: 'Vulcan Burst hits around Ifrit with a large knockback; players should be positioned so they are not thrown into the arena wall.',
+  keyStep: 1,
 };
 
 const fetters: DiagramDef = {
@@ -670,7 +671,7 @@ const fetters: DiagramDef = {
   keyStep: 1,
 };
 
-export const uwu = withVisuals(base, {
+const uwuV = withVisuals(base, {
   'wicked-tornado': inOrOut({
     shape: 'donut',
     r: 9,
@@ -703,4 +704,16 @@ export const uwu = withVisuals(base, {
   hellfire: raidwide({ caption: 'Hellfire: massive raid-wide damage.', alt: 'Hellfire hits the whole raid; mitigate and heal.' }),
   'vulcan-burst': vulcan,
   'infernal-fetters': fetters,
+});
+
+export const uwu = withTips(uwuV, {
+  'mistral-shriek': { healer: 'Mitigate and shield through it.' },
+  hellfire: { healer: 'Mitigate and heal through massive damage.' },
+  'flaming-crush': { healer: 'If you hold Searing Wind, stay out of the stack.' },
+  friction: { dps: 'Pre-assigned DPS take the extra Thermal Low stacks.' },
+  'infernal-fetters': {
+    tank: 'Off-tank: stay close to the fettered DPS.',
+    dps: 'If fettered: stay close to the off-tank.',
+  },
+  'infernal-nails': { dps: 'Kill nails one at a time, never together.' },
 });

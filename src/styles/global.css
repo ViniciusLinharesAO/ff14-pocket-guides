@@ -2296,6 +2296,47 @@ select,
   font-size: 12.5px;
 }
 
+/* ───────────────────────── Review gallery ───────────────────────── */
+.review-guide + .review-guide {
+  margin-top: 28px;
+}
+.review-guide h2 {
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+.review-enc h3 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin: 14px 0 8px;
+}
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 10px;
+}
+.review-grid li {
+  display: grid;
+  gap: 5px;
+  align-content: start;
+  padding: 8px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.review-grid li.is-pending {
+  border-style: dashed;
+}
+.review-name {
+  font-weight: 650;
+  font-size: 13.5px;
+  color: var(--text);
+}
+.review-grid .sev {
+  justify-self: start;
+}
+
 /* ───────────────────────── Settings ───────────────────────── */
 .set-group {
   padding: 16px;

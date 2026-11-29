@@ -16,6 +16,7 @@ export type Route =
   | { name: 'roulette'; id: string }
   | { name: 'duty'; id: string; difficulty?: string; encounter?: string; mechanic?: string }
   | { name: 'settings' }
+  | { name: 'review' }
   | { name: 'not-found' };
 
 export function parseHash(hash: string): Route {
@@ -35,6 +36,8 @@ export function parseHash(hash: string): Route {
         : { name: 'not-found' };
     case 'settings':
       return { name: 'settings' };
+    case 'review':
+      return { name: 'review' };
     default:
       return { name: 'not-found' };
   }
@@ -50,6 +53,7 @@ export const href = {
   duty: (id: string, difficulty?: string, encounter?: string) =>
     `#/duty/${[id, difficulty, encounter].filter(Boolean).map((p) => encodeURIComponent(p!)).join('/')}`,
   settings: () => '#/settings',
+  review: () => '#/review',
 };
 
 function subscribe(cb: () => void) {

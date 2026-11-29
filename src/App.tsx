@@ -9,6 +9,7 @@ import { Catalog } from './pages/Catalog';
 import { DutyPage } from './pages/DutyPage';
 import { Settings } from './pages/Settings';
 import { NotFound } from './pages/NotFound';
+import { Review } from './pages/Review';
 
 function useApplyPrefs() {
   const theme = useStore((s) => s.prefs.theme);
@@ -70,6 +71,9 @@ export function App() {
       break;
     case 'settings':
       page = <Settings />;
+      break;
+    case 'review':
+      page = <Review />;
       break;
     default:
       page = <NotFound />;

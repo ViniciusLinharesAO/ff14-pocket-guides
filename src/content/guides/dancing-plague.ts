@@ -15,7 +15,7 @@ import {
 import { polar } from '../../diagram/geometry';
 import type { DiagramDef, Effect, Vec } from '../../diagram/types';
 import type { Guide, Mechanic } from '../types';
-import { ACCESSED, wiki, withVisuals, xivapi } from './shared';
+import { ACCESSED, wiki, withTips, withVisuals, xivapi } from './shared';
 
 const NORMAL_SRC = wiki('The_Dancing_Plague', 'Normal phases, rune mechanics, add phase, Being Mortal.');
 const EX_SRC = wiki(
@@ -586,11 +586,11 @@ const biggerAdds: DiagramDef = {
 };
 
 const growthEx = linesPattern({
-  lines: [...radial(polar(45, 30), [0, 45, 90, 135], 90), ...radial(polar(225, 30), [0, 45, 90, 135], 90)],
+  lines: [...radial(polar(45, 30), [0, 45, 90, 135], 46), ...radial(polar(225, 30), [0, 45, 90, 135], 46)],
   captions: ['Growth Rune: two radial patterns on opposite corners', 'Stand in the uncovered corners'],
   safe: {
-    ...Object.fromEntries(SUP.map((id, i) => [id, polar(315 + (i - 1.5) * 6, 30)])),
-    ...Object.fromEntries(DPSIDS.map((id, i) => [id, polar(135 + (i - 1.5) * 6, 30)])),
+    ...Object.fromEntries(SUP.map((id, i) => [id, polar(315 + (i - 1.5) * 7, 32)])),
+    ...Object.fromEntries(DPSIDS.map((id, i) => [id, polar(135 + (i - 1.5) * 7, 32)])),
   },
   bossAt: [0, 0],
   alt: 'Growth Rune fires eight-way line patterns from two opposite corners (or opposite cardinal edges). The party waits in the two areas not covered.',
@@ -927,6 +927,7 @@ const exBase: Guide = {
 };
 
 export const titaniaNormal = withVisuals(normalBase, {
+  'flame-rune': { ...waterPools, keyStep: 2 },
   'phantom-rune': phantomNormal,
   'growth-rune': growthNormal,
   'frost-rune': frostNormal,
@@ -938,7 +939,7 @@ export const titaniaNormal = withVisuals(normalBase, {
   }),
 });
 
-export const titaniaEx = withVisuals(exBase, {
+const titaniaExV = withVisuals(exBase, {
   'thunder-rune': thunderPass,
   'fae-light': sharedBuster({
     captions: ['Fae Light: cone tankbuster, three times', 'Both tanks stack in front and share it'],
@@ -958,4 +959,19 @@ export const titaniaEx = withVisuals(exBase, {
     caption: 'Bright Sabbath (Enrage) after the final Phantom Runes.',
     alt: 'If Titania is still alive after the final pair of Phantom Runes, Bright Sabbath wipes the party.',
   }),
+});
+
+export const titaniaEx = withTips(titaniaExV, {
+  'mist-rune-ex': {
+    tank: 'Take a cardinal tower.',
+    healer: 'Take an intercardinal (corner) tower.',
+    dps: 'Melee: cardinal tower. Ranged: corner tower.',
+  },
+  'chain-of-brambles': {
+    tank: "Supports group up, then run to the supports' side (north/south split).",
+    healer: "Supports group up, then run to the supports' side (north/south split).",
+    dps: 'Run to the opposite side from the supports.',
+  },
+  'being-mortal-ex': { healer: 'Mitigate and heal through high party-wide damage.' },
+  'peaseblossom-ex': { tank: 'Hold Peaseblossom; Hard Swipe is a standard tankbuster.' },
 });

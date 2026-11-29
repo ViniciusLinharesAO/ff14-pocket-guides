@@ -83,6 +83,10 @@ export const en = {
   'review.pendingBody':
     'AI-assisted research, not yet approved by a human reviewer. Verify against the sources before relying on it.',
   'review.approved': 'Reviewed',
+  'review.galleryTitle': 'Diagram review gallery',
+  'review.gallerySummary': '{n} of {total} documented mechanics have a diagram; {pending} pending verification. For maintainer review.',
+  'review.galleryLink': 'Diagram review gallery',
+  'review.galleryHint': 'Every documented mechanic and its diagram on one page, for content review.',
 
   'duty.level': 'Lv {n}',
   'duty.ilvl': 'i{n}',

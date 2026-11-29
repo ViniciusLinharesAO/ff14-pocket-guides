@@ -352,9 +352,10 @@ export function lineAt(opts: KitBase & { target: string; captions: Cap2; width?:
   const spots = staging(party);
   const pos = hold(spots, 2);
   const t = spots[opts.target]!;
-  pos[opts.target] = [t, [t[0] + 12, t[1] - 2]];
   const from = opts.from ?? [0, 0];
   const dir = angleOf([t[0] - from[0], t[1] - from[1]]);
+  // Sidestep perpendicular to the line.
+  pos[opts.target] = [t, polar(dir + 90, (opts.width ?? 9) + 3, t)];
   return {
     arena: opts.arena ?? circleArena,
     steps: steps2(opts.captions),

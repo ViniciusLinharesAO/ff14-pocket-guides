@@ -130,6 +130,15 @@ export function Settings() {
       </section>
 
       <section className="set-group">
+        <h2>{t('review.galleryLink')}</h2>
+        <p className="muted small">{t('review.galleryHint')}</p>
+        <a className="btn" href={href.review()}>
+          <Icon name="grid" size={16} />
+          {t('review.galleryLink')}
+        </a>
+      </section>
+
+      <section className="set-group">
         <h2>{t('settings.data')}</h2>
         <button
           type="button"
