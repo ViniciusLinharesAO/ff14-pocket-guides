@@ -16,7 +16,7 @@ Find a duty quickly, identify the current boss or mechanic, and understand what 
 
 ## Project status
 
-MVP implementation in progress on the `implementation/claude` branch: a static React/TypeScript app with search, Duty Roulette and catalog browsing, unlock tracking, animated arena diagrams and draft guides for the five representative duties. **All guide content is an AI-assisted draft pending maintainer review.** See [implementation notes](docs/implementation.md).
+Live at **https://rannieryjesuino.github.io/ff14-pocket-guides/** (deployed from `main` by GitHub Actions). The MVP is a static React/TypeScript app with search, Duty Roulette and catalog browsing, unlock tracking, animated arena diagrams and draft guides for the five representative duties. **All guide content is an AI-assisted draft pending maintainer review.** See [implementation notes](docs/implementation.md).
 
 ## Running locally
 

@@ -32,7 +32,7 @@ Node 20+ (developed on Node 24). The production build in `dist/` uses relative a
 - React 19 + TypeScript, built with Vite. No router, state or UI library: a ~60-line hash router and a `useSyncExternalStore` store cover the needs.
 - Vitest for unit tests and content validation, ESLint (typescript-eslint + react-hooks).
 - Inline SVG for all diagrams and icons. No images or third-party assets.
-- `.github/workflows/ci.yml` runs checks on every push/PR. `.github/workflows/deploy.yml` deploys to GitHub Pages **only from `main`**; Pages must be switched to "GitHub Actions" in repository settings by the maintainer.
+- `.github/workflows/ci.yml` runs checks on every push/PR. `.github/workflows/deploy.yml` deploys to GitHub Pages **only from `main`**; Pages uses the "GitHub Actions" source.
 
 ## Source layout
 
@@ -110,7 +110,7 @@ The catalog holds the five MVP duties (and their variants) plus a small set of r
 ## Deviations and assumptions
 
 - No deviation from approved scope. Assumptions made where documents left choices open: hash routing (refresh-safe on Pages), per-variant unlock keys, a single English dictionary with `t()`, Detailed sequences shown in two columns on wide screens, and Compact phones placing small diagrams beside text.
-- The deploy workflow exists but only runs on `main`; Pages has not been configured and this branch has not been published.
+- Merged into `main` at the maintainer's request and published on GitHub Pages (https://rannieryjesuino.github.io/ff14-pocket-guides/); guides remain visibly marked as drafts pending review.
 - No E2E/visual regression suites were added; browser checks were manual (see the implementation report).
 
 ## Adding a guide

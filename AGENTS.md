@@ -44,6 +44,6 @@ State what changed, which files, actual checks performed, unresolved problems an
 
 ## Current status
 
-Main is the shared documentation baseline, refined after three independent MVP v1 implementations. Experimental branches may contain implementations; inspect the assigned branch before working. Do not assume a canonical application or content schema exists on main. The representative duty set and near-term progression-based content priority remain in the roadmap.
+Main holds the shared documentation and, since the `implementation/claude` merge, the canonical application, content schema (`src/content/types.ts`), diagram library and draft guides for the representative duties; see [implementation notes](docs/implementation.md). Pushes to main deploy to GitHub Pages (https://rannieryjesuino.github.io/ff14-pocket-guides/). Other experimental branches may still contain alternative implementations. The representative duty set and near-term progression-based content priority remain in the roadmap.
 
-On this branch (`implementation/claude`): the application, content schema (`src/content/types.ts`), diagram library and draft guides for the representative duties exist; see [implementation notes](docs/implementation.md). All guides are pending maintainer review.
+All guides are AI-assisted drafts pending maintainer review and are labelled as such in the app.
