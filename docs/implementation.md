@@ -1,6 +1,20 @@
 # MVP implementation notes
 
-Status: first implementation of the Phase 1 representative MVP, on branch `implementation/claude`. All guide content is an AI-assisted draft **pending maintainer review**. Nothing here changes the approved product decisions; it records how they were implemented and which assumptions were made.
+Status: Phase 1 representative MVP, refined to **V2** after the [MVP v1 retrospective](mvp-v1-retrospective.md), on branch `implementation/claude`. All guide content is an AI-assisted draft **pending maintainer review**. Nothing here changes the approved product decisions; it records how they were implemented and which assumptions were made.
+
+## V2 refinements (after the v1 retrospective)
+
+**Kept from V1** (called out as strengths): the guide experience, static-vs-animated judgment, distinct role tokens and selected-role highlighting.
+
+**Changed:**
+
+- **A functional visual for every documented mechanic.** V1 had diagrams for 55 of 139 mechanics; V2 has 138 of 139. The one exception (Dun Scaith's *Wormhole*) is explicitly marked `visualPending` with its reason, shown as a "Diagram pending verification" panel rather than a text-only card. Content validation now fails if a mechanic has neither a diagram nor a pending reason.
+- **Larger shared kit**: `enrage`, `sharedBuster`, `tankSwap`, `lineAt`, `circlesUnder`, `chased`, `proximityAway`, `soakTowers`, `addsAppear`, `cleanse`, `lookAwayFrom`, `linesPattern`, `sequenceCircles`, plus arena overrides and a visible `note` on any diagram (e.g. "One 8-player party of the 24-player alliance shown", "Positions illustrative"). Guides attach visuals with `withVisuals(guide, { mechanicId: diagram })`, so prose stays readable.
+- **Role tokens follow the shared standard everywhere**: blue shields T1/T2, green circles H1/H2, red diamonds D1–D4 (light parties now use T1/H1/D1/D2, not T/H). With All selected all tokens look the same; picking a role outlines its tokens and fades the others without hiding them.
+- **Contextual role tips**: each tip has a labelled role chip and the selected role's tip is highlighted. New tips were added only where the cited sources state the responsibility (`withTips`), e.g. Titania EX Mist Rune tower assignments and Brambles split, Ifrit fetters and nails, UWU healer mitigation calls.
+- **Thematic artwork and category icons**: original SVG scenes for each MVP duty and each content type (no third-party or game assets). They're used for the home hero, illustrated duty cards with variant pills, and the catalog/roulette banners. Type icons with labels (castle = Dungeon, crystal = Trial, swords = Normal Raid, group = Alliance Raid, crown = Ultimate) appear on tiles, chips, rows and headers.
+- **Compact combat view**: the duty header is now a single art banner (back, title, type, difficulty, level, coverage, draft status, favourite and unlock). The strategy note collapses to one line, and the one-boss/full-duty toggle sits in the sticky boss nav. Mechanic cards use container queries: wide cards put the diagram in its own column; narrow cards put the diagram beside the action and role tips, so a card's first screen holds the text and the diagram together. On wide screens Summary cards flow in two columns so different heights pack without gaps.
+- **Reviewer gallery** (`#/review`, linked from Settings): every mechanic's diagram on one page, for checking visual coverage and accuracy quickly.
 
 ## Running locally
 
@@ -82,6 +96,8 @@ Playback: dynamic diagrams loop automatically while on screen (IntersectionObser
 | The Dancing Plague | Extreme | complete | complete | Synced / Unsynced strategies |
 | The Weapon's Refrain | Ultimate | Garuda complete, Ifrit partial; Titan, Lahabrea, Ultima Weapon not covered | Garuda partial | Deliberately partial |
 
+Every documented mechanic in these guides has a diagram except Dun Scaith *Wormhole* (pending verification). Diagrams were checked in the browser through the review gallery; where a source gives no geometry, the diagram's note says it is illustrative.
+
 **All of the above are drafts awaiting human review.** Research used the Console Games Wiki pages cited in each guide and XIVAPI game data to confirm exact English cast/status names. GameRescape refused automated access, so most guides rest on a single community source. `patchVerified` is `null` everywhere because no in-game verification was possible. Each uncertain point is attached to the mechanic (`uncertain`) and visible behind its "Details" toggle (marked with a dot).
 
 Diagrams illustrate the response; where a source gives no geometry (tower counts, line spacing, cube corner crystals), the diagram is labelled illustrative or omits the unknown part.
@@ -106,4 +122,4 @@ The catalog holds the five MVP duties (and their variants) plus a small set of r
 
 ## Screenshots
 
-Captured during browser validation: [desktop home](screenshots/desktop-home.jpg), [desktop P1S](screenshots/desktop-p1s.jpg), [480px side window](screenshots/narrow-480-dun-scaith.jpg), [390px phone, Light + Compact](screenshots/mobile-390-titania-ex-light-compact.jpg).
+Captured during V2 browser validation: [desktop home](screenshots/v2-desktop-home.jpg), [desktop P1S with DPS focus](screenshots/v2-desktop-p1s-dps-focus.jpg), [480px side window, Titania EX with healer focus](screenshots/v2-narrow-480-titania-ex-healer-focus.jpg), [390px phone, Light + Compact, tank focus](screenshots/v2-mobile-390-dun-scaith-light-compact-tank.jpg), [390px phone home](screenshots/v2-mobile-390-home.jpg), [diagram review gallery](screenshots/v2-review-gallery.jpg).
