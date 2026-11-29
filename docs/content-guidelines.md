@@ -9,7 +9,7 @@ The maintainer explicitly requests a duty, encounter or content batch. AI assist
 1. Scope: identify duty, difficulty, encounters, target depth, strategy and requested coverage. Read current schemas and reusable diagrams once implemented.
 2. Research: verify official names, actual attack behavior, cues, role duties, consequences, recovery, phase/order and strategy. Prefer reliable current references; use multiple independent sources when possible, including game footage to resolve visual ambiguity. Record source URLs and what they support. Do not reproduce third-party guide text or assets without authorization.
 3. Structure: draft essential actions and risk priority first, then detailed chronological/phase information. Note variable order explicitly; distinguish confirmed observations from uncertain ones.
-4. Render: configure existing diagram templates/primitives first, compose them as needed, custom implementation only when necessary. Match arena shape, markers, positions, safe zones and motion to the actual mechanic. Use static diagrams for simple actions; animations for dynamic ones, with step controls and always-visible core instruction.
+4. Render: configure existing diagram templates/primitives first, compose them as needed, custom implementation only when necessary. Match arena shape, markers, positions, safe zones and motion to the actual mechanic. Provide a meaningful functional visual for every documented mechanic. Use static diagrams for simple actions; animations for dynamic ones, with step controls and always-visible core instruction. Use the shared schematic role tokens and primitives; do not require custom boss/arena artwork. If the visual cannot be completed or verified, mark the mechanic as pending rather than passing it off as finished with a text-only card.
 5. Validate: check factual consistency against references, role assignments, variants, strategies and terminology; run available schema/reference/unit/build checks. Manually inspect diagrams, animations, narrow/mobile views and both depths as applicable.
 6. Review: present changes, sources, coverage, unresolved uncertainties and verification results to maintainer. Do not claim review happened when it did not. Request approval before publishing; correct or defer unsupported details.
 7. Publish approved scope only, via normal repository review/deployment. Update coverage and validation metadata.
@@ -17,7 +17,7 @@ The maintainer explicitly requests a duty, encounter or content batch. AI assist
 ## Content contract principles
 
 - Use official English names for matching in-game cast bars, debuffs and duties in the MVP. Include recognizable visual tells where supported. No invented names, timings, positions or mechanics.
-- Summary focuses on actionable prevention of lethal damage, deaths and wipes; show essential role-specific instructions even before expanding. Detailed explains execution, phases, assignments, recovery and variations when verified.
+- Summary focuses on actionable prevention of lethal damage, deaths and wipes; show essential role-specific instructions even before expanding. Include concise, actionable Tank/Healer/DPS tips when the mechanic has a relevant verified responsibility for that role, not generic filler or invented assignments. Detailed explains execution, phases, assignments, recovery and variations when verified.
 - A mechanic that differs by difficulty must have correct variant-specific instructions, not a misleading reused Normal version.
 - Provide a primary strategy and optional alternatives when useful, keeping encounter-wide assignments compatible. State when a strategy is a convention rather than a game requirement.
 - Clearly mark partial coverage by boss and by depth. A catalog-only entry is not a published guide; incomplete coverage is not a claim of completeness.
@@ -30,7 +30,8 @@ The maintainer explicitly requests a duty, encounter or content batch. AI assist
 - Correct duty/difficulty, official identifiers and coverage labels.
 - Essential actions and consequences verified; uncertain points flagged.
 - Roles, phase/order, mechanics and strategy consistent.
-- Diagrams convey correct positions and steps; animation controls work.
+- Every documented mechanic includes a meaningful functional visual; static versus animated choice fits the mechanic. Diagrams convey correct positions and steps using the shared schematic kit; animation controls work.
+- Role tokens use consistent shapes/colors/identifiers and respond to role selection; contextual role tips are concise, relevant and verified.
 - Summary understandable without expanding or waiting; Detailed clear when available.
 - Sources, patch/validation metadata and asset provenance present.
 - Applicable basic CI checks pass; manual UX checks recorded.

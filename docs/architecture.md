@@ -1,6 +1,6 @@
 # Architecture
 
-Status: planning, no implementation yet. Keep the first version simple.
+Status: specification baseline, refined after the experimental MVP v1 implementations. Keep the first version simple; do not assume any experimental branch's implementation is canonical.
 
 ## Approved direction
 
@@ -26,7 +26,7 @@ Use stable identifiers rather than localized labels as keys. Validate references
 
 Declarative-first. Most new bosses should require content changes rather than new application code. Support three levels: standard mechanic templates; composed primitives with stages/positions/effects; custom implementations for exceptions. When exceptions expose reusable patterns, move those into the shared library. Do not force complex mechanics into inaccurate generic representations.
 
-Keep critical action text available independently of animation. Support autoplay/loop, manual interaction, pause, restart, resume and step navigation. Avoid unnecessary simultaneous animation work; prefer pausing off-screen animations and respecting reduced motion. No need for generated raster images for every mechanic.
+Keep critical action text available independently of animation. Support autoplay/loop, manual interaction, pause, restart, resume and step navigation. Avoid unnecessary simultaneous animation work; prefer pausing off-screen animations and respecting reduced motion. Every documented mechanic must resolve to a functional static or animated diagram; do not use decorative artwork as a fallback for a missing diagram. Maintain a shared schematic visual kit with consistent role token shapes, colors and identifiers, and propagate the selected role to diagram emphasis and contextual tip presentation. Keep the role selection presentation-level, not a change to encounter assignments. No need for generated raster images for mechanics or bespoke artwork for bosses/arenas. Themed artwork for exploration is a separate asset concern; use appropriately licensed or original assets (including AI-generated art where appropriate).
 
 Plan localization for interface strings and guide prose independently from canonical IDs. English first, PT-BR next. Avoid embedding translatable text in diagram graphics when practical.
 
@@ -36,7 +36,7 @@ Use localStorage for preferences, progress, favorites and history, with sensible
 
 ## Quality gates
 
-Basic automated checks only: TypeScript checks, lint, build, Vitest unit tests for important business logic, content schema and reference validation. CI should fail on invalid content/build. Manual verification of navigation, responsive layouts, diagrams and playback on representative encounters. No E2E suite, visual regression service or Lighthouse CI initially.
+Basic automated checks only: TypeScript checks, lint, build, Vitest unit tests for important business logic, content schema and reference validation. CI should fail on invalid content/build. Include a basic content validation check that every documented mechanic has a valid functional diagram definition or custom renderer reference; visual and factual adequacy still require human review. Manual verification of navigation, responsive layouts, diagrams and playback on representative encounters. No E2E suite, visual regression service or Lighthouse CI initially.
 
 ## Non-goals
 

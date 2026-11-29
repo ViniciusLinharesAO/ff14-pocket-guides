@@ -10,6 +10,7 @@ This repository is FF14 Pocket Guides, an unofficial FFXIV visual companion. The
 - [Architecture](docs/architecture.md)
 - [Content guidelines](docs/content-guidelines.md)
 - [Roadmap](docs/roadmap.md)
+- [MVP v1 retrospective](docs/mvp-v1-retrospective.md) (historical context for the approved v2 refinements)
 
 These documents are the current source of truth. Distinguish approved requirements from proposed implementation details. If instructions conflict or the requested change materially alters scope, explain and ask the maintainer. Update relevant documentation when a new decision is approved.
 
@@ -22,7 +23,9 @@ Planning documentation is approved; application implementation is a separate ste
 - Optimize for glanceable UX while playing: action-first, visual, clean, responsive and expandable. Summary and one-boss view by default; dark theme default.
 - Keep difficulty, depth, role emphasis, density and strategy independent. Do not hide critical actions behind details or animation.
 - Use React/TypeScript static frontend direction, GitHub Pages/Actions, versioned content, browser-local persistence. No backend/auth/database/Cloudflare. Vite proposed; don't assume dependencies exist before inspecting repository.
-- Prefer declarative data and reusable diagram primitives, with custom exceptions when truly necessary. Dynamic diagrams auto-loop with pause/resume/restart/step controls; simple mechanics static.
+- Prefer declarative data and reusable diagram primitives, with custom exceptions when truly necessary. Every documented mechanic requires a functional visual: dynamic diagrams auto-loop with pause/resume/restart/step controls; simple mechanics use static diagrams. Text-only mechanic cards and decorative substitutes are not acceptable.
+- Follow the shared role-token standard (blue shields T1/T2, green circles H1/H2, red diamonds D1/D2, etc.), highlight the selected role in diagrams while retaining others, and include relevant concise contextual role tips. Keep schematic diagrams simple and mechanically accurate; do not require artistic boss/arena depictions.
+- Use thematic artwork and type icons/labels in exploration; prioritize compact useful headers and adaptive card heights in combat. Preserve creative freedom. Validate actual rendered UI in a browser, including role highlighting, diagram coverage, mobile and narrow layouts.
 - English MVP; prepare PT-BR and localization. Canonical IDs independent of translations.
 - Basic tests only: unit/content validation, types, lint, build and manual UI checks. Do not introduce E2E, visual regression or Lighthouse CI without approval.
 - Avoid changing unrelated files or adding speculative abstractions/dependencies.
@@ -39,4 +42,4 @@ State what changed, which files, actual checks performed, unresolved problems an
 
 ## Current status
 
-Documentation-only discovery baseline. The initial representative duty set and near-term progression-based content priority are in the roadmap. Do not assume the application or content schema already exists.
+Main is the shared documentation baseline, refined after three independent MVP v1 implementations. Experimental branches may contain implementations; inspect the assigned branch before working. Do not assume a canonical application or content schema exists on main. The representative duty set and near-term progression-based content priority remain in the roadmap.
