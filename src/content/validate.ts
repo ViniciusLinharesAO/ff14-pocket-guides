@@ -56,6 +56,8 @@ export function validateContent(duties: Duty[], roulettes: Roulette[], guides: G
         if (mechIds.has(m.id)) err(mw, 'duplicate mechanic id');
         mechIds.add(m.id);
         if (!m.action.trim()) err(mw, 'missing essential action');
+        if (!m.diagram && !m.visualPending?.trim()) err(mw, 'needs a functional diagram (or an explicit visualPending reason)');
+        if (m.diagram && m.visualPending) err(mw, 'has both a diagram and visualPending');
         if (m.severity === 'lethal' && !m.summary) {
           // Enrage casts are informational; everything else lethal must be in Summary.
           if (!m.categories.includes('enrage')) err(mw, 'lethal mechanics must be included in Summary');

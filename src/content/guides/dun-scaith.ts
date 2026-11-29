@@ -1,8 +1,27 @@
-import { FULL_PARTY, inOrOut, lookAway, players, raidwide, ring, spreadOut, tankbuster } from '../../diagram/templates';
+import {
+  FULL_PARTY,
+  addsAppear,
+  chased,
+  frontalCone,
+  inOrOut,
+  lineAt,
+  linesPattern,
+  lookAway,
+  lookAwayFrom,
+  players,
+  proximityAway,
+  raidwide,
+  ring,
+  sideCleave,
+  soakTowers,
+  spreadOut,
+  stackOn,
+  tankbuster,
+} from '../../diagram/templates';
 import { polar } from '../../diagram/geometry';
 import type { DiagramDef, Effect } from '../../diagram/types';
 import type { Guide } from '../types';
-import { ACCESSED, wiki, xivapi } from './shared';
+import { ACCESSED, wiki, withVisuals, xivapi } from './shared';
 
 /**
  * Dun Scaith is a 24-player alliance raid. Diagrams show one 8-player party
@@ -220,7 +239,7 @@ const particleBeam: DiagramDef = {
   // Number and layout of towers are illustrative; the source does not give a count.
 };
 
-export const dunScaith: Guide = {
+const base: Guide = {
   dutyId: 'dun-scaith',
   difficulty: 'normal',
   encounters: [
@@ -401,6 +420,8 @@ export const dunScaith: Guide = {
             'Two blue tethers: stand in the perpendicular spot between them, avoiding the overlapping centre (death).',
             'Mixed tethers: stand under the other yellow-tethered Atomos.',
           ],
+          visualPending:
+            'The source describes where to stand relative to each Atomos but not the AoE shapes and positions precisely enough to draw them accurately. Needs footage before a diagram is added.',
           summary: true,
         },
         {
@@ -947,3 +968,431 @@ export const dunScaith: Guide = {
       'Single community source; boss order includes Proto Ultima (added after launch). Alliance assignments (which alliance takes towers/gate) are not documented in the source.',
   },
 };
+
+// ─────────────────────────── V2: a visual for every mechanic ───────────────────────────
+
+const ALLIANCE = 'One 8-player party of the 24-player alliance shown.';
+const ILLUSTRATIVE = 'Shape sizes and positions are illustrative.';
+
+const blackfire: DiagramDef = {
+  arena: { shape: 'circle' },
+  steps: [
+    { caption: 'Blackfire: several circles appear', duration: 1800 },
+    { caption: 'They grow — move into the widest gap', duration: 2600 },
+  ],
+  entities: [
+    { kind: 'boss', id: 'boss', pos: [0, 0] },
+    ...players(
+      FULL_PARTY,
+      Object.fromEntries(FULL_PARTY.map((m, i) => [m.id, [polar(i * 45, 16), polar(205 + (i % 4) * 6, 30 + (i % 2) * 6)]])),
+    ),
+  ],
+  effects: [
+    ...[0, 72, 144, 288].map((a): Effect => ({ kind: 'circle', at: polar(a, 26), r: 7, steps: [0, 0] })),
+    ...[0, 72, 144, 288].map((a): Effect => ({ kind: 'circle', at: polar(a, 26), r: 18, steps: [1, 1], resolve: 1 })),
+  ],
+  alt: 'Blackfire places several circles that grow. Players move into the largest gap between them before they reach full size.',
+  note: `${ALLIANCE} ${ILLUSTRATIVE}`,
+  keyStep: 1,
+};
+
+const debilitator: DiagramDef = {
+  arena: { shape: 'circle' },
+  steps: [
+    { caption: 'Fire-weak player; red and blue puddles spawn', duration: 2000 },
+    { caption: 'Step on red puddles to turn them blue', duration: 2400 },
+    { caption: 'Flameflow: fewer wrong puddles, less damage', duration: 2000 },
+  ],
+  entities: [
+    { kind: 'boss', id: 'boss', pos: [0, -30] },
+    ...players(FULL_PARTY, {
+      ...Object.fromEntries(FULL_PARTY.map((m, i) => [m.id, [polar(150 + i * 8, 16)]])),
+      d1: [[6, 0], [-20, 10], [-20, 10]],
+      d2: [[10, 6], [20, 12], [20, 12]],
+    }),
+  ],
+  effects: [
+    { kind: 'puddle', at: [-20, 10], r: 6, tone: 'fire', steps: [0, 0] },
+    { kind: 'puddle', at: [-20, 10], r: 6, tone: 'ice', steps: [1, 2] },
+    { kind: 'puddle', at: [20, 12], r: 6, tone: 'fire', steps: [0, 0] },
+    { kind: 'puddle', at: [20, 12], r: 6, tone: 'ice', steps: [1, 2] },
+    { kind: 'puddle', at: [0, 30], r: 6, tone: 'ice' },
+    { kind: 'marker', marker: 'target', on: 'd1', steps: [0, 0] },
+    { kind: 'raidwide', tone: 'fire', steps: [2, 2], resolve: 2 },
+  ],
+  alt: 'Players with Fire Resistance Down II step on red puddles to turn them blue (Water Resistance Down II players do the opposite). Flameflow then deals damage based on how many puddles are the wrong colour.',
+  note: `${ALLIANCE} Puddle count illustrative.`,
+  keyStep: 1,
+};
+
+const voidDeathIV: DiagramDef = {
+  arena: { shape: 'square', hazardSides: ['e', 'w'], wallSides: ['n', 's'], grid: true },
+  steps: [
+    { caption: 'Grey squares pulse on the deck', duration: 2000 },
+    { caption: 'Get off them before the cast ends', duration: 2400 },
+  ],
+  entities: [
+    { kind: 'boss', id: 'boss', pos: [0, -38] },
+    ...players(FULL_PARTY, {
+      t1: [[-30, -2], [-30, -32]],
+      t2: [[0, 2], [30, -2]],
+      h1: [[30, 30], [30, -30]],
+      h2: [[-2, 30], [-28, 2]],
+      d1: [[-30, 30], [-34, -34]],
+      d2: [[4, -2], [26, 4]],
+      d3: [[34, 34], [34, -24]],
+      d4: [[2, 34], [-24, 6]],
+    }),
+  ],
+  effects: [
+    { kind: 'cell', cell: [1, 1], tone: 'poison', resolve: 1 },
+    { kind: 'cell', cell: [0, 2], tone: 'poison', resolve: 1 },
+    { kind: 'cell', cell: [2, 2], tone: 'poison', resolve: 1 },
+    { kind: 'cell', cell: [1, 2], tone: 'poison', resolve: 1 },
+  ],
+  alt: 'Void Death IV makes some floor squares pulse; standing on one when the cast finishes is fatal, so players move to unmarked squares.',
+  note: `${ALLIANCE} Square size and pattern illustrative.`,
+  keyStep: 1,
+};
+
+const boltOfDarkness: DiagramDef = {
+  arena: { shape: 'square', hazardSides: ['e', 'w'], wallSides: ['n', 's'] },
+  steps: [
+    { caption: 'Deathgaze flies beside the north wall', duration: 2000 },
+    { caption: 'Go to the other wall', duration: 2400 },
+  ],
+  entities: [
+    { kind: 'boss', id: 'boss', pos: [[0, -20], [0, -44]] },
+    ...players(
+      FULL_PARTY,
+      Object.fromEntries(FULL_PARTY.map((m, i) => [m.id, [[-21 + (i % 4) * 14, i < 4 ? -30 : -10], [-21 + (i % 4) * 14, i < 4 ? 40 : 30]]])),
+    ),
+  ],
+  effects: [{ kind: 'line', from: [-60, -30], dir: 90, width: 40, length: 120, steps: [1, 1], resolve: 1 }],
+  alt: 'After Void Aero III, Deathgaze flies beside one purple wall and Bolt of Darkness covers that side of the deck. Players go to the opposite wall.',
+  note: `${ALLIANCE} Width of the column is illustrative.`,
+  keyStep: 1,
+};
+
+const blizzardII: DiagramDef = {
+  arena: { shape: 'square', hazardSides: ['e', 'w'], wallSides: ['n', 's'] },
+  steps: [
+    { caption: 'Void Blizzard II: fan-shaped AoE', duration: 1900 },
+    { caption: 'Move to the sides or the gaps', duration: 2400 },
+  ],
+  entities: [
+    { kind: 'boss', id: 'boss', pos: [0, -30], facing: 180 },
+    ...players(FULL_PARTY, {
+      t1: [[0, -16], [-30, -16]],
+      t2: [[6, 0], [30, -16]],
+      h1: [[-4, 10], [-30, 6]],
+      h2: [[4, 14], [30, 6]],
+      d1: [[-8, -4], [-36, -4]],
+      d2: [[8, -6], [36, -4]],
+      d3: [[-2, 22], [-24, 26]],
+      d4: [[2, 26], [24, 26]],
+    }),
+  ],
+  effects: [{ kind: 'cone', at: 'boss', dir: 180, angle: 70, r: 90, resolve: 1 }],
+  alt: 'Void Blizzard II fans out in front of Deathgaze; players move to either side out of the fan.',
+  note: `${ALLIANCE} Fan width illustrative.`,
+  keyStep: 1,
+};
+
+const atomosPhase = addsAppear({
+  adds: [
+    { id: 'a1', pos: [0, -40], label: 'Atomos' },
+    { id: 'a2', pos: [40, 0] },
+    { id: 'a3', pos: [0, 40] },
+    { id: 'a4', pos: [-40, 0] },
+    { id: 'jester', pos: [16, 16], label: 'Add' },
+  ],
+  moves: { d1: [20, 20], d2: [12, 20], d3: [22, 12], d4: [14, 12], t2: [18, 10] },
+  captions: ['Ferdiad untargetable; Atomos ring the arena', 'Kill the adds; stay out of the Atomos fronts'],
+  extra: [
+    { kind: 'line', from: [0, -40], dir: 180, width: 8, length: 80, tone: 'poison', steps: [1, 1] },
+    { kind: 'line', from: [-40, 0], dir: 90, width: 8, length: 80, tone: 'poison', steps: [1, 1] },
+  ],
+  alt: "During the Atomos phase, Wailing Atomos around the edge shoot lines (Ferdiad's Fool) in front of them. Players kill the adds while staying out of those lines.",
+  note: `${ALLIANCE} Add count and line positions illustrative.`,
+});
+
+export const dunScaith = withVisuals(base, {
+  // Deathgaze Hollow
+  'void-death-iv': voidDeathIV,
+  'bolt-of-darkness': boltOfDarkness,
+  'void-blizzard-ii': blizzardII,
+  'void-aero-ii': spreadOut({
+    targets: ['d1', 'h2', 't2'],
+    arena: ship,
+    captions: ['Green markers on three players', 'Drop the tornadoes away from everyone'],
+    alt: 'Three players get Void Aero II markers and move away from the party so their tornadoes land apart.',
+    note: ALLIANCE,
+  }),
+  'void-sprites': addsAppear({
+    arena: ship,
+    adds: [
+      { id: 's1', pos: [-26, 10], label: 'Sprite' },
+      { id: 's2', pos: [26, 10], label: 'Sprite' },
+    ],
+    bossAt: [0, -34],
+    moves: { d1: [-20, 18], d2: [-30, 20], d3: [20, 18], d4: [30, 20] },
+    captions: ['Two Void Sprites spawn', 'DPS kill them from behind'],
+    extra: [{ kind: 'cone', at: 's1', dir: 0, angle: 60, r: 18, tone: 'poison', steps: [1, 1] }],
+    alt: 'Two Void Sprites appear; DPS attack them from outside their frontal Dark II cone.',
+    note: ALLIANCE,
+  }),
+  // Ferdiad Hollow
+  'jesters-reward': sideCleave({
+    dangerDir: 90,
+    captions: ["Jester's Reward: half the room is covered", 'Get to the other half'],
+    alt: "Jester's Reward covers half of the room with a lethal AoE; everyone moves to the uncovered half.",
+  }),
+  blackfire,
+  debilitator,
+  'jesters-reap': frontalCone({
+    angle: 90,
+    r: 36,
+    captions: ["Jester's Reap: frontal cone", 'Only the tank in front'],
+    alt: "Jester's Reap hits a cone in front of Ferdiad; everyone except the tank stays out.",
+  }),
+  'abyssal-scythe': spreadOut({
+    targets: ['h1', 'd2', 'd4'],
+    captions: ['Red markers on three players', 'Marked players move away from others'],
+    alt: 'Three players are marked; they move away from the group so the scythes land apart.',
+    note: ALLIANCE,
+  }),
+  blackblot: stackOn({
+    target: 'h2',
+    captions: ['Stack marker on one player', 'Everyone stacks on them'],
+    alt: 'One player gets a stack marker; the party gathers on them to share the damage.',
+    note: ALLIANCE,
+  }),
+  'petrifying-eye': lookAwayFrom({
+    from: [28, -22],
+    addGaze: true,
+    label: 'Add',
+    caption: 'Petrifying Eye: turn away from the casting add.',
+    alt: 'An add casts a gaze; every player turns their back to that add.',
+    note: ALLIANCE,
+  }),
+  'atomos-phase': atomosPhase,
+  // Proto Ultima
+  'diffractive-laser': frontalCone({
+    angle: 100,
+    r: 46,
+    tankbuster: true,
+    captions: ['No cast bar: cone in front of Proto Ultima', 'Non-tanks never stand in front'],
+    alt: 'Diffractive Laser hits a cone in front of Proto Ultima without warning. Only the tank stands in front.',
+  }),
+  supernova: addsAppear({
+    adds: [
+      { id: 'c1', pos: polar(0, 34), label: 'Collector' },
+      { id: 'c2', pos: polar(120, 34) },
+      { id: 'c3', pos: polar(240, 34) },
+    ],
+    moves: { d1: polar(0, 27), d2: polar(120, 27), d3: polar(240, 27), d4: polar(10, 27), t2: polar(130, 27) },
+    captions: ['Supernova cast starts; three Aether Collectors spawn', 'Destroy all three, then kill the boss'],
+    extra: [{ kind: 'raidwide', tone: 'fire', steps: [0, 0] }],
+    alt: 'Proto Ultima begins Supernova and three Aether Collectors appear. The alliance destroys the collectors to make the boss vulnerable and kill it before the cast completes.',
+    note: ALLIANCE,
+  }),
+  'magitek-ray': linesPattern({
+    lines: [
+      { from: [0, 0], dir: 160, step: 1 },
+      { from: [0, 0], dir: 115, step: 2 },
+      { from: [0, 0], dir: 205, step: 2 },
+    ],
+    captions: ['No cast bar: first laser in a random direction', 'Step out of it', 'Two more fire 45° to each side'],
+    safe: { d1: [24, 6], d2: [-24, 6], d3: [10, 28], d4: [-12, 28], h1: [26, 16], h2: [-26, 16] },
+    alt: 'Magitek Ray fires one laser in a random direction, then two more at 45 degrees either side of it. Players move clear of all three lines.',
+    note: ALLIANCE,
+  }),
+  'citadel-buster': linesPattern({
+    lines: [{ from: [0, -60], dir: 180, width: 18, length: 120 }],
+    captions: ['Line telegraph through the middle', 'Step out to either side'],
+    safe: { t1: [-16, -14], h1: [-18, 10], h2: [18, 10], d1: [-20, 22], d2: [20, 22], d3: [-14, 28], d4: [14, 28] },
+    bossAt: [16, -30],
+    alt: 'Citadel Buster telegraphs a wide line through the middle of the arena; players step to either side.',
+    note: ALLIANCE,
+  }),
+  'flare-star': proximityAway({
+    at: [-20, -18],
+    captions: ['Flare Star proximity marker', 'Move as far away as possible'],
+    alt: 'A Flare Star marker deals less damage the farther you are; everyone moves to the far side.',
+    note: ALLIANCE,
+  }),
+  'light-pillar': chased({
+    target: 'd3',
+    captions: ['Light Pillar follows a player', 'Keep moving', 'It never catches a moving player'],
+    alt: 'Light Pillar circles follow random players; the targeted player keeps moving away from the group.',
+    note: ALLIANCE,
+  }),
+  dreadnaughts: addsAppear({
+    adds: [
+      { id: 'n1', pos: [-26, -10], label: 'Dreadnaught' },
+      { id: 'n2', pos: [26, -10], label: 'Dreadnaught' },
+    ],
+    moves: { t1: [-22, -16], t2: [22, -16] },
+    captions: ['Two Allagan Dreadnaughts spawn', 'Each tank picks one up'],
+    extra: [
+      { kind: 'cone', at: 'n1', dir: 330, angle: 70, r: 16, steps: [1, 1] },
+      { kind: 'circle', at: 'n2', r: 10, steps: [1, 1] },
+    ],
+    alt: 'Two Dreadnaughts appear and each tank holds one; players dodge their cone (Rotoswipe) and circle (Wrecking Ball).',
+    note: ALLIANCE,
+  }),
+  'proto-bits': addsAppear({
+    adds: ring(4, 28, 45).map((p, i) => ({ id: `b${i}`, pos: p, label: i === 0 ? 'Proto Bit' : undefined })),
+    moves: { d1: polar(45, 21), d2: polar(135, 21), d3: polar(225, 21), d4: polar(315, 21) },
+    captions: ['Immobile Proto Bits spawn', 'Kill them quickly'],
+    extra: [{ kind: 'donut', at: 'boss', inner: 12, outer: 17, steps: [1, 1] }],
+    alt: 'Several immobile Proto Bits appear around the arena; DPS kill them while avoiding the narrow donut and the large laser.',
+    note: ALLIANCE,
+  }),
+  // Scathach
+  'shadow-limbs': addsAppear({
+    adds: [{ id: 'limb', pos: [[30, -20], [22, -8]], label: 'Limb' }],
+    tethers: [['limb', 'h2']],
+    moves: { d1: [24, -4], d2: [28, -12], d3: [18, -4] },
+    captions: ['A Shadow Limb tethers to a player and follows', 'Face the limb; everyone kills it'],
+    alt: 'A giant Shadow Limb tethers to one player and walks toward them. That player faces it to stop it while others destroy it.',
+    note: ALLIANCE,
+  }),
+  cocoon: soakTowers({
+    bossAt: [0, 0],
+    towers: ring(4, 30, 45).map((at) => ({ at })),
+    assign: { h1: 0, h2: 1, d3: 2, d4: 3 },
+    captions: ['50%: Scathach cocoons; adds and towers appear', 'One player per tower; kill every add'],
+    alt: 'At half health Scathach enters a cocoon. One player stands in each tower while the rest kill all the adds before she emerges.',
+    note: `${ALLIANCE} Tower count illustrative.`,
+  }),
+  'shadow-links': {
+    arena: { shape: 'circle' },
+    steps: [
+      { caption: 'Shadows gather on the floor', duration: 2000 },
+      { caption: 'Stand still — moving players get grabbed', duration: 2400 },
+    ],
+    entities: [
+      { kind: 'boss', id: 'boss', pos: [0, -6], facing: 180 },
+      ...players(FULL_PARTY, {
+        ...Object.fromEntries(FULL_PARTY.map((m, i) => [m.id, [polar(110 + i * 20, 20)]])),
+        d4: [[24, 10], [30, 18]],
+      }),
+    ],
+    effects: [
+      { kind: 'raidwide', tone: 'poison' },
+      { kind: 'circle', at: [30, 18], r: 5, tone: 'poison', steps: [1, 1], resolve: 1 },
+    ],
+    alt: 'When shadows gather on the floor, everyone stops moving. A player who keeps moving is grabbed by shadow hands (Slow and Bleeding).',
+    note: ALLIANCE,
+    keyStep: 1,
+  },
+  'thirty-thorns': {
+    arena: { shape: 'circle' },
+    steps: [
+      { caption: 'Thirty Thorns: three hits on the tank', duration: 2200 },
+      { caption: 'Then a short melee-range burst: step out', duration: 2400 },
+    ],
+    entities: [
+      { kind: 'boss', id: 'boss', pos: [0, 0], facing: 0 },
+      ...players(FULL_PARTY, {
+        t1: [[0, -10], [0, -18]],
+        t2: [[8, 6], [16, 12]],
+        h1: [polar(150, 26)],
+        h2: [polar(210, 26)],
+        d1: [[-7, 6], [-15, 12]],
+        d2: [[7, 8], [14, 16]],
+        d3: [polar(170, 28)],
+        d4: [polar(190, 30)],
+      }),
+    ],
+    effects: [
+      { kind: 'marker', marker: 'tankbuster', on: 't1', steps: [0, 0], resolve: 0 },
+      { kind: 'circle', at: 'boss', r: 12, steps: [1, 1], resolve: 1 },
+    ],
+    alt: 'Thirty Thorns hits the tank three times, then a short melee-range AoE goes off around Scathach; melee step out of range.',
+    note: ALLIANCE,
+    keyStep: 1,
+  },
+  'thirty-arrows': linesPattern({
+    lines: [0, 45, 90, 135].map((a) => ({ from: polar(a + 180, 60, [10, 6]), dir: a, width: 6, length: 120 })),
+    captions: ['Blue pool, then an asterisk of lines', 'Stand between the lines'],
+    safe: { d1: polar(22, 22, [10, 6]), d2: polar(112, 22, [10, 6]), h1: polar(202, 22, [10, 6]), h2: polar(292, 22, [10, 6]) },
+    bossAt: [0, -36],
+    alt: 'Thirty Arrows marks a blue pool, then fires lines outward from it in an asterisk pattern. Players stand in the wedges between lines.',
+    note: `${ALLIANCE} Pattern shows the asterisk variant.`,
+  }),
+  'shadethrust-s': lineAt({
+    target: 'd2',
+    captions: ['Shadethrust: line toward a player', 'Sidestep'],
+    alt: 'Scathach thrusts a line toward one player, who steps sideways out of it.',
+    note: ALLIANCE,
+  }),
+  'nox-orbs': chased({
+    target: 'h1',
+    captions: ['Red and black marker on a player', 'Keep moving away from the group', 'The orbs land behind you'],
+    alt: 'A marked player keeps moving away from the party so the orbs that follow them land away from everyone.',
+    note: ALLIANCE,
+  }),
+  // Diabolos
+  'diabolic-gate': addsAppear({
+    adds: [{ id: 'gate', pos: [32, -18], label: 'Gate' }],
+    moves: { t2: [30, -14], d1: [34, -12], d2: [28, -20], h2: [36, -18] },
+    captions: ['Diabolic Gate opens', 'Gate team goes in and kills Shadow Dahak'],
+    alt: 'A gate opens at the arena edge. A team goes through it to kill the add inside; failing wipes the alliance.',
+    note: `${ALLIANCE} Which players form the gate team is a group decision.`,
+  }),
+  'nox-diabolos': chased({
+    target: 'd3',
+    captions: ['Nox: a big AoE chases a player', 'Run away from the alliance', 'Keep running until it ends'],
+    alt: 'Nox AoEs chase two players; each keeps running away from the alliance until the chase ends.',
+    note: ALLIANCE,
+  }),
+  blindside: stackOn({
+    target: 't1',
+    at: [0, -16],
+    captions: ['Blindside: stack marker on the tank', 'Stack on the tank'],
+    alt: 'Blindside places a stack marker on the tank; everyone shares it.',
+    note: ALLIANCE,
+  }),
+  'critical-gravity': soakTowers({
+    bossAt: [0, 0],
+    towers: [{ at: polar(60, 40), tone: 'fire' }, { at: polar(200, 40), tone: 'fire' }, { at: polar(300, 40), tone: 'fire' }],
+    assign: { t2: 0, h2: 1, d1: 2 },
+    captions: ['Red orbs at the arena edge', 'Soak them at the edge, away from the group'],
+    alt: 'Critical Gravity drops red orbs at the edge; players soak them out there so the splash misses the group.',
+    note: `${ALLIANCE} Orb count illustrative.`,
+  }),
+  omen: raidwide({ caption: 'Ruinous / Hollow Omen: raid-wide damage.', alt: 'Unavoidable raid-wide damage.' }),
+  'night-terror': stackOn({
+    target: 'd2',
+    captions: ['Night Terror: stack marker on a random player', 'Stack to share'],
+    alt: 'A random player gets a stack marker; everyone shares it.',
+    note: ALLIANCE,
+  }),
+  'shadethrust-d': linesPattern({
+    lines: [{ from: [0, 0], dir: 0, width: 14, length: 60 }],
+    captions: ['Shadethrust: line in front of Diabolos', 'Move to his sides or back'],
+    safe: { t1: [-14, -4] },
+    alt: 'Diabolos thrusts a line straight in front; everyone, tank included, moves to his sides or back.',
+    note: ALLIANCE,
+  }),
+  lifegate: addsAppear({
+    adds: [
+      { id: 'life', pos: [0, -24], label: 'Lifegate' },
+      { id: 'death1', pos: [-36, 12], label: 'Deathgate' },
+      { id: 'death2', pos: [36, 12] },
+    ],
+    bossAt: null,
+    moves: { d3: [-30, 14], d4: [-32, 8], d1: [-6, -18], d2: [6, -18], t1: [0, -18] },
+    captions: ['Lifegate intermission; Deathgates appear', 'Kill Deathgates when they spawn; kill the Lifegate five times'],
+    alt: 'Between phases the alliance kills the Lifegate five times, switching to Deathgates as they appear so no Blood Hounds spawn.',
+    note: ALLIANCE,
+  }),
+  'double-edge': tankbuster({
+    caption: 'Keen Edge: his hits get stronger while he takes damage over time.',
+    alt: 'Diabolos gains Keen Edge; heal the tank through stronger hits.',
+    note: ALLIANCE,
+  }),
+});

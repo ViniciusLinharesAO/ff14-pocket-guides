@@ -125,6 +125,8 @@ export const en = {
   'mech.consequence': 'Fail',
   'mech.yourRole': 'Your role',
   'mech.detailOnly': 'Detailed',
+  'mech.roleTips': 'Role tips',
+  'mech.visualPending': 'Diagram pending verification',
 
   'phase.variable': 'Order varies',
   'phase.fixed': 'Fixed order',

@@ -1,7 +1,7 @@
-import { frontalCone, inOrOut, LIGHT_PARTY, players } from '../../diagram/templates';
+import { frontalCone, inOrOut, LIGHT_PARTY, linesPattern, lineAt, players, tankbuster } from '../../diagram/templates';
 import type { DiagramDef } from '../../diagram/types';
 import type { Guide } from '../types';
-import { ACCESSED, wiki, xivapi } from './shared';
+import { ACCESSED, wiki, withVisuals, xivapi } from './shared';
 
 const party = LIGHT_PARTY;
 
@@ -134,7 +134,7 @@ const seedlings: DiagramDef = {
   keyStep: 1,
 };
 
-export const aurumVale: Guide = {
+const base: Guide = {
   dutyId: 'aurum-vale',
   difficulty: 'normal',
   encounters: [
@@ -371,3 +371,73 @@ export const aurumVale: Guide = {
       'Single community source plus game-data names. Patch 7.4 changed this dungeon (Duty Support); confirm abilities against current footage before approval.',
   },
 };
+
+/** A player with stacks walks to a Morbol Fruit at the edge and eats it. */
+const fruitWalk = (captions: [string, string], alt: string): DiagramDef => ({
+  arena: { shape: 'circle' },
+  steps: [
+    { caption: captions[0], duration: 2000 },
+    { caption: captions[1], duration: 2400 },
+  ],
+  entities: [
+    { kind: 'boss', id: 'boss', pos: [0, -6], facing: 0 },
+    { kind: 'add', id: 'fruit', pos: [-40, 12], label: 'Fruit', size: 3.2 },
+    ...players(party, {
+      t1: [[0, -18]],
+      h1: [[0, 18], [0, 18]],
+      d1: [[-10, 8], [-34, 12]],
+      d2: [[10, 8], [10, 8]],
+    }),
+  ],
+  effects: [
+    { kind: 'marker', marker: 'target', on: 'd1', steps: [0, 0] },
+    { kind: 'circle', at: 'fruit', r: 6, tone: 'safe' },
+    { kind: 'arrow', from: [-12, 8], to: [-32, 12], steps: [0, 0] },
+  ],
+  alt,
+  keyStep: 1,
+});
+
+export const aurumVale = withVisuals(base, {
+  'hundred-lashings': tankbuster({
+    party,
+    caption: 'Hundred Lashings lands on the tank.',
+    alt: 'Locksmith hits the tank in melee; the rest of the party is unaffected.',
+  }),
+  glower: lineAt({
+    party,
+    target: 'd2',
+    captions: ['Glower: laser aimed at a random player', 'Sidestep out of the line'],
+    alt: 'A rectangular laser fires from Coincounter toward one player, who steps sideways out of it.',
+  }),
+  '10-tonze-swipe': frontalCone({
+    party,
+    angle: 90,
+    r: 26,
+    captions: ['10-tonze Swipe: instant hit in front', 'Non-tanks stay out of the front'],
+    alt: 'An instant frontal attack; only the tank stands in front.',
+  }),
+  'burr-burrow': fruitWalk(
+    ['Burr Burrow hurts more per Burrs stack', 'At 2–3 stacks, eat a Morbol Fruit'],
+    'A player with several Burrs stacks walks to a Morbol Fruit at the edge to clear them.',
+  ),
+  'vine-probe': linesPattern({
+    party,
+    lines: [{ from: [0, 0], dir: 0, width: 11, length: 46 }],
+    captions: ['Vine Probe: column in front of her', 'Only the tank stands in it'],
+    alt: "Miser's Mistress hits a straight column in front of her; everyone except the tank stays out of it.",
+  }),
+  'hooked-burrs': {
+    arena: { shape: 'circle' },
+    steps: [{ caption: 'Hooked Burrs: one random player gains a Burrs stack.' }],
+    entities: [
+      { kind: 'boss', id: 'boss', pos: [0, -6], facing: 0 },
+      ...players(party, { t1: [0, -18], h1: [0, 18], d1: [-12, 8], d2: [12, 8] }),
+    ],
+    effects: [
+      { kind: 'marker', marker: 'target', on: 'd2' },
+      { kind: 'line', from: 'boss', dir: 'd2', width: 2, length: 16, tone: 'warn' },
+    ],
+    alt: 'A small hit from the boss on one player adds a Burrs stack; no movement needed, just track your stacks.',
+  },
+});

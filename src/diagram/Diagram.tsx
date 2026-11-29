@@ -174,6 +174,7 @@ export function Diagram({ def, autoplay, emphasis, compact }: Props) {
         </div>
       )}
       {isStatic && caption && <p className="diagram-caption static">{caption}</p>}
+      {def.note && <p className="diagram-note">{def.note}</p>}
     </div>
   );
 }

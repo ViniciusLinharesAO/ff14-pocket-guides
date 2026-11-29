@@ -25,6 +25,13 @@ describe('content validation', () => {
     );
   });
 
+  it('gives every documented mechanic a visual, with at most a few explicit pending ones', () => {
+    const all = guides.flatMap((g) => g.encounters.flatMap((e) => e.mechanics));
+    const pending = all.filter((m) => !m.diagram);
+    expect(pending.every((m) => !!m.visualPending)).toBe(true);
+    expect(pending.map((m) => m.id)).toEqual(['wormhole']);
+  });
+
   it('keeps every MVP guide pending human review', () => {
     for (const g of guides) expect(g.validation.status).toBe('pending-review');
   });

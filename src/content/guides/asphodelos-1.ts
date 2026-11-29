@@ -1,7 +1,8 @@
-import { FULL_PARTY, players, raidwide, sideCleave, tankbuster } from '../../diagram/templates';
-import type { DiagramDef, Vec } from '../../diagram/types';
+import { FULL_PARTY, enrage, players, raidwide, sideCleave, tankSwap, tankbuster } from '../../diagram/templates';
+import { polar } from '../../diagram/geometry';
+import type { DiagramDef, Effect, Vec } from '../../diagram/types';
 import type { Guide, Mechanic } from '../types';
-import { ACCESSED, wiki, xivapi } from './shared';
+import { ACCESSED, wiki, withVisuals, xivapi } from './shared';
 
 const P1N_SRC = wiki('Asphodelos:_The_First_Circle', 'P1N abilities, Intemperance rules, Shining Cells wedges.');
 const P1S_SRC = wiki(
@@ -231,7 +232,7 @@ const p1nMechanics: Mechanic[] = [
   },
 ];
 
-export const p1n: Guide = {
+const p1nBase: Guide = {
   dutyId: 'asphodelos-1',
   difficulty: 'normal',
   encounters: [
@@ -524,7 +525,7 @@ const p1sMechanics: Mechanic[] = [
   { ...p1nMechanics[8]!, id: 'slam-shut-s' },
 ];
 
-export const p1s: Guide = {
+const p1sBase: Guide = {
   dutyId: 'asphodelos-1',
   difficulty: 'savage',
   strategies: [
@@ -599,3 +600,145 @@ export const p1s: Guide = {
       'Cube diagram uses an illustrative crystal layout consistent with the stated rules, not a specific pull. Hook coverage and the Grace follow-up name need verification.',
   },
 };
+
+// ─────────────────────────── V2: a visual for every mechanic ───────────────────────────
+
+const RED = [0, 2, 4, 6];
+const BLUE = [1, 3, 5, 7];
+
+const shiningCells: DiagramDef = {
+  arena: { ...cells, scale: [1, 0.82] },
+  steps: [
+    { caption: 'Raid-wide hit; the arena shrinks', duration: 2000 },
+    { caption: 'Red and blue wedges remain for the next mechanics', duration: 2400 },
+  ],
+  entities: [
+    { kind: 'boss', id: 'boss', pos: [0, 0] },
+    ...players(FULL_PARTY, Object.fromEntries(FULL_PARTY.map((m, i) => [m.id, [polar(i * 45 + 22, 30), polar(i * 45 + 22, 26)]]))),
+  ],
+  effects: [{ kind: 'raidwide', steps: [0, 0], resolve: 0 }],
+  alt: 'Shining Cells deals raid-wide damage and shrinks the arena; the floor becomes alternating red and blue wedges, with the inner ring the opposite colour.',
+  keyStep: 1,
+};
+
+const slamShut: DiagramDef = {
+  arena: { ...cells, scale: [0.82, 1] },
+  steps: [{ caption: 'Slam Shut: raid-wide hit; the wedges disappear', duration: 2200 }],
+  entities: [
+    { kind: 'boss', id: 'boss', pos: [0, 0] },
+    ...players(FULL_PARTY, Object.fromEntries(FULL_PARTY.map((m, i) => [m.id, polar(i * 45 + 22, 26)]))),
+  ],
+  effects: [{ kind: 'raidwide', resolve: 0 }],
+  alt: 'Slam Shut ends the Shining Cells phase with unavoidable raid-wide damage.',
+};
+
+/** Aetherflail (Normal): flail half + orb colour at once → opposite colour on the safe half. */
+const aetherflailN: DiagramDef = {
+  arena: cells,
+  steps: [
+    { caption: 'Red orbs, flail whirling toward the east half', duration: 2200 },
+    { caption: 'Blue wedge on the west half', duration: 2600 },
+  ],
+  entities: [
+    { kind: 'boss', id: 'boss', pos: [0, 0], facing: 90 },
+    { kind: 'add', id: 'orb', pos: [8, -8], size: 2.2 },
+    ...players(FULL_PARTY, {
+      t1: [[0, -14], polar(225, 34)],
+      t2: [[12, 4], polar(315, 34)],
+      h1: [[-10, 10], polar(225, 43)],
+      h2: [[14, 14], polar(315, 43)],
+      d1: [[6, -14], polar(200, 12)],
+      d2: [[-12, -6], polar(340, 12)],
+      d3: [[4, 18], polar(270, 10)],
+      d4: [[18, -2], polar(250, 14)],
+    }),
+  ],
+  effects: [
+    { kind: 'half', at: [0, 0], dir: 90, resolve: 1 },
+    { kind: 'wedge', indices: RED, ring: 'outer', tone: 'fire', resolve: 1 },
+    { kind: 'wedge', indices: BLUE, ring: 'inner', tone: 'fire', resolve: 1 },
+  ],
+  alt: 'Aetherflail combines a flail on one half of the arena with the orb colour. With red orbs and the flail on the east, players stand on blue wedges on the west half.',
+  note: 'Example: red orbs, flail east.',
+  keyStep: 1,
+};
+
+/** Aetherflail (Savage): two flails back to back; one wedge safe for both. */
+const aetherflailS: DiagramDef = {
+  arena: cells,
+  steps: [
+    { caption: 'Red orbs; spike ball first (inner ring), hook second', duration: 2400 },
+    { caption: 'Spike ball: inner wedges and red wedges explode', duration: 2300 },
+    { caption: 'Hook: one half explodes — stay on outer blue, west', duration: 2300 },
+  ],
+  entities: [
+    { kind: 'boss', id: 'boss', pos: [0, 0], facing: 90 },
+    { kind: 'add', id: 'orb', pos: [8, -8], size: 2.2 },
+    ...players(FULL_PARTY, Object.fromEntries(FULL_PARTY.map((m, i) => [m.id, [polar(i * 45, 14), polar((i % 2 ? 315 : 225) + (i > 3 ? 8 : -8), 30 + (i % 4) * 4), polar((i % 2 ? 315 : 225) + (i > 3 ? 8 : -8), 30 + (i % 4) * 4)]]))),
+  ],
+  effects: [
+    { kind: 'wedge', indices: [0, 1, 2, 3, 4, 5, 6, 7], ring: 'inner', steps: [1, 1], resolve: 1 },
+    { kind: 'wedge', indices: RED, ring: 'outer', tone: 'fire', steps: [1, 2], resolve: 1 },
+    { kind: 'half', at: [0, 0], dir: 90, steps: [2, 2], resolve: 2 },
+  ],
+  alt: 'Example Aetherflail: red orbs, spike ball then hook. The spike ball hits all inner wedges, red wedges explode with each flail, and the hook covers one half. The only safe spots for both are the outer blue wedges on the far half.',
+  note: 'Example combination; hook coverage simplified to a half — see Details.',
+  keyStep: 2,
+};
+
+const shacklesOfTime: DiagramDef = {
+  arena: cells,
+  steps: [
+    { caption: 'Purple chains on one player', duration: 2000 },
+    { caption: 'They stand on red; everyone else on blue', duration: 2400 },
+    { caption: 'After the tankbuster, every red wedge explodes', duration: 2200 },
+  ],
+  entities: [
+    { kind: 'boss', id: 'boss', pos: [0, 0] },
+    ...players(FULL_PARTY, {
+      ...Object.fromEntries(FULL_PARTY.map((m, i) => [m.id, [polar(i * 45 + 10, 16), polar(45 + (i % 4) * 90, 34 + (i > 3 ? 6 : 0)), polar(45 + (i % 4) * 90, 34 + (i > 3 ? 6 : 0))]])),
+      d2: [polar(100, 16), polar(0, 36), polar(0, 36)],
+    }),
+  ],
+  effects: [
+    { kind: 'marker', marker: 'target', on: 'd2', steps: [0, 2] },
+    { kind: 'wedge', indices: RED, ring: 'outer', tone: 'fire', steps: [2, 2], resolve: 2 },
+    { kind: 'wedge', indices: BLUE, ring: 'inner', tone: 'fire', steps: [2, 2], resolve: 2 },
+  ],
+  alt: "Shackles of Time: the chained player stands on one colour (red here) and everyone else on the other. After the boss's next tankbuster, every wedge of the chained player's colour explodes.",
+  keyStep: 1,
+};
+
+const fourfold: DiagramDef = {
+  arena: { shape: 'square' },
+  steps: [{ caption: 'Everyone goes to their pre-assigned spot for their timer.' }],
+  entities: [{ kind: 'boss', id: 'boss', pos: [0, 0], size: 6 }, ...players(FULL_PARTY, assigned)],
+  effects: [
+    ...['t1', 't2', 'd1', 'd2'].map((on): Effect => ({ kind: 'marker', marker: 'proximity', on, r: 4 })),
+    ...['h1', 'h2', 'd3', 'd4'].map((on): Effect => ({ kind: 'marker', marker: 'target', on })),
+  ],
+  alt: 'Fourfold Shackles gives every player a red or purple chain with a timer. Players take their pre-assigned cardinal or corner so red chains hit the farthest players and purple chains the closest, never overlapping.',
+  note: 'Which timer maps to which spot is assigned by your group.',
+};
+
+const pitilessS = tankSwap({
+  knockback: true,
+  captions: ['Pitiless Flail on the main tank', 'Knockback; T1 gets magic vulnerability', 'T2 takes over immediately'],
+  alt: 'Pitiless Flail hits the main tank with a knockback and a magic vulnerability debuff. The off-tank takes over immediately; Grace and Purgation follow-ups are explained in the text.',
+});
+
+export const p1n = withVisuals(p1nBase, {
+  'shining-cells': shiningCells,
+  aetherflail: aetherflailN,
+  'slam-shut': slamShut,
+});
+
+export const p1s = withVisuals(p1sBase, {
+  'pitiless-flails': pitilessS,
+  'shining-cells-s': shiningCells,
+  'aetherflail-s': aetherflailS,
+  'shackles-of-time': shacklesOfTime,
+  'fourfold-shackles': fourfold,
+  lethe: enrage({ caption: 'Lethe: enrage at about 10 minutes.', alt: 'Lethe wipes the party; Erichthonios must die before it.' }),
+  'slam-shut-s': slamShut,
+});

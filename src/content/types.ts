@@ -113,6 +113,11 @@ export interface Mechanic {
   /** How to recover from a mistake (expandable). */
   recovery?: string;
   diagram?: DiagramDef;
+  /**
+   * Reason the functional visual is not available yet. Every mechanic needs
+   * either a diagram or this explicit pending marker (validated).
+   */
+  visualPending?: string;
   /** Included in Summary depth. Non-summary mechanics appear only in Detailed. */
   summary: boolean;
   /** Overrides keyed by strategy id. */

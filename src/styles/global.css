@@ -1395,14 +1395,13 @@ select,
 /* ───────────────────────── Mechanic card ───────────────────────── */
 .mech-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 500px), 1fr));
   gap: var(--gap);
   align-items: start;
 }
 .mech {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
+  container-type: inline-size;
+  position: relative;
   padding: var(--pad);
   border-radius: var(--radius);
   background: var(--surface);
@@ -1410,11 +1409,11 @@ select,
   border-left: 4px solid var(--low);
   scroll-margin-top: calc(var(--header-h) + 70px);
 }
-.mech.has-diagram {
-  grid-template-columns: minmax(0, 1fr) var(--diagram-size);
-}
 .mech.is-highlighted {
   box-shadow: 0 0 0 2px var(--accent);
+}
+.mech.has-my-tip {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 4%, var(--surface)), var(--surface) 60%);
 }
 .sev-border-lethal {
   border-left-color: var(--lethal);
@@ -1425,16 +1424,74 @@ select,
 .sev-border-moderate {
   border-left-color: var(--moderate);
 }
-.mech-body {
-  display: grid;
-  gap: 8px;
-  align-content: start;
+
+/* Inner layout: one grid, areas change with the card's own width (container query). */
+.mech-layout > * {
   min-width: 0;
 }
+.mech-layout {
+  --dcol: var(--diagram-size);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--dcol);
+  grid-template-areas:
+    'head diagram'
+    'action diagram'
+    'roles diagram'
+    'more diagram';
+  grid-template-rows: auto auto auto 1fr;
+  column-gap: 14px;
+  row-gap: 8px;
+}
 .mech-head {
+  grid-area: head;
   display: grid;
   gap: 5px;
 }
+.mech-action-block {
+  grid-area: action;
+  display: grid;
+  gap: 4px;
+  align-content: start;
+}
+.mech-roles {
+  grid-area: roles;
+  display: grid;
+  gap: 4px;
+  align-content: start;
+}
+.mech-more-wrap {
+  grid-area: more;
+}
+.mech-diagram {
+  grid-area: diagram;
+  align-self: start;
+}
+
+/* Narrow card: diagram sits beside the action, tips and details go full width. */
+@container (max-width: 470px) {
+  .mech-layout {
+    --dcol: clamp(128px, 42cqw, 190px);
+    grid-template-areas:
+      'head head'
+      'action diagram'
+      'roles roles'
+      'more more';
+    grid-template-rows: auto 1fr auto auto;
+    column-gap: 10px;
+  }
+}
+@container (max-width: 300px) {
+  .mech-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'head' 'action' 'diagram' 'roles' 'more';
+  }
+  .mech-diagram {
+    max-width: 240px;
+    justify-self: center;
+    width: 100%;
+  }
+}
+
 .mech-name {
   font-size: 17px;
   font-weight: 700;
@@ -1514,51 +1571,64 @@ select,
   font-size: 13px;
   color: var(--accent);
 }
-.mech-roles {
-  display: grid;
-  gap: 4px;
-}
-.cue {
-  display: grid;
-  grid-template-columns: 16px 52px 1fr;
-  align-items: start;
-  gap: 6px;
+
+/* Role tips: role glyph + name chip, then a short instruction. */
+.tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
   font-size: 13.5px;
-  padding: 5px 8px;
+  line-height: 1.35;
+  padding: 5px 8px 5px 5px;
   border-radius: 8px;
   background: var(--surface-2);
+  border: 1px solid transparent;
 }
-.cue .role-icon {
-  margin-top: 2px;
+.tip-role {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 1px 6px 1px 3px;
+  border-radius: 6px;
+  margin-top: 0.5px;
 }
-.cue-role {
-  font-weight: 700;
-  font-size: 12px;
-  margin-top: 1px;
-}
-.cue.role-tank .cue-role {
+.tip.role-tank .tip-role {
   color: var(--tank);
+  background: color-mix(in srgb, var(--tank) 14%, transparent);
 }
-.cue.role-healer .cue-role {
+.tip.role-healer .tip-role {
   color: var(--healer);
+  background: color-mix(in srgb, var(--healer) 14%, transparent);
 }
-.cue.role-dps .cue-role {
+.tip.role-dps .tip-role {
   color: var(--dps);
+  background: color-mix(in srgb, var(--dps) 14%, transparent);
 }
-.cue-text {
+.tip-text {
   color: var(--text-2);
 }
-.cue.is-mine {
-  background: color-mix(in srgb, var(--accent) 12%, var(--surface-2));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
+.tip.is-mine {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  background: color-mix(in srgb, var(--accent) 11%, var(--surface-2));
 }
-.cue.is-mine .cue-text {
+.tip.is-mine .tip-text {
   color: var(--text);
   font-weight: 600;
 }
-.cue.is-other {
-  opacity: 0.72;
+.tip.is-other {
+  opacity: 0.7;
 }
+@container (max-width: 380px) {
+  .tip-role-name {
+    display: none;
+  }
+}
+
 .mech-more {
   display: inline-flex;
   align-items: center;
@@ -1566,7 +1636,7 @@ select,
   width: fit-content;
   border: 0;
   background: none;
-  padding: 3px 0;
+  padding: 2px 0;
   color: var(--link);
   font-size: 13px;
   font-weight: 600;
@@ -1583,6 +1653,7 @@ select,
 .mech-details {
   display: grid;
   gap: 10px;
+  margin-top: 6px;
   padding-top: 8px;
   border-top: 1px solid var(--border);
   font-size: 13.5px;
@@ -1612,15 +1683,50 @@ select,
 .mech-details .uncertain h4 {
   color: var(--warn);
 }
-.mech-diagram {
-  min-width: 0;
+.diagram-pending {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px dashed color-mix(in srgb, var(--warn) 50%, var(--border));
+  background: color-mix(in srgb, var(--warn) 6%, var(--bg-2));
+  font-size: 12.5px;
+  color: var(--text-2);
 }
-
+.diagram-pending .icon,
+.diagram-pending strong {
+  color: var(--warn);
+}
 
 /* ───────────────────────── Diagram ───────────────────────── */
 .diagram {
+  container-type: inline-size;
   display: grid;
-  gap: 6px;
+  gap: 5px;
+}
+.diagram-note {
+  font-size: 11.5px;
+  font-style: italic;
+  color: var(--muted);
+  line-height: 1.3;
+}
+@container (max-width: 200px) {
+  .diagram-caption {
+    font-size: 11.5px;
+    min-height: 0;
+  }
+  .diagram-buttons .icon-btn.sm {
+    width: 24px;
+    height: 26px;
+  }
+  .diagram-controls {
+    grid-template-areas: 'cap' 'btns' 'dots';
+    grid-template-columns: 1fr;
+  }
+  .diagram-buttons {
+    justify-content: space-between;
+  }
 }
 .diagram-stage {
   position: relative;
@@ -2285,36 +2391,6 @@ select,
   }
 }
 @media (max-width: 560px) {
-  .mech.has-diagram {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .mech-diagram {
-    max-width: 290px;
-    width: 100%;
-    justify-self: center;
-  }
-  [data-density='compact'] .mech.has-diagram {
-    grid-template-columns: minmax(0, 1fr) 132px;
-  }
-  [data-density='compact'] .mech-diagram {
-    max-width: none;
-  }
-  [data-density='compact'] .diagram-caption {
-    display: none;
-  }
-  [data-density='compact'] .diagram-controls {
-    grid-template-areas: 'btns' 'dots';
-    grid-template-columns: 1fr;
-  }
-  [data-density='compact'] .diagram-buttons {
-    justify-content: space-between;
-  }
-  .cue {
-    grid-template-columns: 16px 1fr;
-  }
-  .cue-role {
-    display: none;
-  }
   .duty-row-side .unlock-btn.sm,
   .duty-row-side .icon-btn.sm {
     width: 30px;

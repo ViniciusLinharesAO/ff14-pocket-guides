@@ -1,8 +1,21 @@
-import { FULL_PARTY, frontalCone, players, raidwide, ring, spreadOut } from '../../diagram/templates';
+import {
+  FULL_PARTY,
+  addsAppear,
+  circlesUnder,
+  enrage,
+  frontalCone,
+  linesPattern,
+  players,
+  raidwide,
+  ring,
+  sequenceCircles,
+  sharedBuster,
+  spreadOut,
+} from '../../diagram/templates';
 import { polar } from '../../diagram/geometry';
 import type { DiagramDef, Effect, Vec } from '../../diagram/types';
 import type { Guide, Mechanic } from '../types';
-import { ACCESSED, wiki, xivapi } from './shared';
+import { ACCESSED, wiki, withVisuals, xivapi } from './shared';
 
 const NORMAL_SRC = wiki('The_Dancing_Plague', 'Normal phases, rune mechanics, add phase, Being Mortal.');
 const EX_SRC = wiki(
@@ -248,7 +261,7 @@ const normalMechanics: Mechanic[] = [
   },
 ];
 
-export const titaniaNormal: Guide = {
+const normalBase: Guide = {
   dutyId: 'dancing-plague',
   difficulty: 'normal',
   encounters: [
@@ -435,6 +448,191 @@ const brambles: DiagramDef = {
   keyStep: 1,
 };
 
+
+// ─────────────────────────── V2: a visual for every mechanic ───────────────────────────
+
+const phantomNormal: DiagramDef = {
+  ...phantomEx,
+  steps: [
+    { caption: 'Circle pattern', duration: 1800 },
+    { caption: 'Move away from Titania', duration: 2200 },
+    { caption: 'Donut pattern', duration: 1800 },
+    { caption: 'Get underneath her', duration: 2200 },
+  ],
+  alt: 'Phantom Rune resolves either as a circle around Titania (move away) or a donut (get underneath her).',
+  note: 'Normal-mode tell not confirmed — see Details.',
+};
+
+const radial = (centre: Vec, angles: number[], len = 120) =>
+  angles.map((a) => ({ from: polar(a + 180, len / 2, centre), dir: a, width: 6, length: len }));
+
+const growthNormal = linesPattern({
+  lines: [0, 45, 90, 135].flatMap((a) => radial([0, 0], [a])),
+  captions: ['Star marker in the centre', 'Roots spread along the lines — stand between them'],
+  safe: Object.fromEntries(FULL_PARTY.map((m, i) => [m.id, polar(22 + i * 45, 26)])),
+  bossAt: [0, -40],
+  alt: 'Growth Rune: roots spread along straight lines through the centre. Players stand in the wedges between the lines.',
+  note: 'Line layout illustrative.',
+});
+
+const frostNormal = sequenceCircles({
+  circles: [polar(300, 22), polar(60, 22), [0, 24]],
+  r: 15,
+  captions: ['Circles appear one after another', 'The first one goes off', 'Move into it before the next ones resolve'],
+  alt: 'Frost Rune circles resolve in the order they appeared. The party moves into the first circle once it has gone off.',
+  note: 'Circle count and positions illustrative.',
+});
+
+const puckNormal = addsAppear({
+  adds: [{ id: 'puck', pos: [0, -26], label: 'Puck' }],
+  bossAt: null,
+  moves: { t1: [0, -16], t2: [-30, 6] },
+  captions: ['Add phase: Puck needs his own tank', 'Nobody else in front of Puck'],
+  extra: [{ kind: 'cone', at: 'puck', dir: 180, angle: 100, r: 22, steps: [1, 1], resolve: 1 }],
+  alt: "Puck's Hard Swipe is an untelegraphed frontal arc on his tank; everyone else stays out of his front.",
+});
+
+const peaseNormal = circlesUnder({
+  targets: ['h1', 'd2', 'd3'],
+  r: 8,
+  captions: ['Peasebomb: ground markers under players', 'Step out of them'],
+  alt: "Peaseblossom's Peasebomb places ground AoE markers under players, who step out.",
+});
+
+const thunderPass: DiagramDef = {
+  arena: { shape: 'circle', edge: 'deadly' },
+  steps: [
+    { caption: 'Tether on a non-tank; 10y lightning hit', duration: 2200 },
+    { caption: 'Another player takes the tether, away from the group', duration: 2600 },
+    { caption: 'Next hit lands on the new holder', duration: 2200 },
+  ],
+  entities: [
+    { kind: 'boss', id: 'boss', pos: [0, -6] },
+    ...players(FULL_PARTY, {
+      t1: [[0, -18]],
+      t2: [[12, -10]],
+      h1: [[-14, 14]],
+      h2: [[14, 14]],
+      d1: [[-30, 10], [-30, 10], [-30, 10]],
+      d2: [[4, 22]],
+      d3: [[-8, 24]],
+      d4: [[20, 24], [30, 12], [32, 4]],
+    }),
+  ],
+  effects: [
+    { kind: 'tether', from: 'boss', to: 'd1', steps: [0, 0], tone: 'warn' },
+    { kind: 'circle', at: 'd1', r: 10, steps: [0, 0], resolve: 0, tone: 'warn' },
+    { kind: 'tether', from: 'boss', to: 'd4', steps: [1, 2], tone: 'warn' },
+    { kind: 'circle', at: 'd4', r: 10, steps: [2, 2], resolve: 2, tone: 'warn' },
+  ],
+  alt: 'Thunder Rune tethers a non-tank and hits a 10 yalm circle around them every 6 seconds. After a hit, a different player takes the tether away from the group, because a second hit with the debuff is fatal.',
+  keyStep: 1,
+};
+
+const thunderUnsynced: DiagramDef = {
+  ...thunderPass,
+  steps: [
+    { caption: 'Tank takes the tether', duration: 2200 },
+    { caption: 'Tank holds it away from the party', duration: 2600 },
+    { caption: 'Healer keeps the tank alive', duration: 2200 },
+  ],
+  entities: [
+    { kind: 'boss', id: 'boss', pos: [0, -6] },
+    ...players(FULL_PARTY, {
+      t1: [[0, -18], [-28, -18], [-30, -16]],
+      t2: [[12, -10]],
+      h1: [[-14, 14], [-16, 6], [-16, 6]],
+      h2: [[14, 14]],
+      d1: [[4, 22]],
+      d2: [[-4, 22]],
+      d3: [[-8, 26]],
+      d4: [[10, 26]],
+    }),
+  ],
+  effects: [
+    { kind: 'tether', from: 'boss', to: 't1', tone: 'warn' },
+    { kind: 'circle', at: 't1', r: 10, steps: [2, 2], resolve: 2, tone: 'warn' },
+    { kind: 'tether', from: 'h1', to: 't1', tone: 'safe', steps: [2, 2] },
+  ],
+  alt: 'Unsynced: the tank takes the Thunder Rune tether and keeps it away from the party while a healer keeps them alive.',
+};
+
+
+const SUP = ['t1', 't2', 'h1', 'h2'];
+const DPSIDS = ['d1', 'd2', 'd3', 'd4'];
+
+const biggerAdds: DiagramDef = {
+  arena: { shape: 'circle', edge: 'deadly' },
+  steps: [
+    { caption: 'Vines cover two opposite corners; knockback from the centre', duration: 2400 },
+    { caption: 'Supports and DPS stack on opposite sides', duration: 2400 },
+    { caption: 'Knockback carries each group into a free corner', duration: 2400 },
+  ],
+  entities: [
+    ...players(FULL_PARTY, {
+      ...Object.fromEntries(SUP.map((id, i) => [id, [polar(300 + i * 8, 14), polar(315, 6 + i * 0.5), polar(315, 34 + i * 2)]])),
+      ...Object.fromEntries(DPSIDS.map((id, i) => [id, [polar(120 + i * 8, 14), polar(135, 6 + i * 0.5), polar(135, 34 + i * 2)]])),
+    }),
+  ],
+  effects: [
+    { kind: 'cone', at: [0, 0], dir: 45, angle: 80, r: 60, tone: 'poison' },
+    { kind: 'cone', at: [0, 0], dir: 225, angle: 80, r: 60, tone: 'poison' },
+    { kind: 'knockback', at: [0, 0], r: 26, steps: [1, 2], resolve: 2, tone: 'warn' },
+    ...SUP.map((s, i): Effect => ({ kind: 'tether', from: s, to: DPSIDS[i]!, tone: 'safe', steps: [0, 1] })),
+  ],
+  alt: "Puck's Rebuke with Chain of Brambles: vines cover two opposite corner quadrants and a knockback fires from the centre. Supports and DPS stack on opposite sides so the knockback pushes them into the two free corners, breaking the tethers.",
+  note: 'Which diagonal the vines cover varies.',
+  keyStep: 1,
+};
+
+const growthEx = linesPattern({
+  lines: [...radial(polar(45, 30), [0, 45, 90, 135], 90), ...radial(polar(225, 30), [0, 45, 90, 135], 90)],
+  captions: ['Growth Rune: two radial patterns on opposite corners', 'Stand in the uncovered corners'],
+  safe: {
+    ...Object.fromEntries(SUP.map((id, i) => [id, polar(315 + (i - 1.5) * 6, 30)])),
+    ...Object.fromEntries(DPSIDS.map((id, i) => [id, polar(135 + (i - 1.5) * 6, 30)])),
+  },
+  bossAt: [0, 0],
+  alt: 'Growth Rune fires eight-way line patterns from two opposite corners (or opposite cardinal edges). The party waits in the two areas not covered.',
+  note: 'Corner variant shown.',
+});
+
+const frostEx = sequenceCircles({
+  circles: [[0, 0], polar(0, 30), polar(72, 30), polar(144, 30), polar(216, 30), polar(288, 30)],
+  r: 15,
+  captions: ['Nine 15y circles appear from the centre outward', 'The centre circle goes off first', 'Move into the centre before the outer ones resolve'],
+  alt: 'Frost Rune circles appear in sequence from the centre outward and resolve in the same order, so the party moves into the centre once it has gone off.',
+  note: 'Six of the nine circles drawn for clarity.',
+});
+
+const exAdds = addsAppear({
+  adds: [
+    { id: 'mustard', pos: [0, -30], label: 'Mustardseed' },
+    { id: 'puck', pos: [-30, 12], label: 'Puck' },
+    { id: 'pease', pos: [30, 12], label: 'Peaseblossom' },
+  ],
+  bossAt: null,
+  moves: { t1: [-24, 8], t2: [24, 8], d1: [-5, -22], d2: [5, -22], d3: [-9, -18], d4: [9, -18] },
+  captions: ['Three adds spawn; Titania is invulnerable', 'Tanks split Puck and Peaseblossom; DPS kill Mustardseed first'],
+  alt: 'In the add phase, the tanks take Puck and Peaseblossom apart from each other while DPS kill Mustardseed before Whispering Wind finishes.',
+});
+
+const puckEx = addsAppear({
+  adds: [{ id: 'puck', pos: [-30, 12], label: 'Puck' }],
+  bossAt: null,
+  moves: { t1: [-22, 8], d1: [-36, 4], d2: [-24, 20] },
+  captions: ['Puck: Pummel on his tank', 'Kill Puck second'],
+  extra: [{ kind: 'marker', marker: 'tankbuster', on: 't1', steps: [1, 1] }],
+  alt: "Puck's Pummel is a tankbuster that stacks Blunt Resistance Down on his tank; DPS kill Puck after Mustardseed.",
+});
+
+const peaseEx = spreadOut({
+  targets: ['h1', 'h2', 'd2', 'd4'],
+  r: 10,
+  captions: ['Peasebomb: 10y circles on four non-tanks', 'Marked players spread'],
+  alt: 'Peasebomb marks four random non-tanks with 10 yalm circles; they spread apart.',
+});
+
 const exMechanics: Mechanic[] = [
   { ...normalMechanics[0]!, roles: { tank: 'Mitigate and face her away from the party.', healer: 'Heal the tank through it.' } },
   { ...normalMechanics[1]! },
@@ -509,6 +707,7 @@ const exMechanics: Mechanic[] = [
           dps: 'If it lands on you, stack with the tank until it moves.',
         },
         details: ['Pre-marking the tank helps. Players report that jumping helps the tether transfer.'],
+        diagram: thunderUnsynced,
       },
     },
   },
@@ -623,7 +822,7 @@ const exMechanics: Mechanic[] = [
   },
 ];
 
-export const titaniaEx: Guide = {
+const exBase: Guide = {
   dutyId: 'dancing-plague',
   difficulty: 'extreme',
   strategies: [
@@ -726,3 +925,37 @@ export const titaniaEx: Guide = {
     notes: 'Phase rotations from a single community source. Unsynced strategy only changes Thunder Rune handling here.',
   },
 };
+
+export const titaniaNormal = withVisuals(normalBase, {
+  'phantom-rune': phantomNormal,
+  'growth-rune': growthNormal,
+  'frost-rune': frostNormal,
+  puck: puckNormal,
+  peaseblossom: peaseNormal,
+  'being-mortal': raidwide({
+    caption: 'Being Mortal: damage scales with the gauge filled during the add phase.',
+    alt: 'Being Mortal hits the whole party; the faster the adds die, the lower the damage.',
+  }),
+});
+
+export const titaniaEx = withVisuals(exBase, {
+  'thunder-rune': thunderPass,
+  'fae-light': sharedBuster({
+    captions: ['Fae Light: cone tankbuster, three times', 'Both tanks stack in front and share it'],
+    alt: 'Fae Light fires a shared cone tankbuster three times; both tanks stand together in front while everyone else stays behind.',
+  }),
+  'growth-rune-ex': growthEx,
+  'frost-rune-ex': frostEx,
+  'mustardseed-ex': exAdds,
+  'puck-ex': puckEx,
+  'peaseblossom-ex': peaseEx,
+  'bigger-adds': biggerAdds,
+  'being-mortal-ex': raidwide({
+    caption: 'Being Mortal: heavy party-wide damage; Phase 4 begins.',
+    alt: 'Being Mortal deals heavy damage to the whole party after the adds die.',
+  }),
+  'bright-sabbath-enrage': enrage({
+    caption: 'Bright Sabbath (Enrage) after the final Phantom Runes.',
+    alt: 'If Titania is still alive after the final pair of Phantom Runes, Bright Sabbath wipes the party.',
+  }),
+});

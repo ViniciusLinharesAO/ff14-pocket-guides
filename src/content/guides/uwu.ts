@@ -1,8 +1,20 @@
-import { FULL_PARTY, frontalCone, inOrOut, players, raidwide, ring, stackOn } from '../../diagram/templates';
+import {
+  FULL_PARTY,
+  addsAppear,
+  enrage,
+  frontalCone,
+  inOrOut,
+  linesPattern,
+  players,
+  raidwide,
+  ring,
+  stackOn,
+  tankSwap,
+} from '../../diagram/templates';
 import { polar } from '../../diagram/geometry';
-import type { DiagramDef, Effect } from '../../diagram/types';
+import type { DiagramDef, Effect, Vec } from '../../diagram/types';
 import type { Guide } from '../types';
-import { ACCESSED, wiki, xivapi } from './shared';
+import { ACCESSED, wiki, withVisuals, xivapi } from './shared';
 
 const SRC = wiki(
   "The_Weapon%27s_Refrain_(Ultimate)",
@@ -126,7 +138,7 @@ const eruption: DiagramDef = {
   keyStep: 1,
 };
 
-export const uwu: Guide = {
+const base: Guide = {
   dutyId: 'uwu',
   difficulty: 'ultimate',
   encounters: [
@@ -469,3 +481,226 @@ export const uwu: Guide = {
       'Partial guide: Garuda Summary and Ifrit essentials only. Titan, Lahabrea and Ultima Weapon are not written. Strategy notes follow the single community source; Ultimate groups often use other conventions.',
   },
 };
+
+// ─────────────────────────── V2: a visual for every mechanic ───────────────────────────
+
+const mesohigh: DiagramDef = {
+  arena: { shape: 'circle' },
+  steps: [
+    { caption: 'Adds east and west tether random players', duration: 2200 },
+    { caption: 'Players with Thermal Low take the tethers', duration: 2600 },
+  ],
+  entities: [
+    { kind: 'boss', id: 'boss', pos: [0, -24] },
+    { kind: 'add', id: 'west', pos: [-40, 0], label: 'Add', size: 3.6 },
+    { kind: 'add', id: 'east', pos: [40, 0], label: 'Add', size: 3.6 },
+    ...players(FULL_PARTY, {
+      t1: [[0, -34]],
+      t2: [[10, -14]],
+      h1: [[-8, 16], [-8, 16]],
+      h2: [[8, 16], [8, 16]],
+      d1: [[-14, 6], [-26, 2]],
+      d2: [[14, 6], [26, 2]],
+      d3: [[-4, 24]],
+      d4: [[4, 24]],
+    }),
+  ],
+  effects: [
+    { kind: 'tether', from: 'west', to: 'h1', steps: [0, 0], tone: 'danger' },
+    { kind: 'tether', from: 'east', to: 'h2', steps: [0, 0], tone: 'danger' },
+    { kind: 'tether', from: 'west', to: 'd1', steps: [1, 1], tone: 'warn' },
+    { kind: 'tether', from: 'east', to: 'd2', steps: [1, 1], tone: 'warn' },
+    { kind: 'marker', marker: 'target', on: 'd1' },
+    { kind: 'marker', marker: 'target', on: 'd2' },
+  ],
+  alt: 'Mesohigh tethers from the side adds to random players. Players carrying Thermal Low stacks (marked) step in to take the tethers; a player with no stacks would die.',
+  note: 'Marked players carry Thermal Low; who intercepts is pre-assigned.',
+  keyStep: 1,
+};
+
+const friction: DiagramDef = {
+  arena: { shape: 'circle' },
+  steps: [{ caption: 'Splash on a random player: everyone hit gains Thermal Low.' }],
+  entities: [
+    { kind: 'boss', id: 'boss', pos: [0, -24], facing: 180 },
+    ...players(FULL_PARTY, {
+      t1: [0, -36],
+      t2: [14, -16],
+      h1: [-22, 18],
+      h2: [24, 18],
+      d1: [-4, 10],
+      d2: [4, 14],
+      d3: [-10, 26],
+      d4: [12, 30],
+    }),
+  ],
+  effects: [
+    { kind: 'circle', at: 'd2', r: 8, resolve: 0 },
+    ...['d1', 'd2'].map((on): Effect => ({ kind: 'marker', marker: 'target', on })),
+  ],
+  alt: 'Friction splashes around a random player; everyone caught gains a Thermal Low stack. Groups decide in advance who takes extra stacks.',
+};
+
+const spiny = addsAppear({
+  adds: [{ id: 'spiny', pos: [[20, 10], [34, 18]], label: 'Spiny Plume' }],
+  tethers: [['spiny', 't2']],
+  moves: { t2: [28, 12], d1: [26, 20], d2: [36, 26] },
+  captions: ['Spiny Plume tethers its first attacker', 'Off-tank holds it; kill it after ≤2 Cyclones'],
+  extra: [{ kind: 'puddle', at: [34, 18], r: 6, tone: 'safe', steps: [1, 1] }],
+  alt: 'The off-tank holds Spiny Plume for at most two Cyclone hits, then it is killed. It leaves a Gigastorm bubble (green) that clears Thermal Low when stepped in.',
+});
+
+const satin = addsAppear({
+  adds: [
+    { id: 's1', pos: polar(60, 34), label: 'Satin' },
+    { id: 's2', pos: polar(120, 34) },
+    { id: 's3', pos: polar(240, 34) },
+    { id: 's4', pos: polar(300, 34) },
+  ],
+  tethers: [
+    ['s1', 'd1'],
+    ['s2', 'd2'],
+    ['s3', 'd3'],
+    ['s4', 'd4'],
+  ],
+  moves: { d1: polar(60, 26), d2: polar(120, 26), d3: polar(240, 26), d4: polar(300, 26) },
+  captions: ['Four Satin Plumes, each tethered to a DPS', 'Each DPS kills their plume'],
+  alt: 'Four Satin Plumes each tether one DPS; they must die before they put everyone to sleep.',
+});
+
+const crimson = linesPattern({
+  lines: [{ from: [0, -50], dir: 180, width: 18, length: 100 }],
+  captions: ['Ifrit jumps to the edge and charges', 'Get out of the dash path'],
+  safe: { t1: [-20, -10], t2: [20, -10], h1: [-22, 12], h2: [22, 12], d1: [-18, 24], d2: [18, 24], d3: [-26, 0], d4: [26, 0] },
+  bossAt: [0, -44],
+  alt: 'Crimson Cyclone: Ifrit jumps to the arena edge and dashes straight across; anyone in the path dies. Players move to either side.',
+});
+
+const radiant: DiagramDef = {
+  arena: { shape: 'circle' },
+  steps: [
+    { caption: 'Large circles: fire pillars in ~4s', duration: 2000 },
+    { caption: 'Leave the circles immediately', duration: 2400 },
+  ],
+  entities: [
+    { kind: 'boss', id: 'boss', pos: [0, -44], facing: 180 },
+    ...players(FULL_PARTY, Object.fromEntries(FULL_PARTY.map((m, i) => [m.id, [polar(i * 45, 12), polar(260 + i * 5, 36)]]))),
+  ],
+  effects: ([[0, 0], polar(45, 26), polar(135, 26), polar(225, 22)] as Vec[]).map((at): Effect => ({ kind: 'circle', at, r: 13, resolve: 1 })),
+  alt: 'Radiant Plume places large circles that erupt into fire pillars after about four seconds; players leave them at once.',
+  note: 'Pattern varies; this layout is illustrative.',
+  keyStep: 1,
+};
+
+const searing: DiagramDef = {
+  arena: { shape: 'circle' },
+  steps: [
+    { caption: 'Inferno Howl targets a healer', duration: 2000 },
+    { caption: 'Healer goes to the edge; Searing Wind pulses', duration: 2400 },
+    { caption: 'Keep it away from the group until it ends', duration: 2200 },
+  ],
+  entities: [
+    { kind: 'boss', id: 'boss', pos: [0, -10] },
+    ...players(FULL_PARTY, {
+      ...Object.fromEntries(FULL_PARTY.map((m, i) => [m.id, [polar(140 + i * 12, 20)]])),
+      h1: [[-16, 14], [-38, -10], [-38, -10]],
+    }),
+  ],
+  effects: [
+    { kind: 'marker', marker: 'target', on: 'h1', steps: [0, 0] },
+    { kind: 'circle', at: 'h1', r: 9, steps: [1, 1], resolve: 1, tone: 'fire' },
+    { kind: 'circle', at: 'h1', r: 9, steps: [2, 2], resolve: 2, tone: 'fire' },
+  ],
+  alt: 'Inferno Howl gives a healer Searing Wind, which pulses fire around them. The healer moves to the arena edge, away from the group.',
+  keyStep: 1,
+};
+
+const nails = addsAppear({
+  adds: [
+    { id: 'n1', pos: [-14, -14], label: 'Nail' },
+    { id: 'n2', pos: [14, -10] },
+    { id: 'n3', pos: [-30, 22] },
+    { id: 'n4', pos: [32, 24] },
+  ],
+  moves: { d1: [-18, -8], d2: [-10, -8], d3: [-20, -16], d4: [-8, -18] },
+  captions: ['Four Infernal Nails spawn in two pairs', 'Kill them one at a time'],
+  extra: [{ kind: 'raidwide', tone: 'fire', steps: [1, 1], resolve: 1 }],
+  alt: 'Ifrit summons four Infernal Nails. Each nail death causes raid-wide damage and a short vulnerability, so they are destroyed one at a time.',
+  note: 'Nail positions are random; the pair layout shown is illustrative.',
+});
+
+const vulcan: DiagramDef = {
+  arena: { shape: 'circle' },
+  steps: [
+    { caption: 'Vulcan Burst: AoE under Ifrit with a big knockback', duration: 2000 },
+    { caption: 'Knocked outward — not into the wall', duration: 2400 },
+  ],
+  entities: [
+    { kind: 'boss', id: 'boss', pos: [0, 0] },
+    ...players(FULL_PARTY, Object.fromEntries(FULL_PARTY.map((m, i) => [m.id, [polar(i * 45 + 20, 9), polar(i * 45 + 20, 34)]]))),
+  ],
+  effects: [
+    { kind: 'circle', at: 'boss', r: 14, resolve: 0, steps: [0, 0] },
+    { kind: 'knockback', at: 'boss', r: 30, resolve: 1, tone: 'warn' },
+  ],
+  alt: 'Vulcan Burst hits around Ifrit with a large knockback; players should be positioned so they are not thrown into the arena wall.',
+};
+
+const fetters: DiagramDef = {
+  arena: { shape: 'circle' },
+  steps: [
+    { caption: 'A DPS and the off-tank are fettered', duration: 2000 },
+    { caption: 'Stay close to each other', duration: 2400 },
+  ],
+  entities: [
+    { kind: 'boss', id: 'boss', pos: [0, -6] },
+    ...players(FULL_PARTY, {
+      t1: [[0, -18]],
+      t2: [[16, -8], [8, 10]],
+      h1: [[-14, 16]],
+      h2: [[16, 20]],
+      d1: [[-6, 24], [3, 14]],
+      d2: [[8, 26]],
+      d3: [[-20, 4]],
+      d4: [[22, 4]],
+    }),
+  ],
+  effects: [{ kind: 'tether', from: 't2', to: 'd1', tone: 'fire' }],
+  alt: 'Infernal Fetters tethers a DPS to the second player on enmity. They stay close together; separating them increases the damage.',
+  keyStep: 1,
+};
+
+export const uwu = withVisuals(base, {
+  'wicked-tornado': inOrOut({
+    shape: 'donut',
+    r: 9,
+    captions: ['Wicked Tornado (awakened)', 'Get inside her hitbox'],
+    alt: 'Wicked Tornado is lethal everywhere except inside Garuda’s hitbox (or far away).',
+  }),
+  mesohigh,
+  downburst: frontalCone({
+    angle: 90,
+    r: 36,
+    tankbuster: true,
+    captions: ['No cast bar: Downburst cleave on the tank', 'Point Garuda away from the party'],
+    alt: 'Downburst is an untelegraphed frontal cleave on the main tank; everyone else stays out of the front.',
+  }),
+  friction,
+  'spiny-plume': spiny,
+  'satin-plume': satin,
+  'aerial-blast': enrage({
+    caption: 'Aerial Blast: Garuda phase enrage.',
+    alt: 'After the final Slipstream, Aerial Blast wipes the raid if Garuda is still alive.',
+  }),
+  'crimson-cyclone': crimson,
+  'radiant-plume': radiant,
+  'searing-wind': searing,
+  'infernal-nails': nails,
+  incinerate: tankSwap({
+    captions: ['Incinerate on the main tank', 'Fire Resistance Down applied', 'Swap tanks (or invuln)'],
+    alt: 'Incinerate is cast three times; the tanks swap between casts because of the Fire Resistance Down debuff.',
+  }),
+  hellfire: raidwide({ caption: 'Hellfire: massive raid-wide damage.', alt: 'Hellfire hits the whole raid; mitigate and heal.' }),
+  'vulcan-burst': vulcan,
+  'infernal-fetters': fetters,
+});

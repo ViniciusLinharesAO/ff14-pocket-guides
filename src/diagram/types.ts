@@ -202,4 +202,6 @@ export interface DiagramDef {
    * manual (or reduced motion), so a paused diagram still communicates the answer.
    */
   keyStep?: number;
+  /** Short visible note, e.g. "One party of the alliance shown". */
+  note?: string;
 }
