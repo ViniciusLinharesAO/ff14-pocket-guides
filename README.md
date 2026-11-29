@@ -16,7 +16,16 @@ Find a duty quickly, identify the current boss or mechanic, and understand what 
 
 ## Project status
 
-Planning only. The product discovery decisions are recorded below; the application and guides have not yet been implemented.
+MVP implementation in progress on the `implementation/claude` branch: a static React/TypeScript app with search, Duty Roulette and catalog browsing, unlock tracking, animated arena diagrams and draft guides for the five representative duties. **All guide content is an AI-assisted draft pending maintainer review.** See [implementation notes](docs/implementation.md).
+
+## Running locally
+
+```sh
+npm install
+npm run dev      # start the dev server
+npm run check    # typecheck, lint, unit/content tests and production build
+npm run preview  # serve the production build
+```
 
 ## Documentation
 
@@ -25,6 +34,7 @@ Planning only. The product discovery decisions are recorded below; the applicati
 - [Architecture](docs/architecture.md)
 - [Content production and validation](docs/content-guidelines.md)
 - [Roadmap and MVP acceptance](docs/roadmap.md)
+- [MVP implementation notes](docs/implementation.md)
 - [Agent instructions](AGENTS.md)
 
 ## Contributions

@@ -167,10 +167,21 @@ function GuideView({
     }
   };
 
-  // Remember which boss was open.
+  // Remember which boss was open (or scrolled to, in full view) for quick resume.
+  const remembered = prefs.view === 'single' ? current.id : activeSection;
   useEffect(() => {
-    if (prefs.view === 'single') update((s) => (s.lastBoss[key] === current.id ? s : { ...s, lastBoss: { ...s.lastBoss, [key]: current.id } }));
-  }, [current.id, key, prefs.view]);
+    update((s) => (s.lastBoss[key] === remembered ? s : { ...s, lastBoss: { ...s.lastBoss, [key]: remembered } }));
+  }, [remembered, key]);
+
+  // Full view: deep links (and switching from single view) land on the linked boss.
+  useLayoutEffect(() => {
+    if (prefs.view !== 'full' || mechanic) return;
+    const target = encounterId ?? lastBoss;
+    if (!target || target === encounters[0]!.id) return;
+    document.getElementById(`enc-${target}`)?.scrollIntoView({ block: 'start' });
+    // Only on entry/link change, not on every lastBoss update while scrolling.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [prefs.view, encounterId]);
 
   // Jump to a mechanic from search.
   useLayoutEffect(() => {

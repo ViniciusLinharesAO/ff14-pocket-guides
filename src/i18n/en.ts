@@ -21,6 +21,8 @@ export const en = {
   'search.noGuide': 'No guide yet',
   'search.close': 'Close search',
 
+  'home.heroA': 'Know the fight',
+  'home.heroB': 'at a glance.',
   'home.continue': 'Continue',
   'home.continueAt': 'Resume at {boss}',
   'home.roulettes': 'Duty Roulette',
@@ -70,6 +72,7 @@ export const en = {
   'coverage.summary': 'Summary',
   'coverage.detailed': 'Detailed',
   'coverage.bosses': '{covered}/{total}',
+  'coverage.plusPartial': '(+{n} partial)',
   'coverage.notCovered': 'Not covered yet',
   'coverage.notCoveredBody':
     'This encounter has mechanics, but they have not been documented here yet. Check the sources below in the meantime.',

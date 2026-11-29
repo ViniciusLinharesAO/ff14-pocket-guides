@@ -39,4 +39,4 @@ State what changed, which files, actual checks performed, unresolved problems an
 
 ## Current status
 
-Documentation-only discovery baseline. The initial representative duty set and near-term progression-based content priority are in the roadmap. Do not assume the application or content schema already exists.
+The maintainer authorized the Phase 1 MVP implementation (branch `implementation/claude`). The application, content schema (`src/content/types.ts`), diagram library and draft guides for the representative duties exist; see [implementation notes](docs/implementation.md). All guides are pending maintainer review. Do not expand the guide catalog beyond the roadmap without a request.

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { CoverageLevel, Duty, DutyVariant, MechanicCategory, Role, Severity } from '../content/types';
-import { expansions } from '../content';
+import { expansions, type GuideCoverage } from '../content';
 import { t } from '../i18n';
 import { Icon } from './Icon';
 import { RoleGlyph } from '../diagram/ArenaSvg';
@@ -99,4 +99,13 @@ export function Meta({ items }: { items: string[] }) {
 export function DifficultyTag({ difficulty }: { difficulty: DutyVariant['difficulty'] }) {
   if (difficulty === 'normal') return null;
   return <span className={`diff diff-${difficulty}`}>{t(`difficulty.${difficulty}`)}</span>;
+}
+
+/** "Summary 3/3 · Detailed 1/5 (+2 partial)" — counts complete encounters, flags partial ones. */
+export function coverageText(cov: GuideCoverage) {
+  const part = (label: string, c: GuideCoverage['summary']) => {
+    const partial = c.covered - c.complete;
+    return `${label} ${c.complete}/${c.total}${partial > 0 ? ` ${t('coverage.plusPartial', { n: partial })}` : ''}`;
+  };
+  return `${part(t('coverage.summary'), cov.summary)} · ${part(t('coverage.detailed'), cov.detailed)}`;
 }

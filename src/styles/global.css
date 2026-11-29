@@ -769,11 +769,20 @@ kbd {
 
 /* ───────────────────────── Home ───────────────────────── */
 .hero {
+  position: relative;
   display: grid;
   gap: 16px;
   padding: 28px 0 22px;
   max-width: 680px;
   margin: 0 auto;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: -40px -30% 0;
+  z-index: -1;
+  background: radial-gradient(closest-side, var(--accent-soft), transparent 70%);
+  pointer-events: none;
 }
 .hero-title {
   font-size: clamp(26px, 5vw, 38px);

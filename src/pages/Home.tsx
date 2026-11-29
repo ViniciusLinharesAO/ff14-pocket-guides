@@ -3,7 +3,7 @@ import type { DutyType } from '../content/types';
 import { t } from '../i18n';
 import { href } from '../router';
 import { useStore } from '../state/store';
-import { CoverageBadge, DifficultyTag, Meta, dutyMeta } from '../ui/bits';
+import { CoverageBadge, DifficultyTag, Meta, coverageText, dutyMeta } from '../ui/bits';
 import { DutyRow } from '../ui/DutyRow';
 import { Icon } from '../ui/Icon';
 import { SearchBox } from '../ui/Search';
@@ -23,7 +23,7 @@ export function Home() {
     <div className="page home">
       <section className="hero">
         <h1 className="hero-title">
-          Know the fight <span>at a glance.</span>
+          {t('home.heroA')} <span>{t('home.heroB')}</span>
         </h1>
         <SearchBox large />
       </section>
@@ -88,8 +88,7 @@ export function Home() {
                   <span className="guide-card-cov">
                     <CoverageBadge level={cov.level} />
                     <span className="cov-detail">
-                      {t('coverage.summary')} {cov.summary.covered}/{cov.summary.total} · {t('coverage.detailed')}{' '}
-                      {cov.detailed.covered}/{cov.detailed.total}
+                      {coverageText(cov)}
                     </span>
                   </span>
                 </a>

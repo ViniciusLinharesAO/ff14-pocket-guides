@@ -2,7 +2,7 @@ import { getGuide, guideCoverage } from '../content';
 import type { CatalogRow } from '../content/filter';
 import { t } from '../i18n';
 import { href } from '../router';
-import { CoverageBadge, DifficultyTag, Meta, dutyMeta } from './bits';
+import { CoverageBadge, DifficultyTag, Meta, coverageText, dutyMeta } from './bits';
 import { FavoriteButton, UnlockButton } from './Toggles';
 
 export function DutyRow({ row, showUnlock = true }: { row: CatalogRow; showUnlock?: boolean }) {
@@ -22,9 +22,7 @@ export function DutyRow({ row, showUnlock = true }: { row: CatalogRow; showUnloc
           {!guide && <span className="no-guide-label">{t('coverage.none')}</span>}
           {guide && (
             <span className="cov-detail" title={`${t('coverage.summary')} / ${t('coverage.detailed')}`}>
-              {t('coverage.summary')} {cov.summary.covered}/{cov.summary.total}
-              {' · '}
-              {t('coverage.detailed')} {cov.detailed.covered}/{cov.detailed.total}
+              {coverageText(cov)}
             </span>
           )}
         </span>

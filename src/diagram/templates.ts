@@ -115,7 +115,7 @@ export function tankbuster(opts: { party?: PartyMember[]; caption: string; alt: 
   const party = opts.party ?? FULL_PARTY;
   const tanks = party.filter((m) => m.role === 'tank');
   const others = party.filter((m) => m.role !== 'tank');
-  const back = ring(others.length, 22, 120).map((_, i) => polar(130 + (100 / Math.max(1, others.length - 1)) * i, 22));
+  const back = others.map((_, i) => polar(115 + (130 / Math.max(1, others.length - 1)) * i, i % 2 ? 30 : 21));
   const positions: Record<string, Vec> = {};
   tanks.forEach((m, i) => (positions[m.id] = opts.shared ? cluster(tanks.length, [0, -14], 2.5)[i]! : i === 0 ? [0, -14] : [10, -18]));
   others.forEach((m, i) => (positions[m.id] = back[i]!));
