@@ -1,9 +1,8 @@
 import type { ReactNode } from 'react';
-import type { CoverageLevel, Duty, DutyType, DutyVariant, MechanicCategory, Role, RouletteId, Severity } from '../content/types';
+import type { CoverageLevel, Duty, DutyType, DutyVariant, MechanicCategory, RouletteId, Severity } from '../content/types';
 import { expansions, type GuideCoverage } from '../content';
 import { t } from '../i18n';
 import { Icon } from './Icon';
-import { RoleGlyph } from '../diagram/ArenaSvg';
 
 export function Segmented<T extends string>({
   label,
@@ -69,13 +68,7 @@ export function CategoryTags({ categories, iconsOnly }: { categories: MechanicCa
   );
 }
 
-export function RoleIcon({ role, size = 16 }: { role: Role; size?: number }) {
-  return (
-    <svg className={`role-icon role-${role}`} width={size} height={size} viewBox="-5 -5 10 10" aria-hidden>
-      <RoleGlyph role={role} />
-    </svg>
-  );
-}
+export { RoleIcon } from './RoleIcon';
 
 export function dutyMeta(duty: Duty, variant: DutyVariant) {
   const exp = expansions.find((e) => e.id === duty.expansion);

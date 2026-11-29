@@ -74,7 +74,7 @@ export function MechanicCard({ mechanic: m, role, autoplay, compact, index, note
           {ordered.map((r) => (
             <li key={r} className={`tip role-${r}${role === r ? ' is-mine' : ''}${role && role !== r ? ' is-other' : ''}`}>
               <span className="tip-role">
-                <RoleIcon role={r} size={14} />
+                <RoleIcon role={r} size={18} />
                 <span className="tip-role-name">{t(`role.${r}`)}</span>
               </span>
               <span className="tip-text">{m.roles![r]}</span>

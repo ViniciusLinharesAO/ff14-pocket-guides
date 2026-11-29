@@ -66,7 +66,7 @@ export function Settings() {
                 value: r,
                 label: (
                   <>
-                    <RoleIcon role={r} size={14} /> {t(`role.${r}`)}
+                    <RoleIcon role={r} size={18} /> {t(`role.${r}`)}
                   </>
                 ),
               })),

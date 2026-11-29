@@ -293,7 +293,7 @@ function GuideView({
                 value: r,
                 label: (
                   <>
-                    <RoleIcon role={r} size={14} />
+                    <RoleIcon role={r} size={18} />
                     <span className="seg-text">{t(`role.${r}`)}</span>
                   </>
                 ),

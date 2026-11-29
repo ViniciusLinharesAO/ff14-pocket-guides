@@ -43,4 +43,4 @@ Issues and pull requests are welcome. All contributions, including AI-assisted g
 
 ## Language and license
 
-The initial site will be in English; Brazilian Portuguese is the first planned additional language. The code is licensed under [MIT](LICENSE). Final Fantasy XIV and its associated trademarks and third-party materials belong to their respective rights holders. The MIT license does not grant rights over those materials. This is an independent fan project, not affiliated with or endorsed by Square Enix.
+The initial site will be in English; Brazilian Portuguese is the first planned additional language. The code is licensed under [MIT](LICENSE). Final Fantasy XIV and its associated trademarks and third-party materials belong to their respective rights holders. The MIT license does not grant rights over those materials. The official role icons in `public/third-party/square-enix/` are Square Enix materials used under its Materials Usage Policy and are not MIT-licensed; see the [notice](public/third-party/square-enix/NOTICE.md). This is an independent fan project, not affiliated with or endorsed by Square Enix.

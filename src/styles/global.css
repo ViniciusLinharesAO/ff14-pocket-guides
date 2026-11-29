@@ -616,17 +616,12 @@ kbd {
   margin: 0 6px;
   opacity: 0.6;
 }
-.role-icon .tok {
-  stroke: none;
-}
-.role-icon.role-tank .tok {
-  fill: var(--tank);
-}
-.role-icon.role-healer .tok {
-  fill: var(--healer);
-}
-.role-icon.role-dps .tok {
-  fill: var(--dps);
+.role-icon {
+  flex: none;
+  display: inline-block;
+  vertical-align: middle;
+  border-radius: 3px;
+  user-select: none;
 }
 
 /* ───────────────────────── Search ───────────────────────── */
