@@ -16,7 +16,16 @@ Find a duty quickly, identify the current boss or mechanic, and understand what 
 
 ## Project status
 
-Planning only. The product discovery decisions are recorded below; the application and guides have not yet been implemented.
+Live at **https://rannieryjesuino.github.io/ff14-pocket-guides/** (deployed from `main` by GitHub Actions). The MVP is a static React/TypeScript app with search, Duty Roulette and catalog browsing, unlock tracking, animated arena diagrams and draft guides for the five representative duties. **All guide content is an AI-assisted draft pending maintainer review.** See [implementation notes](docs/implementation.md).
+
+## Running locally
+
+```sh
+npm install
+npm run dev      # start the dev server
+npm run check    # typecheck, lint, unit/content tests and production build
+npm run preview  # serve the production build
+```
 
 ## Documentation
 
@@ -25,6 +34,7 @@ Planning only. The product discovery decisions are recorded below; the applicati
 - [Architecture](docs/architecture.md)
 - [Content production and validation](docs/content-guidelines.md)
 - [Roadmap and MVP acceptance](docs/roadmap.md)
+- [MVP implementation notes](docs/implementation.md)
 - [Agent instructions](AGENTS.md)
 
 ## Contributions
@@ -33,4 +43,4 @@ Issues and pull requests are welcome. All contributions, including AI-assisted g
 
 ## Language and license
 
-The initial site will be in English; Brazilian Portuguese is the first planned additional language. The code is licensed under [MIT](LICENSE). Final Fantasy XIV and its associated trademarks and third-party materials belong to their respective rights holders. The MIT license does not grant rights over those materials. This is an independent fan project, not affiliated with or endorsed by Square Enix.
+The initial site will be in English; Brazilian Portuguese is the first planned additional language. The code is licensed under [MIT](LICENSE). Final Fantasy XIV and its associated trademarks and third-party materials belong to their respective rights holders. The MIT license does not grant rights over those materials. The official role icons in `public/third-party/square-enix/` are Square Enix materials used under its Materials Usage Policy and are not MIT-licensed; see the [notice](public/third-party/square-enix/NOTICE.md). This is an independent fan project, not affiliated with or endorsed by Square Enix.
