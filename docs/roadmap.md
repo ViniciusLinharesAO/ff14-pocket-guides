@@ -2,7 +2,7 @@
 
 ## Phase 0 — Discovery (completed)
 
-24 product discovery questions settled product direction, UX, catalog/navigation, guide workflow, infrastructure, scope and licensing. This documentation is the output. Implementation has not started.
+24 product discovery questions settled product direction, UX, catalog/navigation, guide workflow, infrastructure, scope and licensing. The discovery documentation is the output. Three independent MVP v1 implementations have since been reviewed; see [retrospective](mvp-v1-retrospective.md). The main branch remains the shared specification baseline.
 
 ## Phase 1 — Representative MVP
 
@@ -20,13 +20,19 @@ Validate representative normal and advanced versions; ensure the model and UI ca
 
 Suggested execution order (not separately approved): establish minimal static app and data contracts; prototype representative Summary/diagram; validate navigation, responsive behavior and local preferences; exercise advanced content/variants and refine model; manually review and approve content; configure deployment and confirm acceptance.
 
+### MVP v2 refinement
+
+Iterate independently on the existing experimental implementations using the approved shared requirements from the v1 retrospective. Prioritize visual coverage of every documented mechanic, consistent role tokens and highlighting, contextual role tips, thematic discovery screens, and efficient combat card/header layouts. Preserve each implementation's creative freedom. No expansion of the approved duty scope, stack change or production deployment is implied by this refinement. Treat limitations of the first MVP as observations, not definitive judgments of model capability.
+
 ### Acceptance criteria
 
 - Find a duty quickly via search or roulette navigation; show general catalog, relevant filters, unlock status and availability accurately.
 - Navigate bosses rapidly; one boss by default, full-duty overview available.
 - Essential responses understandable at a glance without expansion or waiting for motion.
 - Summary prioritizes risk; Detailed supports learning the encounter with verified phases/sequence and expandable details. Variant and strategy choices apply correctly.
-- Role emphasis preserves access to all roles' critical information.
+- Role emphasis preserves access to all roles' critical information, highlights selected role tokens in diagrams without removing others, and surfaces concise contextual tips where applicable.
+- Every documented mechanic has a meaningful functional visual. Use consistent schematic role tokens (blue shields T, green circles H, red diamonds D) and simple reusable primitives; no bespoke boss artwork is required for diagrams.
+- Themed artwork and content-type icons support discovery; combat headers and adaptive-height cards prioritize useful space. Avoid unnecessary scrolling without imposing arbitrary limits or sacrificing legibility.
 - Comfortable/Compact and dark/light/system work on desktop, phone and narrow side window.
 - Dynamic diagrams loop by default, pause on inspection and can resume/restart/step; static diagrams remain appropriate for simple mechanics.
 - Local preferences, favorites, history, last boss and individual/bulk unlock choices persist correctly.

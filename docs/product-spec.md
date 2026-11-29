@@ -1,6 +1,6 @@
 # Product specification
 
-Status: discovery decisions approved by the maintainer on 2026-11-29. Implementation has not started. Concrete technical contracts and visual designs remain to be validated.
+Status: discovery decisions approved on 2026-11-29; refined after reviewing three independent MVP v1 implementations. The main branch remains the specification baseline. Concrete technical contracts and visual designs remain to be validated.
 
 ## Problem and audience
 
@@ -27,7 +27,9 @@ The primary promise is rapid recognition and correct action: avoid deaths, massi
 - Independently select Summary (default) or Detailed. Summary prioritizes lethal mechanics and essential responses; Detailed follows encounter phases and chronological order where reliable. Do not invent a fixed sequence for variable mechanics.
 - Identify a mechanic via official cast name, visual tell/marker and phase/order when available. Support recognition by category as well as search.
 - Each critical action stays visible without expanding or waiting for an animation. Use concise instructions and diagrams. Expand details for execution, recovery, context and role-specific responsibilities.
-- Role selection prioritizes Tank/Healer/DPS instructions without hiding other roles. Clearly indicate critical role-specific actions in the overview.
+- Every documented mechanic must include a functional visual explanation, even when simple: a static diagram or an interactive animation as appropriate. Text-only mechanic cards and decorative images alone do not satisfy this requirement.
+- Role selection prioritizes Tank/Healer/DPS instructions without hiding other roles. Clearly indicate critical role-specific actions in the overview and provide short contextual tips for relevant roles. Highlight the selected role's player tokens within diagrams, retaining other players for context.
+- Use themed artwork and recognizable content-type icons/badges in exploration views; prioritize useful space and functional diagrams in combat views. See the UX guidelines for the shared visual standard.
 - Advanced content may require substantially more detail, including mechanics, assignments and complete walkthroughs. Maintain the same clean, expandable UI.
 - Default strategy per encounter; alternatives selectable when documented. Keep related positioning and assignments consistent across mechanics; no mixing incompatible strategies. Exhaustive strategy coverage is not required.
 
