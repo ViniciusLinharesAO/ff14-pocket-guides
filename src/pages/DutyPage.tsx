@@ -7,7 +7,8 @@ import { t } from '../i18n';
 import { href, navigate } from '../router';
 import { pushRecent, setPref, update, useStore } from '../state/store';
 import { useAutoplay } from '../state/useAutoplay';
-import { CoverageBadge, DifficultyTag, Meta, RoleIcon, Segmented, dutyMeta } from '../ui/bits';
+import { CoverageBadge, DifficultyTag, Meta, RoleIcon, Segmented, TypeBadge } from '../ui/bits';
+import { DutyArt, artFor } from '../ui/Art';
 import { Icon } from '../ui/Icon';
 import { FavoriteButton, UnlockButton } from '../ui/Toggles';
 import { NotFound } from './NotFound';
@@ -54,30 +55,38 @@ function DutyView({
   return (
     <div className="duty">
       <header className="duty-head">
-        <a className="back-link" href={href.home()}>
-          <Icon name="back" size={16} />
-          {t('nav.back')}
-        </a>
-        <div className="duty-title-row">
-          <h1 className="duty-title">
-            {variant.name}
-          </h1>
-          <div className="duty-actions">
-            <FavoriteButton dutyId={duty.id} />
-            <UnlockButton dutyKey={key} expansion={duty.expansion} name={variant.name} />
+        <DutyArt theme={artFor(duty.id, duty.type)} className="duty-head-art" />
+        <div className="duty-head-inner">
+          <div className="duty-title-row">
+            <a className="back-btn" href={href.home()} aria-label={t('nav.back')} title={t('nav.back')}>
+              <Icon name="back" size={18} />
+            </a>
+            <h1 className="duty-title">{variant.name}</h1>
+            <div className="duty-actions">
+              <FavoriteButton dutyId={duty.id} />
+              <UnlockButton dutyKey={key} expansion={duty.expansion} name={variant.name} small />
+            </div>
           </div>
-        </div>
-        <div className="duty-meta">
-          <DifficultyTag difficulty={variant.difficulty} />
-          <Meta
-            items={[
-              ...dutyMeta(duty, variant),
-              ...(variant.itemLevel ? [t('duty.ilvl', { n: variant.itemLevel })] : []),
-              t('duty.players', { n: variant.partySize }),
-              t('duty.patch', { v: variant.patch }),
-            ]}
-          />
-          <CoverageBadge level={guideCoverage(guide).level} />
+          <div className="duty-meta">
+            <TypeBadge type={duty.type} />
+            <DifficultyTag difficulty={variant.difficulty} />
+            <Meta
+              items={[
+                t('duty.level', { n: variant.level }),
+                ...(variant.itemLevel ? [t('duty.ilvl', { n: variant.itemLevel })] : []),
+                t('duty.players', { n: variant.partySize }),
+                t('duty.patch', { v: variant.patch }),
+              ]}
+            />
+            <CoverageBadge level={guideCoverage(guide).level} />
+            {guide?.validation.status === 'pending-review' && (
+              <a className="badge draft-chip" href="#sources" title={t('review.pendingBody')}>
+                <Icon name="info" size={12} />
+                {t('review.draft')}
+                <span className="sr-only">. {t('review.pendingBody')}</span>
+              </a>
+            )}
+          </div>
         </div>
       </header>
 
@@ -262,16 +271,6 @@ function GuideView({
 
   return (
     <>
-      {guide.validation.status === 'pending-review' && (
-        <details className="review-banner">
-          <summary>
-            <Icon name="info" size={14} />
-            <strong>{t('review.pending')}</strong>
-          </summary>
-          <p>{t('review.pendingBody')}</p>
-        </details>
-      )}
-
       <div className="controls" role="toolbar" aria-label={t('catalog.filter')}>
           <DifficultyControl duty={duty} value={variant.difficulty} onChange={onDifficulty} />
           <Segmented
@@ -303,18 +302,6 @@ function GuideView({
             ]}
             onChange={(v) => setPref('role', v === 'all' ? null : v)}
           />
-          {encounters.length > 1 && (
-            <Segmented
-              label={t('controls.view')}
-              value={prefs.view}
-              size="sm"
-              options={[
-                { value: 'single', label: <Icon name="single" size={15} />, title: t('controls.single') },
-                { value: 'full', label: <Icon name="list" size={15} />, title: t('controls.full') },
-              ]}
-              onChange={(v) => setPref('view', v)}
-            />
-          )}
           {guide.strategies && guide.strategies.length > 1 && (
             <label className="select-wrap">
               <span className="sr-only">{t('controls.strategy')}</span>
@@ -372,16 +359,29 @@ function GuideView({
             >
               <Icon name="next" size={16} />
             </button>
+            <Segmented
+              label={t('controls.view')}
+              value={prefs.view}
+              size="sm"
+              options={[
+                { value: 'single', label: <Icon name="single" size={15} />, title: t('controls.single') },
+                { value: 'full', label: <Icon name="list" size={15} />, title: t('controls.full') },
+              ]}
+              onChange={(v) => setPref('view', v)}
+            />
           </nav>
         </div>
       )}
 
       {strategy && (
-        <p className="strategy-note">
-          <strong>{strategy.name}</strong>
-          {strategy.convention && <span className="tag-convention">{t('controls.convention')}</span>}
-          <span>{strategy.description}</span>
-        </p>
+        <details className="strategy-note">
+          <summary>
+            <Icon name="chevron" size={13} />
+            <strong>{strategy.name}</strong>
+            {strategy.convention && <span className="tag-convention">{t('controls.convention')}</span>}
+          </summary>
+          <p>{strategy.description}</p>
+        </details>
       )}
 
       <div ref={contentRef} className="encounters">
@@ -429,7 +429,7 @@ function GuideView({
         </div>
       )}
 
-      <details className="sources">
+      <details className="sources" id="sources">
         <summary>
           <Icon name="link" size={15} />
           {t('duty.sources')}

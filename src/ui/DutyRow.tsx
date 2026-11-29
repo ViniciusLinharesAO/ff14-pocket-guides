@@ -2,7 +2,8 @@ import { getGuide, guideCoverage } from '../content';
 import type { CatalogRow } from '../content/filter';
 import { t } from '../i18n';
 import { href } from '../router';
-import { CoverageBadge, DifficultyTag, Meta, coverageText, dutyMeta } from './bits';
+import { CoverageBadge, DifficultyTag, Meta, coverageText, dutyMeta, typeIcon } from './bits';
+import { Icon } from './Icon';
 import { FavoriteButton, UnlockButton } from './Toggles';
 
 export function DutyRow({ row, showUnlock = true }: { row: CatalogRow; showUnlock?: boolean }) {
@@ -11,6 +12,9 @@ export function DutyRow({ row, showUnlock = true }: { row: CatalogRow; showUnloc
   const cov = guideCoverage(guide);
   return (
     <li className={`duty-row${guide ? '' : ' no-guide'}`}>
+      <span className="duty-row-type" title={t(`type.${duty.type}`)}>
+        <Icon name={typeIcon(duty.type)} size={18} />
+      </span>
       <a className="duty-row-link" href={href.duty(duty.id, variant.difficulty)}>
         <span className="duty-row-name">
           {variant.name}

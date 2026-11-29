@@ -8,6 +8,17 @@ import { getState, isUnlocked, setManyUnlocked, update, useStore } from '../stat
 import { DutyRow } from '../ui/DutyRow';
 import { Icon } from '../ui/Icon';
 import { NotFound } from './NotFound';
+import { DutyArt, type ArtTheme } from '../ui/Art';
+import { rouletteIcons, typeIcon } from '../ui/bits';
+
+const rouletteArt: Record<RouletteId, ArtTheme> = {
+  leveling: 'type-dungeon',
+  'high-level-dungeons': 'type-dungeon',
+  'main-scenario': 'type-normal-raid',
+  trials: 'type-trial',
+  'alliance-raids': 'type-alliance-raid',
+  'normal-raids': 'type-normal-raid',
+};
 
 const TYPES: DutyType[] = ['dungeon', 'trial', 'normal-raid', 'alliance-raid', 'ultimate'];
 const DIFFS: Difficulty[] = ['normal', 'extreme', 'savage', 'ultimate'];
@@ -53,13 +64,20 @@ function CatalogView({
 
   return (
     <div className="page catalog">
-      <header className="page-head">
-        <a className="back-link" href={href.home()}>
-          <Icon name="back" size={16} />
-          {t('nav.home')}
-        </a>
-        <h1>{title}</h1>
-        <p className="muted">{subtitle}</p>
+      <header className="page-banner">
+        <DutyArt theme={filters.type ? `type-${filters.type}` : roulette ? rouletteArt[roulette] : 'type-dungeon'} className="page-banner-art" />
+        <div className="page-banner-inner">
+          <a className="back-btn" href={href.home()} aria-label={t('nav.home')} title={t('nav.home')}>
+            <Icon name="back" size={18} />
+          </a>
+          <div>
+            <h1>
+              {roulette && <Icon name={rouletteIcons[roulette]} size={22} />}
+              {title}
+            </h1>
+            <p>{subtitle}</p>
+          </div>
+        </div>
       </header>
 
       <div className="filters" role="search">
@@ -84,6 +102,7 @@ function CatalogView({
                 aria-pressed={filters.type === type}
                 onClick={() => set({ type: filters.type === type ? undefined : type })}
               >
+                <Icon name={typeIcon(type)} size={15} />
                 {t(`type.${type}.plural`)}
               </button>
             ))}

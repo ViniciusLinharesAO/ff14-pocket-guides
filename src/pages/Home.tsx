@@ -1,9 +1,10 @@
-import { duties, getDuty, getGuide, getVariant, guideCoverage, guides, roulettes, variantKey } from '../content';
+import { duties, expansions, getDuty, getGuide, getVariant, guideCoverage, guides, roulettes, variantKey } from '../content';
+import { DutyArt, artFor } from '../ui/Art';
 import type { DutyType } from '../content/types';
 import { t } from '../i18n';
 import { href } from '../router';
 import { useStore } from '../state/store';
-import { CoverageBadge, DifficultyTag, Meta, coverageText, dutyMeta } from '../ui/bits';
+import { Meta, TypeBadge, coverageText, rouletteIcons, typeIcon } from '../ui/bits';
 import { DutyRow } from '../ui/DutyRow';
 import { Icon } from '../ui/Icon';
 import { SearchBox } from '../ui/Search';
@@ -19,13 +20,22 @@ export function Home() {
   const lastGuide = last?.duty ? getGuide(last.duty.id, last.r.difficulty) : undefined;
   const lastEnc = lastGuide?.encounters.find((e) => e.id === lastBoss[variantKey(last!.r.dutyId, last!.r.difficulty)]);
 
+  const featured = [...new Set(guides.map((g) => g.dutyId))].map((id) => ({
+    duty: getDuty(id)!,
+    list: guides.filter((g) => g.dutyId === id),
+  }));
+
   return (
     <div className="page home">
       <section className="hero">
-        <h1 className="hero-title">
-          {t('home.heroA')} <span>{t('home.heroB')}</span>
-        </h1>
-        <SearchBox large />
+        <DutyArt theme="type-ultimate" className="hero-art" />
+        <div className="hero-inner">
+          <h1 className="hero-title">
+            {t('home.heroA')} <span>{t('home.heroB')}</span>
+          </h1>
+          <p className="hero-sub">{t('app.tagline')}</p>
+          <SearchBox large />
+        </div>
       </section>
 
       {last?.duty && (
@@ -54,6 +64,9 @@ export function Home() {
             return (
               <li key={r.id}>
                 <a className="tile" href={href.roulette(r.id)}>
+                  <span className="tile-icon">
+                    <Icon name={rouletteIcons[r.id]} size={20} />
+                  </span>
                   <span className="tile-name">{r.name}</span>
                   <span className="tile-sub">
                     {members.length === 1 ? t('home.dutiesCount.one') : t('home.dutiesCount', { n: members.length })}
@@ -72,26 +85,36 @@ export function Home() {
           {t('home.guides')}
         </h2>
         <ul className="guide-cards">
-          {guides.map((g) => {
-            const duty = getDuty(g.dutyId)!;
-            const v = getVariant(duty, g.difficulty);
-            const cov = guideCoverage(g);
+          {featured.map(({ duty, list }) => {
+            const first = list[0]!;
+            const v0 = getVariant(duty, first.difficulty);
             return (
-              <li key={variantKey(g.dutyId, g.difficulty)}>
-                <a className="guide-card" href={href.duty(duty.id, v.difficulty)}>
-                  <span className="guide-card-top">
-                    <DifficultyTag difficulty={v.difficulty} />
-                    <Meta items={dutyMeta(duty, v)} />
-                  </span>
-                  <span className="guide-card-name">{v.name}</span>
-                  <span className="guide-card-bosses">{g.encounters.map((e) => e.name).join(' · ')}</span>
-                  <span className="guide-card-cov">
-                    <CoverageBadge level={cov.level} />
-                    <span className="cov-detail">
-                      {coverageText(cov)}
-                    </span>
-                  </span>
+              <li key={duty.id} className="guide-card">
+                <a className="guide-card-art" href={href.duty(duty.id, v0.difficulty)} tabIndex={-1} aria-hidden>
+                  <DutyArt theme={artFor(duty.id, duty.type)} />
+                  <TypeBadge type={duty.type} />
                 </a>
+                <div className="guide-card-body">
+                  <a className="guide-card-name" href={href.duty(duty.id, v0.difficulty)}>
+                    {duty.variants[0]!.name.replace(/ \((Extreme|Savage|Ultimate)\)$/, '')}
+                  </a>
+                  <span className="guide-card-meta">
+                    <Meta items={[t('duty.level', { n: v0.level }), expansions.find((x) => x.id === duty.expansion)?.short ?? '', t('duty.players', { n: v0.partySize })]} />
+                  </span>
+                  <span className="guide-card-bosses">{first.encounters.map((e) => e.name).join(' · ')}</span>
+                  <span className="guide-card-variants">
+                    {list.map((g) => {
+                      const cov = guideCoverage(g);
+                      return (
+                        <a key={g.difficulty} className={`variant-pill cov-${cov.level}`} href={href.duty(duty.id, g.difficulty)} title={coverageText(cov)}>
+                          <span className="cov-pip" aria-hidden />
+                          {t(`difficulty.${g.difficulty}`)}
+                          <span className="sr-only"> — {t(`coverage.${cov.level}`)}</span>
+                        </a>
+                      );
+                    })}
+                  </span>
+                </div>
               </li>
             );
           })}
@@ -150,6 +173,7 @@ export function Home() {
           {TYPES.map((type) => (
             <li key={type}>
               <a className="chip" href={href.catalog({ type })}>
+                <Icon name={typeIcon(type)} size={15} />
                 {t(`type.${type}.plural`)}
                 <span className="chip-count">{duties.filter((d) => d.type === type).length}</span>
               </a>
