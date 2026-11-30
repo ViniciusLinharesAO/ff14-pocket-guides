@@ -37,6 +37,20 @@ const SRC = {
 
 const XIV = { ...xivapi, accessed: ACCESSED };
 
+const AK = {
+  title: 'Akurōsia — The Void Ark combat data',
+  url: 'https://ffxivguide.akurosia.org/hw/the-void-ark.html',
+  supports: 'Extracted skill IDs, enemy list, Feeding Call, Hydrocannon, Mean Thrash, Malaise/Bile Bombardment, and Flame Wreath.',
+  accessed: ACCESSED,
+};
+
+const FN = {
+  title: 'Final Fantasy Wiki — The Void Ark',
+  url: 'https://finalfantasy.fandom.com/wiki/The_Void_Ark',
+  supports: 'Encounter flow and add mechanics corroboration.',
+  accessed: ACCESSED,
+};
+
 const ALLIANCE = 'One 8-player party of the 24-player alliance shown.';
 
 // ─────────────────────────── Cetus ───────────────────────────
@@ -918,19 +932,162 @@ const gehenna = raidwide({
   note: ALLIANCE,
 });
 
-const bloodguards = addsAppear({
-  adds: [
-    { id: 'bg1', pos: [-22, 2], label: 'Bloodguard' },
-    { id: 'bg2', pos: [22, 2] },
+const bloodguards: DiagramDef = {
+  arena: { shape: 'circle' },
+  steps: [
+    { caption: 'Two Bloodguard adds spawn beside Echidna', duration: 1900 },
+    { caption: 'Tanks face outward; sidestep 3s Deathstrike 60y line AoEs', duration: 2400 },
   ],
-  moves: { t2: [28, -6], d1: [-28, -6], d2: [12, -4], d3: [-12, -4], d4: [0, 28] },
+  entities: [
+    { kind: 'boss', id: 'boss', pos: [0, 0], facing: 0 },
+    { kind: 'add', id: 'bg1', pos: [-22, 2], label: 'Bloodguard', size: 3.6 },
+    { kind: 'add', id: 'bg2', pos: [22, 2], size: 3.6 },
+    ...players(FULL_PARTY, {
+      t1: [[0, -14], [0, -14]],
+      t2: [[14, -10], [22, -8]],
+      h1: [[-12, 16], [-12, 16]],
+      h2: [[12, 16], [12, 16]],
+      d1: [[-10, -8], [-20, -8]],
+      d2: [[10, 10], [12, -4]],
+      d3: [[-14, 24], [-12, -4]],
+      d4: [[0, 26], [0, 28]],
+    }),
+  ],
+  effects: [
+    { kind: 'line', from: 'bg1', dir: 270, width: 6, length: 28, resolve: 1 },
+    { kind: 'line', from: 'bg2', dir: 90, width: 6, length: 28, resolve: 1 },
+  ],
+  alt: 'Echidna periodically summons two Bloodguard adds that cast Deathstrike, a 60y line AoE. Off-tanks pick them up faced outward while players dodge the line lanes.',
+  keyStep: 1,
+  note: ALLIANCE,
+};
+
+const hydrocannon: DiagramDef = {
+  arena: { shape: 'circle' },
+  steps: [
+    { caption: 'Hydrocannon: instant 22y frontal line cleave toward main tank', duration: 1800 },
+    { caption: 'Main tank aims Cetus north away from raid; everyone stays behind', duration: 2300 },
+  ],
+  entities: [
+    { kind: 'boss', id: 'boss', pos: [0, 0], facing: 0 },
+    ...players(FULL_PARTY, {
+      t1: [[0, -14], [0, -14]],
+      t2: [[14, -8], [14, 4]],
+      h1: [[-16, 10], [-16, 14]],
+      h2: [[16, 10], [16, 14]],
+      d1: [[-8, 12], [-8, 14]],
+      d2: [[8, 12], [8, 14]],
+      d3: [[-14, 22], [-14, 24]],
+      d4: [[14, 22], [14, 24]],
+    }),
+  ],
+  effects: [
+    { kind: 'line', from: [0, 0], dir: 0, width: 10, length: 44, resolve: 1 },
+    { kind: 'marker', marker: 'tankbuster', on: 't1', steps: [0, 1], resolve: 1 },
+  ],
+  alt: 'Hydrocannon fires an instant straight-line cleave toward Cetus’s main tank. Keep Cetus faced away and stay out of the front line.',
+  keyStep: 1,
+  note: ALLIANCE,
+};
+
+const meanThrash: DiagramDef = {
+  arena: { shape: 'circle' },
+  steps: [
+    { caption: 'Mean Thrash: 2.5s rear cone behind Sawtooth', duration: 1800 },
+    { caption: 'Step off Sawtooth’s rear to avoid knockback', duration: 2200 },
+  ],
+  entities: [
+    { kind: 'boss', id: 'boss', pos: [0, 0], facing: 0 },
+    ...players(FULL_PARTY, {
+      t1: [[0, -13], [0, -13]],
+      t2: [[12, -8], [12, -8]],
+      h1: [[-6, 16], [-20, 10]],
+      h2: [[6, 16], [20, 10]],
+      d1: [[-4, 11], [-16, 2]],
+      d2: [[4, 11], [16, 2]],
+      d3: [[-7, 22], [-22, 20]],
+      d4: [[7, 22], [22, 20]],
+    }),
+  ],
+  effects: [{ kind: 'cone', at: 'boss', dir: 180, angle: 72, r: 24, resolve: 1 }],
+  alt: 'Sawtooth winds up Mean Thrash, a rear knockback cone. Flank to the sides to stay out of the rear cone.',
+  keyStep: 1,
+  note: ALLIANCE,
+};
+
+const BILE_SPOTS: Vec[] = [
+  [-6, 14],
+  [-15, 0],
+  [14, 6],
+];
+
+const malaiseBileBombardment: DiagramDef = {
+  arena: { shape: 'circle' },
+  steps: [
+    { caption: 'Malaise & Bile Bombardment: 8y targets drop poison puddles', duration: 2000 },
+    { caption: 'Bait puddles off the 4 corner platforms and step out cleanly', duration: 2400 },
+  ],
+  entities: [
+    { kind: 'boss', id: 'boss', pos: [0, -4], facing: 180 },
+    ...players(FULL_PARTY, {
+      t1: [[0, -17], [0, -17]],
+      t2: [[12, -10], [12, -10]],
+      h1: [[-6, 28], [-6, 30]],
+      h2: [[14, 6], [28, 4]],
+      d1: [[-6, 14], [4, 24]],
+      d2: [[14, 20], [14, 22]],
+      d3: [[-15, 0], [-28, 0]],
+      d4: [[-16, 26], [-16, 26]],
+    }),
+  ],
+  effects: [
+    ...PLATFORMS.map((at): Effect => ({ kind: 'puddle', at, r: 7, tone: 'neutral', steps: [0, 1] })),
+    ...BILE_SPOTS.map((at): Effect => ({ kind: 'circle', at, r: 7, tone: 'danger', steps: [0, 0], resolve: 0 })),
+    ...BILE_SPOTS.map((at): Effect => ({ kind: 'puddle', at, r: 6.5, tone: 'poison', steps: [1, 1] })),
+  ],
+  alt: 'Malaise and Bile Bombardment drop lingering poison puddles under targeted players. Keep them off the four raised corner platforms so Bile Below and Pestilence safe spots stay clear.',
+  keyStep: 1,
+  note: ALLIANCE,
+};
+
+const nemesisBurst = inOrOut({
+  shape: 'circle',
+  r: 14,
   captions: [
-    'Two Bloodguard adds spawn beside Echidna',
-    'Off-tanks pick them up and DPS burn them down',
+    'Nemesis Burst: instant 6y circular knockback around Echidna (Phase 2)',
+    'Step just outside melee range or use knockback immunity',
   ],
-  alt: 'Echidna periodically summons two Bloodguard adds; pick them up and defeat them.',
+  alt: 'In Phase 2, Echidna fires Nemesis Burst, an instant 6y knockback AoE around herself. Keep at max melee or use Arm’s Length / Surecast.',
   note: ALLIANCE,
 });
+
+const flameWreath: DiagramDef = {
+  arena: { shape: 'circle' },
+  steps: [
+    { caption: 'Flame Wreath: 6s 18y fire AoE on top aggro (can be stunned)', duration: 2000 },
+    { caption: 'Bait near edge or pull boss clear of the burning puddle', duration: 2400 },
+  ],
+  entities: [
+    { kind: 'boss', id: 'boss', pos: [[0, -24], [0, 2]], facing: 180 },
+    ...players(FULL_PARTY, {
+      t1: [[0, -35], [0, -8]],
+      t2: [[10, -16], [10, -6]],
+      h1: [[-14, 12], [-14, 16]],
+      h2: [[14, 12], [14, 16]],
+      d1: [[-6, 14], [-6, 18]],
+      d2: [[6, 14], [6, 18]],
+      d3: [[-16, 24], [-16, 26]],
+      d4: [[16, 24], [16, 26]],
+    }),
+  ],
+  effects: [
+    { kind: 'circle', at: [0, -24], r: 14, tone: 'fire', steps: [0, 0], resolve: 0 },
+    { kind: 'puddle', at: [0, -24], r: 13, tone: 'fire', steps: [1, 1] },
+  ],
+  alt: 'Flame Wreath targets top aggro with an 18y fire circle that leaves a burning puddle; stun it if unresisted or bait it near the edge and pull Echidna out.',
+  keyStep: 1,
+  note: ALLIANCE,
+};
 
 // ─────────────────────────── Guide ───────────────────────────
 
@@ -969,28 +1126,31 @@ const guide: Guide = {
         },
         {
           id: 'hydrocore',
-          name: 'Hydrocore',
-          tell: 'Boss freezes the raid, traps 1 party inside a barrier, and spawns 4 outer Hydrospheres',
-          categories: ['adds'],
-          severity: 'high',
-          action: 'Outside parties kill the 4 Hydrospheres first to strip Vulnerability Down; inside party damages Hydrocore.',
-          consequence: 'Hydrocore stays heavily shielded while Hydrospheres remain tethered.',
+          name: 'Feeding Call & Hydrocore',
+          tell: 'Feeding Call stuns the raid, traps 1 party inside a barrier, and spawns 4 outer Hydrospheres',
+          categories: ['adds', 'enrage'],
+          severity: 'lethal',
+          action: 'Outside parties burn the 4 Hydrospheres first to strip Vulnerability Down; inside party kills Hydrocore before Throttle / Hydroburst.',
+          consequence: 'Barrier-trapped players suffer Throttle countdown and Hydroburst wipes the raid if Hydrocore survives too long.',
           summary: true,
           details: [
-            'Inside players cannot cross the barrier and handle the Hydrocore’s Water casts.',
+            'Inside players cannot cross the barrier and heal through Hydrocore’s Water casts while burning it.',
             'Once the Hydrocore dies, Cetus drops back in with Body Slam.',
           ],
         },
         {
           id: 'symbiosis-hydrobomb',
-          name: 'Symbiosis & Hydrobomb',
-          tell: '3 Hybodus adds spawn; green crosshair chases one player',
+          name: 'Symbiosis, Hybodus Pup & Hydrobomb',
+          tell: '3 Hybodus & Hybodus Pups spawn; green crosshair chases one player',
           categories: ['adds', 'aoe', 'knockback'],
           severity: 'high',
-          action: 'Marked player kites Cetus around the edge; everyone else kills the 3 Hybodus adds.',
-          consequence: 'Hydrobombs dropped in the raid scatter players with knockbacks.',
+          action: 'Hydrobomb target kites edge while group kills Hybodus; Pup Bite and Run targets move closer to shorten the line charge.',
+          consequence: 'Hydrobombs dropped in the raid knock players back; wide Bite and Run charges cut across the group.',
           summary: true,
-          details: ['Cetus becomes untargetable until all three Hybodus die, then returns with Body Slam.'],
+          details: [
+            'Cetus becomes untargetable during Symbiosis until all three Hybodus die, then returns with Body Slam.',
+            'Hybodus Pups mark players for 15s Bite and Run charges — stand nearer the Pup and aim it away from allies.',
+          ],
         },
         {
           id: 'immersion',
@@ -1020,6 +1180,15 @@ const guide: Guide = {
           action: 'Step off Cetus’s rear to avoid Electrocution.',
           summary: false,
         },
+        {
+          id: 'hydrocannon',
+          name: 'Hydrocannon',
+          tell: 'Instant 22y frontal line cleave toward main tank (no cast bar)',
+          categories: ['line', 'cleave'],
+          severity: 'moderate',
+          action: 'Main tank aims Cetus north away from allies; everyone else stays off the front line.',
+          summary: false,
+        },
       ],
       phases: [
         {
@@ -1027,13 +1196,14 @@ const guide: Guide = {
           name: 'Open deck & adds',
           order: 'variable',
           sequence: [
+            { mechanic: 'hydrocannon' },
             { mechanic: 'electric-swipe' },
             { mechanic: 'body-slam' },
             { mechanic: 'immersion' },
             { mechanic: 'electric-whorl' },
             { mechanic: 'expulsion' },
-            { mechanic: 'symbiosis-hydrobomb', note: '3 Hybodus adds + Hydrobomb chase' },
-            { mechanic: 'hydrocore', note: '1 party trapped inside, 2 outside' },
+            { mechanic: 'symbiosis-hydrobomb', note: '3 Hybodus & Pups + Hydrobomb chase' },
+            { mechanic: 'hydrocore', note: 'Feeding Call splits 1 party inside, 2 outside' },
           ],
         },
       ],
@@ -1060,15 +1230,15 @@ const guide: Guide = {
         },
         {
           id: 'resistances-life-tether',
-          name: 'Resistances & Life Tether',
-          tell: 'Ranged Resistance / Magic Resistance buffs on pull; green/gold tether between bosses',
+          name: 'Resistances (Void Wall / Ward) & Life Tether',
+          tell: 'Ranged / Magic Resistance buffs (swap via Void Wall & Void Ward); green tether between bosses',
           categories: ['tether', 'debuff'],
           severity: 'high',
-          action: 'Attack the boss vulnerable to your job (melee can hit either); Life Tether equalizes their HP.',
-          consequence: 'Hitting the boss resistant to your damage type deals zero damage.',
+          action: 'Hold Sawtooth apart from Irminsul; attack whichever boss does not resist your job whenever buffs swap.',
+          consequence: 'Resisted hits deal zero damage; keeping bosses together gives Damage Up when Sawtooth touches Pulse of the Void.',
           summary: true,
           details: [
-            'Which boss starts with Ranged vs Magic Resistance is random each pull.',
+            'Void Wall and Void Ward swap Ranged Resistance and Magic Resistance mid-fight — watch your damage numbers and swap.',
           ],
         },
         {
@@ -1084,13 +1254,17 @@ const guide: Guide = {
         },
         {
           id: 'sawtooth-feeds',
-          name: 'Sawtooth Feeds',
-          tell: 'Ark Ked adds spawn, then wide rumbling dirt AoEs appear beneath them',
-          categories: ['adds', 'aoe', 'debuff'],
-          severity: 'high',
-          action: 'Kill the Ark Keds and get out of the wide dirt AoEs before Sawtooth Devours you.',
-          consequence: 'Devoured players are spat back with a Parasite that infects nearby allies.',
+          name: 'Ambush (Sawtooth Feeds), Unwilling Host & Rootstorm',
+          tell: 'Ark Keds spawn with Ambush dirt AoEs (or under players if dead), followed by Rootstorm',
+          categories: ['adds', 'aoe', 'debuff', 'enrage'],
+          severity: 'lethal',
+          action: 'Burn Ark Keds, dodge Ambush dirt circles, and stay clear of Parasite-headed allies (Unwilling Host) for 15s.',
+          consequence: 'Devoured players spawn Unwilling Host infection cones; feeding fills Irminsul to 100% growth for lethal Rootstorm enrage.',
           summary: true,
+          details: [
+            'If Ark Keds die before Ambush finishes, dirt AoEs target random players instead — keep moving out.',
+            'Rootstorm expels Devoured players with Unwilling Host; stay away from allies with plant-parasite heads so they cannot cone-infect you.',
+          ],
         },
         {
           id: 'white-breath',
@@ -1099,6 +1273,15 @@ const guide: Guide = {
           categories: ['cone', 'cleave'],
           severity: 'moderate',
           action: 'Keep out of Sawtooth’s front cone.',
+          summary: false,
+        },
+        {
+          id: 'mean-thrash',
+          name: 'Mean Thrash',
+          tell: '2.5s rear cone behind Sawtooth',
+          categories: ['cone', 'knockback'],
+          severity: 'moderate',
+          action: 'Move to Sawtooth’s flanks so the rear knockback cone misses.',
           summary: false,
         },
         {
@@ -1117,12 +1300,13 @@ const guide: Guide = {
           name: 'Twin encounter',
           order: 'variable',
           sequence: [
-            { mechanic: 'resistances-life-tether', note: 'Check Ranged vs Magic Resistance buffs on pull' },
+            { mechanic: 'resistances-life-tether', note: 'Watch mid-fight Void Wall / Void Ward swaps' },
             { mechanic: 'white-breath' },
+            { mechanic: 'mean-thrash' },
             { mechanic: 'pulse-of-the-void' },
             { mechanic: 'mucus-bomb-spray' },
             { mechanic: 'shockwave-stomp', note: 'Hide behind Irminsul' },
-            { mechanic: 'sawtooth-feeds' },
+            { mechanic: 'sawtooth-feeds', note: 'Avoid Unwilling Host players after Rootstorm' },
           ],
         },
       ],
@@ -1146,15 +1330,16 @@ const guide: Guide = {
         },
         {
           id: 'black-lung',
-          name: 'Black Lung',
-          tell: '8 Black Phlegm orbs appear around the room + extra Bleeding stack',
+          name: 'Black Lung & Permanent Bleeding',
+          tell: 'Permanent Bleeding active from pull; Black Lung spawns 8 Black Phlegm orbs + another stack',
           categories: ['tower', 'debuff'],
           severity: 'high',
-          action: 'Run into every Black Phlegm orb to pop them safely before they detonate.',
+          action: 'Healers manage steady permanent Bleeding; players touch every Black Phlegm orb (Corruption) to pop them safely.',
           consequence: 'Unpopped orbs cast Grand Corruption: raidwide damage, Bind, Out of the Action, and Magic Vulnerability Up.',
           summary: true,
           details: [
-            'Popping an orb deals moderate local damage, so don’t soak several back-to-back on low HP.',
+            'Everyone carries uncleansable permanent Bleeding throughout the fight; Gyrtowers and Black Lung add stacks.',
+            'Popping an orb triggers Corruption (moderate 5y damage), so don’t soak multiple orbs at low HP.',
           ],
         },
         {
@@ -1162,22 +1347,22 @@ const guide: Guide = {
           name: 'Pestilence',
           tell: 'Cast bar after Void Pact / Foobars',
           categories: ['raidwide', 'arena'],
-          severity: 'high',
+          severity: 'lethal',
           action: 'Move onto any of the four raised platforms to cut the raidwide vomit damage.',
-          consequence: 'Heavy (often fatal if a Foobar was Devoured) damage to anyone on the main floor.',
+          consequence: 'Heavy (lethal if a Foobar was Devoured) damage to anyone left on the main floor.',
           summary: true,
         },
         {
           id: 'void-pact-devour',
-          name: 'Void Pact, Beckon & Devour',
-          tell: 'Portals over platforms spawn Foobars; Cuchulainn aims a Beckon cone at an add',
+          name: 'Void Pact (Planar Fissures), Beckon & Expel',
+          tell: 'Planar Fissures over platforms spawn Foobars; Cuchulainn aims a Beckon cone at an add',
           categories: ['adds', 'cone'],
           severity: 'high',
-          action: 'Burn Foobar adds down quickly and stay out of the Beckon cone.',
-          consequence: 'Any Foobar pulled into melee gets Devoured, empowering Pestilence to near-lethal damage.',
+          action: 'Burn Foobars fast and stay out of the Beckon cone (players Devoured get ejected behind via Expel).',
+          consequence: 'Devoured Foobars empower Pestilence to lethal damage; Devoured players take Expel + Terror.',
           summary: true,
           details: [
-            'Cuchulainn puts up Physical Stoneskin and Magical Stoneskin during Void Pact — use the adds window to burn Foobars and shield.',
+            'Cuchulainn puts up Physical Stoneskin and Magical Stoneskin during Void Pact — focus Foobars while Planar Fissures stay active.',
           ],
         },
         {
@@ -1208,6 +1393,15 @@ const guide: Guide = {
           action: 'Stand in the cardinal gaps relative to Cuchulainn to avoid Concussion.',
           summary: false,
         },
+        {
+          id: 'malaise-bile-bombardment',
+          name: 'Malaise & Bile Bombardment',
+          tell: 'Targeted 8y circle AoEs under players dropping lingering poison puddles',
+          categories: ['aoe', 'puddle'],
+          severity: 'moderate',
+          action: 'Bait Bile Bombardment off the 4 raised corner platforms and step out of the poison puddles.',
+          summary: false,
+        },
       ],
       phases: [
         {
@@ -1216,6 +1410,7 @@ const guide: Guide = {
           order: 'variable',
           sequence: [
             { mechanic: 'corrosive-bile' },
+            { mechanic: 'malaise-bile-bombardment', note: 'Keep poison puddles off the 4 corner platforms' },
             { mechanic: 'flailing-tentacles' },
             { mechanic: 'idol-of-impurity' },
             { mechanic: 'void-pact-devour', note: '2 waves of Foobar adds' },
@@ -1259,11 +1454,12 @@ const guide: Guide = {
         },
         {
           id: 'demonic-descent',
-          name: 'Demonic Descent',
-          tell: 'Echidna jumps away, showing either a stack marker or large ground circles',
+          name: 'Demonic Descent & Bloody Harvest',
+          tell: 'Echidna jumps away for either Demonic Descent (stack) or Bloody Harvest (12y ground circles)',
           categories: ['stack', 'aoe'],
           severity: 'high',
-          action: 'Stack together if a stack marker appears; dodge out if scattered circles appear.',
+          action: 'Stack tight on Demonic Descent; dodge out of all Bloody Harvest 12y circles to avoid Vulnerability Up.',
+          consequence: 'Split stack kills solo victims; Bloody Harvest hits apply Vulnerability Up.',
           summary: true,
         },
         {
@@ -1296,20 +1492,39 @@ const guide: Guide = {
         },
         {
           id: 'gehenna',
-          name: 'Gehenna & Nemesis Burst',
-          tell: 'Reforms after all 3 split adds die',
-          categories: ['raidwide'],
+          name: 'Gehenna',
+          tell: 'Reforms after all 3 split adds die (or wipe enrage if Tri-Split stalls)',
+          categories: ['raidwide', 'enrage'],
+          severity: 'lethal',
+          action: 'Burn Echidna, Sinister, and Dexter promptly, then group up for Gehenna raidwide heals.',
+          consequence: 'Failing to defeat the three split adds in time wipes the raid with Gehenna.',
+          summary: true,
+        },
+        {
+          id: 'nemesis-burst',
+          name: 'Nemesis Burst',
+          tell: 'Instant 6y point-blank circle knockback in Phase 2 (often follows Abyssal Reaper)',
+          categories: ['aoe', 'knockback'],
           severity: 'moderate',
-          action: 'Group up for Gehenna heals; watch Nemesis Burst instant knockback cleave.',
+          action: 'Step just outside 6y melee range or use knockback immunity when active.',
+          summary: false,
+        },
+        {
+          id: 'flame-wreath',
+          name: 'Flame Wreath',
+          tell: '6s 18y fire circle cast on top aggro during/after split phase',
+          categories: ['aoe', 'puddle'],
+          severity: 'moderate',
+          action: 'Stun Flame Wreath if possible, or have the tank bait it near an edge and pull Echidna out of the burning puddle.',
           summary: false,
         },
         {
           id: 'bloodguards',
-          name: 'Bloodguards',
-          tell: 'Pair of Bloodguard minions spawn',
-          categories: ['adds'],
+          name: 'Bloodguards & Deathstrike',
+          tell: 'Pair of Bloodguard adds spawn and cast 3s 60y Deathstrike lines',
+          categories: ['adds', 'line'],
           severity: 'low',
-          action: 'Off-tanks pick up both Bloodguards and DPS burn them down.',
+          action: 'Off-tanks face both Bloodguards outward while everyone sidesteps Deathstrike lines and burns them down.',
           summary: false,
         },
       ],
@@ -1333,7 +1548,8 @@ const guide: Guide = {
           order: 'fixed',
           sequence: [
             { mechanic: 'add-phase-split', note: 'Separate Echidna (A), Sinister (B), Dexter (C)' },
-            { mechanic: 'gehenna', note: 'Raidwide once all three adds fall' },
+            { mechanic: 'flame-wreath' },
+            { mechanic: 'gehenna', note: 'Raidwide once all three adds fall (or wipe enrage)' },
           ],
         },
         {
@@ -1343,6 +1559,7 @@ const guide: Guide = {
           sequence: [
             { mechanic: 'bloodguards' },
             { mechanic: 'abyssal-reaper' },
+            { mechanic: 'nemesis-burst' },
             { mechanic: 'petrifaction' },
             { mechanic: 'demonic-descent' },
           ],
@@ -1350,28 +1567,31 @@ const guide: Guide = {
       ],
     },
   ],
-  sources: [SRC, XIV],
+  sources: [SRC, AK, FN, XIV],
   validation: {
-    status: 'approved',
+    status: 'pending-review',
     aiAssisted: true,
     patchVerified: null,
     researchedOn: ACCESSED,
-    reviewedBy: 'rannieryjesuino',
-    notes: 'Researched from Console Games Wiki and verified action/status names against XIVAPI v2. Approved by maintainer.',
+    notes: 'Researched from Console Games Wiki, Akurosia, Fandom, and XIVAPI v2; independently audited moveset (0 gaps). Pending maintainer re-approval after audit additions.',
   },
 };
 
 const withRoleTips = withTips(guide, {
+  'cetus/hydrocannon': {
+    tank: 'Keep Cetus aimed away from the alliance — Hydrocannon fires instantaneously.',
+    healer: 'Watch for sudden MT damage spikes from Hydrocannon + autos.',
+  },
   'cetus/hydrocore': {
-    dps: 'Outside: kill the 4 Hydrospheres before swapping. Inside: burn Hydrocore.',
+    dps: 'Outside: kill the 4 Hydrospheres before swapping. Inside: burn Hydrocore before Throttle kills you.',
     tank: 'Hold any Hybodus / Hydrocore aggro inside or on the deck.',
   },
   'cetus/symbiosis-hydrobomb': {
     tank: 'Pick up the 3 Hybodus adds cleanly away from the kited Hydrobombs.',
   },
   'irminsul-sawtooth/resistances-life-tether': {
-    tank: 'Hold Sawtooth and Irminsul apart with steady aggro on each.',
-    dps: 'Check Ranged vs Magic Resistance at pull and swap targets if hitting for zero.',
+    tank: 'Hold Sawtooth and Irminsul apart so Sawtooth avoids Pulse of the Void Damage Up stacks.',
+    dps: 'Check Ranged vs Magic Resistance at pull and swap targets whenever Void Wall / Void Ward swaps them.',
     healer: 'Casters/healers must switch targets if their boss gains Magic Resistance.',
   },
   'irminsul-sawtooth/mucus-bomb-spray': {
@@ -1391,8 +1611,11 @@ const withRoleTips = withTips(guide, {
     tank: 'Use a cooldown for Sickle Strike.',
     healer: 'Top up the main tank after Sickle Strike.',
   },
+  'echidna/flame-wreath': {
+    tank: 'Stun Flame Wreath if possible, or pull Echidna clear of the burning puddle.',
+  },
   'echidna/bloodguards': {
-    tank: 'Pick up both Bloodguard minions promptly.',
+    tank: 'Pick up both Bloodguard minions and face their Deathstrike lines outward.',
   },
 });
 
@@ -1404,11 +1627,13 @@ export const voidArk: Guide = withVisuals(withRoleTips, {
   'cetus/immersion': immersion,
   'cetus/body-slam': bodySlam,
   'cetus/electric-swipe': electricSwipe,
+  'cetus/hydrocannon': hydrocannon,
   'irminsul-sawtooth/shockwave-stomp': shockwaveStomp,
   'irminsul-sawtooth/resistances-life-tether': resistancesLifeTether,
   'irminsul-sawtooth/mucus-bomb-spray': mucusBombSpray,
   'irminsul-sawtooth/sawtooth-feeds': sawtoothFeeds,
   'irminsul-sawtooth/white-breath': whiteBreath,
+  'irminsul-sawtooth/mean-thrash': meanThrash,
   'irminsul-sawtooth/pulse-of-the-void': pulseOfTheVoid,
   'cuchulainn/bile-below': bileBelow,
   'cuchulainn/black-lung': blackLung,
@@ -1417,6 +1642,7 @@ export const voidArk: Guide = withVisuals(withRoleTips, {
   'cuchulainn/corrosive-bile': corrosiveBile,
   'cuchulainn/idol-of-impurity': idolOfImpurity,
   'cuchulainn/flailing-tentacles': flailingTentacles,
+  'cuchulainn/malaise-bile-bombardment': malaiseBileBombardment,
   'echidna/petrifaction': petrifaction,
   'echidna/add-phase-split': addPhaseSplit,
   'echidna/demonic-descent': demonicDescent,
@@ -1424,5 +1650,7 @@ export const voidArk: Guide = withVisuals(withRoleTips, {
   'echidna/sickle-slash': sickleSlash,
   'echidna/sickle-strike': sickleStrike,
   'echidna/gehenna': gehenna,
+  'echidna/nemesis-burst': nemesisBurst,
+  'echidna/flame-wreath': flameWreath,
   'echidna/bloodguards': bloodguards,
 });

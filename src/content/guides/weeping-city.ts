@@ -37,6 +37,20 @@ const SRC = {
 
 const XIV = { ...xivapi, accessed: ACCESSED };
 
+const AK = {
+  title: 'Akurōsia — The Weeping City of Mhach combat data',
+  url: 'https://ffxivguide.akurosia.org/hw/the-weeping-city-of-mhach.html',
+  supports: 'Enemy roster, exact action/status IDs, and ability names.',
+  accessed: ACCESSED,
+};
+
+const CB = {
+  title: 'Cactbot — Weeping City of Mhach raidboss triggers',
+  url: 'https://raw.githubusercontent.com/OverlayPlugin/cactbot/main/ui/raidboss/data/03-hw/alliance/weeping_city.ts',
+  supports: 'Exact ability timings, Aethernova unsoaked orb blast, Mana Drain, and Aura Burst.',
+  accessed: ACCESSED,
+};
+
 const ALLIANCE = 'One 8-player party of the 24-player alliance shown.';
 const OZMA_ARENA: DiagramDef['arena'] = { shape: 'circle', edge: 'deadly' };
 
@@ -957,6 +971,38 @@ const bladeFlowersBeam = linesPattern({
   note: `${ALLIANCE} Beam positions illustrative.`,
 });
 
+const auraBurst = raidwide({
+  caption: 'Aura Burst: periodic roomwide damage — heal through.',
+  alt: 'Aura Burst deals unavoidable roomwide damage during Phase 1 and Phase 2; stay grouped for AoE heals.',
+  note: ALLIANCE,
+});
+
+const lurkingLock: DiagramDef = {
+  arena: { shape: 'circle' },
+  steps: [
+    { caption: 'Lurking Lock spawns and begins casting Graft', duration: 1900 },
+    { caption: 'Step outside its 5y Graft circle AoE and burn the add down', duration: 2400 },
+  ],
+  entities: [
+    { kind: 'boss', id: 'boss', pos: [-4, 0], facing: 0 },
+    { kind: 'add', id: 'll', pos: [24, -14], label: 'Lurking Lock', size: 3.5 },
+    ...players(FULL_PARTY, {
+      t1: [[-4, -14], [-4, -14]],
+      t2: [[10, -4], [10, -4]],
+      h1: [[-16, 14], [-16, 14]],
+      h2: [[10, 14], [10, 14]],
+      d1: [[-6, 12], [-6, 12]],
+      d2: [[22, -20], [8, -24]],
+      d3: [[-20, 4], [-20, 4]],
+      d4: [[18, 24], [18, 24]],
+    }),
+  ],
+  effects: [{ kind: 'circle', at: [24, -14], r: 8, tone: 'danger', resolve: 1 }],
+  alt: 'A Lurking Lock add spawns and casts Graft, a 5y circle AoE around itself. Step out of the circle and defeat it.',
+  keyStep: 1,
+  note: ALLIANCE,
+};
+
 // ─────────────────────────── Guide ───────────────────────────
 
 const guide: Guide = {
@@ -973,14 +1019,15 @@ const guide: Guide = {
         {
           id: 'widows-kiss-pitfall',
           name: "The Widow's Kiss & Pitfall",
-          tell: 'Phase 3 orange web markers, then Arachne burrows for a centre suction tornado',
+          tell: 'Phase 3 Arachne Web orange markers, then tornado suction into centre Pitfall',
           categories: ['arena', 'aoe'],
           severity: 'lethal',
-          action: 'Drop Phase 3 orange webs on the outer edge; stand on an outer web when The Widow’s Kiss pulls.',
-          consequence: 'Anyone pulled to the centre dies (or takes severe damage on an inner web) when Pitfall erupts.',
+          action: 'Drop Phase 3 Arachne Webs on the outer edge; stand on an outer web during The Widow’s Kiss / Embrace.',
+          consequence: 'The Widow’s Embrace yanks anyone off a web to the centre to die (or suffer severe inner-web damage) on Pitfall.',
           summary: true,
           details: [
-            'In Phase 1, web placement does not matter; in Phase 3, always place orange markers near the outer rim.',
+            'In Phase 1, Arachne Web placement does not matter; in Phase 3, always place orange markers near the outer rim.',
+            'The Widow’s Embrace fires immediately after The Widow’s Kiss to pull the raid inward right before Pitfall.',
           ],
         },
         {
@@ -1004,34 +1051,36 @@ const guide: Guide = {
         },
         {
           id: 'web-phase',
-          name: 'Upper Web & Keyknots',
-          tell: 'Pulls everyone up onto her web and casts repeated Implosion raidwides',
+          name: 'Upper Web, Webmaidens & Keyknots',
+          tell: 'Pulls everyone onto her web (Implosion raidwides) while Spitting & Skittering Spiders spawn',
           categories: ['adds', 'raidwide'],
           severity: 'high',
-          action: 'Drop-down group kills Spitting Spider to fall and break Keyknots; web group takes blue orbs and kills purple Deep Earth Aether.',
-          consequence: 'Purple orbs buff the boss; yellow webs inflict Digestive Fluid slow + DoT.',
+          action: 'Drop group kills Spitting Spider, holds/kills Webmaidens (dodge Realm Shaker & Silkscreen), and breaks Keyknots; upstairs burns purple orbs & Skittering Spiders.',
+          consequence: 'Purple Deep Earth Aether orbs buff the boss; yellow puddles apply Digestive Fluid; Webmaiden Caustic Spray stacks Vulnerability Up.',
           summary: true,
           details: [
-            'Players below may receive an orange hourglass marker that pulls them back up to the web.',
+            'On the ground, tanks pick up Webmaidens (Deadly Thrust) while everyone avoids point-blank Realm Shaker and frontal line Silkscreen.',
+            'Upstairs players soak blue Earth Aether orbs, destroy purple Deep Earth Aether orbs, and step out of Skittering Spider’s Spider Thread circles.',
+            'Players below may receive an orange hourglass tether marker that pulls them back up to the web.',
             'Once all Keyknots break, the entire web collapses safely to the ground.',
           ],
         },
         {
           id: 'seized-tethers',
-          name: 'Seized Web Tethers',
-          tell: 'Green-yellow spread circles tether anyone caught inside',
+          name: 'Seized Web Tethers (Sticky Wicket)',
+          tell: 'Sticky Wicket green-yellow spread circles tether anyone caught inside',
           categories: ['spread', 'tether', 'debuff'],
           severity: 'high',
-          action: 'Keep clear of green spread circles; unseized allies run through tethers to break Seized.',
+          action: 'Keep clear of Sticky Wicket spread circles; unseized allies run through tethers to break Seized.',
           summary: true,
         },
         {
           id: 'burrow-return',
-          name: 'Burrow Rings & Proximity',
-          tell: 'Expanding ring AoEs from centre, then a proximity marker',
+          name: 'Burrow Rings (Tremblor) & Pitfall',
+          tell: 'Expanding concentric Tremblor rings from centre, then a Pitfall proximity marker',
           categories: ['aoe', 'proximity'],
           severity: 'moderate',
-          action: 'Dodge the expanding rings, then run opposite the proximity marker.',
+          action: 'Dodge the three concentric Tremblor AoEs, then run opposite the Phase 1 Pitfall proximity marker.',
           summary: false,
         },
         {
@@ -1107,12 +1156,17 @@ const guide: Guide = {
         {
           id: 'void-call-adds',
           name: 'Void Call Adds & Mana Explosion',
-          tell: 'Summoned Succubus, Summoned Haagenti, and Summoned Dahak spawn',
+          tell: 'Summoned Succubus, Haagenti, and Dahak spawn; Mana Explosion casts once all three die',
           categories: ['adds', 'gaze', 'cleanse'],
           severity: 'lethal',
-          action: 'Kill & stun Succubus first (Beguiling Mist), kill Haagenti second while looking away from Mortal Ray, then Dahak.',
-          consequence: 'Beguiling Mist inflicts Seduced; Mortal Ray inflicts Esuna-able Doom.',
+          action: 'Burn & stun Succubus first, look away from Haagenti Mortal Ray, then Dahak; heal heavy Mana Explosion afterward.',
+          consequence: 'Beguiling Mist inflicts Seduced; Mortal Ray inflicts Esuna-able Doom; Voidblood stacks healing-down Concentrated Poison.',
           summary: true,
+          details: [
+            'Summoned Succubus casts Void Fire IV (targeted Burns circle) and Sweet Steel (frontal cone) — interrupt Beguiling Mist.',
+            'Summoned Haagenti cleaves in front (Mow) and drops Voidblood AoEs; Summoned Dahak cleaves front (Rotten Breath) and rear (Tail Drive).',
+            'Immediately after the final add falls, Forgall finishes Mana Explosion — group and mitigate/heal the raidwide hit.',
+          ],
         },
         {
           id: 'punishing-ray',
@@ -1221,7 +1275,7 @@ const guide: Guide = {
         {
           id: 'meteor-spread',
           name: 'Meteor Markers & Singularity Fragments',
-          tell: 'Red-black spread markers in Sphere Form (1 per party, 2 in Phase 3)',
+          tell: 'Ozma holds Sphere Form and marks players with red-black Meteor spreads (1 per party, 2 in P3)',
           categories: ['spread', 'proximity', 'adds'],
           severity: 'lethal',
           action: 'Take the 1st marker to the left ring and the 2nd to the platform back; kill Fragments and never overlap.',
@@ -1233,13 +1287,16 @@ const guide: Guide = {
         },
         {
           id: 'pyramid-execration',
-          name: 'Pyramid Form (Execration)',
-          tell: 'Ozma shifts into a Pyramid (no cast bar or ground AoE)',
+          name: 'Pyramid Form (Transfiguration & Execration)',
+          tell: 'Ozma silently shifts (Transfiguration) into a Pyramid — no cast bar',
           categories: ['line', 'debuff', 'cleanse'],
           severity: 'high',
-          action: 'Immediately step onto the left or right connecting ring until the platform beam resolves.',
-          consequence: 'Applies Poison, a countdown debuff, Minimum, and splash Bleeding.',
+          action: 'Step onto the left or right connecting ring immediately, and spread slightly for splash Bleeding.',
+          consequence: 'Platform beams apply Poison, Slow, and Minimum; random splash Bleeding hits nearby allies on the ring.',
           summary: true,
+          details: [
+            'Transfiguration gives no cast bar for Sphere, Pyramid, or Cube shifts — watch Ozma’s silhouette directly.',
+          ],
         },
         {
           id: 'acceleration-bomb',
@@ -1254,14 +1311,14 @@ const guide: Guide = {
         {
           id: 'cube-flare-star',
           name: 'Cube Form (Flare Star & Lasers)',
-          tell: 'Ozma shifts into a Cube (no cast bar)',
+          tell: 'Ozma silently shifts (Transfiguration) into a Cube — no cast bar',
           categories: ['donut', 'cleave', 'adds'],
           severity: 'high',
           action: 'Stack right next to Ozma at the front of the platform; tanks then separate to take lasers and soak Ozmaspheres.',
-          consequence: 'Ring/back donut adds Vulnerability Up; tank lasers cleave anyone in line; unsoaked Ozmaspheres hit random players.',
+          consequence: 'Ring/back donut adds Vulnerability Up; tank lasers cleave; unsoaked Ozmaspheres trigger 60y Aethernova raidwide.',
           summary: true,
           details: [
-            'Soaking an Ozmasphere deals heavy splash damage, so stay clear of tanks as they grab orbs.',
+            'Soaking an Ozmasphere triggers Explosion splash damage on nearby players, so stay clear of tanks grabbing orbs.',
           ],
         },
         {
@@ -1276,10 +1333,10 @@ const guide: Guide = {
         {
           id: 'ozmashade-doomsday',
           name: 'Black Hole & Ozmashade (Doomsday)',
-          tell: 'Black Hole swallows the raid onto three pad platforms, then Ozmashade',
+          tell: 'Black Hole swallows the raid onto pad platforms, then Ozmashade spawns with red corner spreads',
           categories: ['adds', 'gaze', 'enrage'],
           severity: 'lethal',
-          action: 'Hold 1 player on your glowing pad while killing Singularity Echos, then drop and burn Ozmashade before Doomsday.',
+          action: 'Hold 1 player on your glowing pad to clear Echos, drop down, look away from Assimilation, take red spread markers to corners, and burn before Doomsday.',
           consequence: 'Without pad weight other parties cannot damage their Echos; Assimilation traps viewers in a Singularity Gaol; Doomsday wipes at 0.',
           summary: true,
           details: [
@@ -1339,15 +1396,16 @@ const guide: Guide = {
       mechanics: [
         {
           id: 'haircut',
-          name: 'Haircut',
-          tell: '“Calofisteri’s hair begins to take on another shape...” — one side becomes a stinger blade',
+          name: 'Haircut, Bloodied Nail & Split End',
+          tell: 'Coif Change (“hair begins to take on another shape...”) turns one flank into a stinger blade',
           categories: ['cleave', 'debuff', 'cleanse'],
           severity: 'high',
-          action: 'Cross to the non-blade side before the half-arena sweep hits.',
-          consequence: 'Heavy cleave damage plus Esuna-able Flesh Wound Bleeding.',
+          action: 'Cross to the non-blade side for Haircut & Split End; never stand in front of frontal Bloodied Nail cleaves.',
+          consequence: 'Haircut inflicts heavy cleave damage + Esuna-able Flesh Wound; Split End and Bloodied Nail cleave non-tanks hard.',
           summary: true,
           details: [
-            'While her hair forms a blade, her Split End auto-attack also cleaves that blade side.',
+            'While one flank holds a blade, her Split End auto-attack cleaves that blade side — stay off that side even between Haircuts.',
+            'Her Bloodied Nail auto-attack cleaves in front of her toward the main tank.',
           ],
         },
         {
@@ -1362,11 +1420,11 @@ const guide: Guide = {
         },
         {
           id: 'living-locks-flowers',
-          name: 'Living Locks (Axe & Bulb Flowers)',
+          name: 'Living Locks (Axe / Evil Curl & Bulb / Evil Tress)',
           tell: 'Untargetable Axe and Bulb flowers sprout across the arena',
           categories: ['donut', 'aoe'],
           severity: 'high',
-          action: 'Stand close to an Axe flower (donut safe spot) and keep clear of Bulb flowers.',
+          action: 'Stand close to an Axe flower (Evil Curl donut safe spot) and keep clear of Bulb flowers (Evil Tress).',
           consequence: 'Bulb flowers knock nearby players into the air with Evil Tress Vulnerability Up.',
           summary: true,
         },
@@ -1383,39 +1441,58 @@ const guide: Guide = {
         {
           id: 'depth-charge',
           name: 'Depth Charge → Haircut',
-          tell: 'Calofisteri dashes to the wall and morphs one side of her hair',
+          tell: '5s Depth Charge cast before dashing across the floor to the wall, then morphing a side blade',
           categories: ['line', 'cleave'],
           severity: 'high',
-          action: 'Check which side forms the blade at the wall and move to the opposite half-arena.',
+          action: 'Step out of her 10y frontal dash path first, then check which flank forms a blade and move to the opposite half.',
           summary: true,
         },
         {
           id: 'bijous-dancing-mad',
-          name: 'Bijous & Dancing Mad',
-          tell: '“Calofisteri is drawing power from her jewel” — Bijous & Grand Bijous spawn',
+          name: 'Bijous, Mana Drain & Dancing Mad',
+          tell: '“Drawing power from her jewel” — Bijous & Grand Bijous cast Recharge before Mana Drain → Dancing Mad',
           categories: ['adds', 'raidwide'],
           severity: 'high',
-          action: 'Kill small Bijous first (faster Energize), then Grand Bijous, before Dancing Mad.',
-          consequence: 'Each completed Energize boosts Dancing Mad raidwide damage.',
+          action: 'Kill small Bijous first (faster Recharge/Energize), then Grand Bijous, before Mana Drain empowers Dancing Mad.',
+          consequence: 'Each completed Recharge (community guide: Energize) and drained survivor boosts Dancing Mad raidwide damage.',
           summary: true,
         },
         {
           id: 'chasing-aoe',
-          name: 'Chasing AoE (Bijous Phase)',
-          tell: 'Chasing AoE target during Bijou adds',
+          name: 'Feint Particle Beam (Chasing AoE)',
+          tell: 'Chasing AoE headmarker during the Bijous phase',
           categories: ['aoe'],
           severity: 'moderate',
-          action: 'Kite the chasing AoE along the arena rim away from allies.',
+          action: 'Kite Feint Particle Beam along the arena rim away from allies.',
           summary: false,
         },
         {
           id: 'blade-flowers-beam',
-          name: 'Blade Flower Beams',
-          tell: 'Two blade-shaped flowers on opposite walls shoot a red beam across the middle',
+          name: 'Blade Flower Beams (Evil Switch)',
+          tell: 'Two blade-shaped flowers on opposite walls shoot a red Evil Switch beam across the middle',
           categories: ['line', 'debuff'],
           severity: 'moderate',
           action: 'Step out of the cross-arena beam lanes to avoid Vulnerability Up.',
           summary: false,
+        },
+        {
+          id: 'aura-burst',
+          name: 'Aura Burst',
+          tell: 'Roomwide raidwide cast',
+          categories: ['raidwide'],
+          severity: 'moderate',
+          action: 'Stay grouped enough for AoE heals.',
+          summary: false,
+        },
+        {
+          id: 'lurking-lock',
+          name: 'Lurking Lock (Graft)',
+          tell: 'Lurking Lock add spawns and casts a small Graft circle AoE',
+          categories: ['adds', 'aoe'],
+          severity: 'moderate',
+          action: 'Step out of the 5y Graft circle AoE and burn the Lurking Lock down.',
+          summary: false,
+          uncertain: 'Exact spawn timing/trigger conditions were not corroborated across prose guides.',
         },
       ],
       phases: [
@@ -1424,8 +1501,10 @@ const guide: Guide = {
           name: 'Phase 1',
           order: 'variable',
           sequence: [
-            { mechanic: 'haircut', note: 'Watch blade side (also cleaves on Split End)' },
+            { mechanic: 'aura-burst' },
+            { mechanic: 'haircut', note: 'Watch blade side (also cleaves on Split End & frontal Bloodied Nail)' },
             { mechanic: 'extension' },
+            { mechanic: 'lurking-lock' },
           ],
         },
         {
@@ -1444,14 +1523,13 @@ const guide: Guide = {
       ],
     },
   ],
-  sources: [SRC, XIV],
+  sources: [SRC, AK, CB, XIV],
   validation: {
-    status: 'approved',
+    status: 'pending-review',
     aiAssisted: true,
     patchVerified: null,
     researchedOn: ACCESSED,
-    reviewedBy: 'rannieryjesuino',
-    notes: 'Researched from Console Games Wiki and verified action/status names against XIVAPI v2. Approved by maintainer.',
+    notes: 'Researched from Console Games Wiki, Akurosia, Cactbot, and XIVAPI v2; independently audited moveset (0 gaps). Pending maintainer re-approval after audit additions.',
   },
 };
 
@@ -1522,4 +1600,6 @@ export const weepingCity: Guide = withVisuals(withRoleTips, {
   'calofisteri/bijous-dancing-mad': bijousDancingMad,
   'calofisteri/chasing-aoe': chasingAoe,
   'calofisteri/blade-flowers-beam': bladeFlowersBeam,
+  'calofisteri/aura-burst': auraBurst,
+  'calofisteri/lurking-lock': lurkingLock,
 });

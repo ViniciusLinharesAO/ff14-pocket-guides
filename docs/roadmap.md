@@ -84,7 +84,7 @@ Snapshot: 2026-11-30, branch `feat/void-ark-and-weeping-city`.
 | 80 | YoRHa: Dark Apocalypse | The Puppets' Bunker | Not implemented |
 | 80 | YoRHa: Dark Apocalypse | The Tower at Paradigm's Breach | Not implemented |
 
-Syrcus Tower is approved and has complete Summary and Detailed coverage. The Labyrinth of the Ancients is approved for its current scope and remains Pending review in this checklist while four encounters have Summary gaps. The World of Darkness and Dun Scaith are approved with complete Summary and partial Detailed coverage. The Void Ark and The Weeping City of Mhach are undergoing moveset inventory verification and independent audit.
+Syrcus Tower is approved and has complete Summary and Detailed coverage. The Labyrinth of the Ancients is approved for its current scope and remains Pending review in this checklist while four encounters have Summary gaps. The World of Darkness and Dun Scaith are approved with complete Summary and partial Detailed coverage. The Void Ark and The Weeping City of Mhach are registered with independently audited moveset inventories (zero gaps, complete Summary and partial Detailed coverage) and are pending maintainer re-approval after audit additions.
 
 #### Normal Raids (8 players)
 
