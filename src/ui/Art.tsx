@@ -9,6 +9,8 @@ import type { DutyType } from '../content/types';
  */
 export type ArtTheme =
   | 'aurum-vale'
+  | 'thornmarch'
+  | 'chimera'
   | 'world-of-darkness'
   | 'void-ark'
   | 'weeping-city'
@@ -21,6 +23,8 @@ export type ArtTheme =
 export function artFor(dutyId: string, type: DutyType): ArtTheme {
   const known: Record<string, ArtTheme> = {
     'aurum-vale': 'aurum-vale',
+    thornmarch: 'thornmarch',
+    chimera: 'chimera',
     'world-of-darkness': 'world-of-darkness',
     'void-ark': 'void-ark',
     'weeping-city': 'weeping-city',
@@ -41,6 +45,8 @@ interface Palette {
 
 const palettes: Record<ArtTheme, Palette> = {
   'aurum-vale': { sky: ['#3b2a0c', '#c99a32'], far: '#5a431a', near: '#22180a', glow: '#ffd77a' },
+  thornmarch: { sky: ['#121d16', '#33523c'], far: '#1c3024', near: '#0a120d', glow: '#ffd97a' },
+  chimera: { sky: ['#0c1626', '#304c6e'], far: '#1a2d44', near: '#08101c', glow: '#9cd6ff' },
   'world-of-darkness': { sky: ['#090612', '#4a1b4d'], far: '#230d2b', near: '#09040e', glow: '#d89bff' },
   'void-ark': { sky: ['#08121b', '#264b59'], far: '#132834', near: '#070f16', glow: '#7de8c7' },
   'weeping-city': { sky: ['#100d1c', '#3d2e4c'], far: '#221933', near: '#0b0812', glow: '#e0b96a' },
@@ -110,6 +116,39 @@ function Scene({ theme, p, glow }: { theme: ArtTheme; p: Palette; glow: string }
           </g>
           <path d="M0 150 Q100 136 200 146 T400 142 V160 H0Z" fill="#000" opacity="0.35" />
           <Motes color={p.glow} seed={3} />
+        </g>
+      );
+    case 'thornmarch':
+      return (
+        <g>
+          {/* forest canopy & warm lantern glow */}
+          <circle cx="200" cy="64" r="68" fill={glow} />
+          <circle cx="200" cy="60" r="10" fill={p.glow} opacity="0.9" />
+          <g fill={p.far}>
+            <path d="M0 130 V42 Q40 24 80 48 Q120 34 150 64 V130Z" />
+            <path d="M250 130 V58 Q290 28 340 44 Q375 30 400 50 V130Z" />
+            <circle cx="115" cy="96" r="22" />
+            <circle cx="285" cy="98" r="24" />
+          </g>
+          <path d="M0 126 Q100 112 200 124 T400 120 V160 H0Z" fill={p.near} />
+          <g fill={p.glow} opacity="0.7">
+            <circle cx="136" cy="84" r="2.5" />
+            <circle cx="264" cy="78" r="2.5" />
+            <circle cx="174" cy="48" r="2" />
+            <circle cx="228" cy="50" r="2" />
+          </g>
+          <Motes color={p.glow} seed={17} n={16} />
+        </g>
+      );
+    case 'chimera':
+      return (
+        <g>
+          {/* Coerthas cavern arch & frosty lightning horizon */}
+          <circle cx="200" cy="68" r="76" fill={glow} />
+          <path d="M0 116 L70 64 L130 98 L200 56 L270 96 L340 58 L400 108 V160 H0Z" fill={p.far} />
+          <path d="M0 160 V28 Q84 22 108 112 Q200 126 292 112 Q316 22 400 28 V160Z" fill={p.near} />
+          <path d="M168 62 L188 46 L178 72 L202 58" stroke="#d9a6ff" strokeWidth="2.5" fill="none" opacity="0.85" />
+          <Motes color={p.glow} seed={19} n={14} />
         </g>
       );
     case 'world-of-darkness':

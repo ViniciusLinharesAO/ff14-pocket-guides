@@ -94,6 +94,24 @@ export const duties: Duty[] = [
     ],
   },
   {
+    id: 'thornmarch',
+    type: 'trial',
+    expansion: 'arr',
+    bosses: ['Good King Moggle Mog XII'],
+    variants: [
+      { difficulty: 'hard', name: 'Thornmarch (Hard)', level: 50, itemLevel: 54, partySize: 8, patch: '2.1', roulettes: ['trials'] },
+    ],
+  },
+  {
+    id: 'chimera',
+    type: 'trial',
+    expansion: 'arr',
+    bosses: ['Dhorme Chimera'],
+    variants: [
+      { difficulty: 'normal', name: 'A Relic Reborn: The Chimera', level: 50, itemLevel: 52, partySize: 8, patch: '2.16', roulettes: ['trials'] },
+    ],
+  },
+  {
     id: 'dancing-plague',
     type: 'trial',
     expansion: 'shb',

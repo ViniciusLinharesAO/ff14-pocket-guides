@@ -1,14 +1,18 @@
 import type { Moveset } from '../moveset';
 import { bowlOfEmbersMoveset } from './bowl-of-embers';
+import { chimeraMoveset } from './chimera';
 import { howlingEyeMoveset } from './howling-eye';
 import { labyrinthOfTheAncientsMoveset } from './labyrinth-of-the-ancients';
 import { navelMoveset } from './navel';
 import { syrcusTowerMoveset } from './syrcus-tower';
+import { thornmarchMoveset } from './thornmarch';
 import { voidArkMoveset } from './void-ark';
 import { weepingCityMoveset } from './weeping-city';
 
 /** One inventory per guide (dutyId + difficulty). See .agents/skills/moveset-coverage. */
 export const movesets: Moveset[] = [
+  thornmarchMoveset,
+  chimeraMoveset,
   labyrinthOfTheAncientsMoveset,
   syrcusTowerMoveset,
   voidArkMoveset,
