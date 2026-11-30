@@ -63,9 +63,9 @@ Snapshot: 2026-11-30.
 | Roulette | Total | Not implemented | Pending review | Done |
 | --- | ---: | ---: | ---: | ---: |
 | Alliance Raids | 12 | 6 | 1 | 5 |
-| Normal Raids | 36 | 36 | 0 | 0 |
+| Normal Raids | 36 | 35 | 1 | 0 |
 | Trials | 36 | 30 | 0 | 6 |
-| **Total** | **84** | **72** | **1** | **11** |
+| **Total** | **84** | **71** | **2** | **11** |
 
 #### Alliance Raids (24 players)
 
@@ -90,7 +90,7 @@ Syrcus Tower is approved and has complete Summary and Detailed coverage. The Lab
 
 | Level | ID | Duty | Status |
 | ---: | --- | --- | --- |
-| 60 | A1 | Alexander - The Fist of the Father | Not implemented |
+| 60 | A1 | Alexander - The Fist of the Father | Pending review |
 | 60 | A2 | Alexander - The Cuff of the Father | Not implemented |
 | 60 | A3 | Alexander - The Arm of the Father | Not implemented |
 | 60 | A4 | Alexander - The Burden of the Father | Not implemented |
@@ -127,7 +127,7 @@ Syrcus Tower is approved and has complete Summary and Detailed coverage. The Lab
 | 80 | E11 | Eden's Promise: Anamorphosis | Not implemented |
 | 80 | E12 | Eden's Promise: Eternity | Not implemented |
 
-No normal raid guide in the Lv. 60–80 scope is registered yet. The existing Asphodelos guide is Lv. 90 and is outside this checklist.
+A1 Normal is pending review. Engine Room #262 and Faust have complete coverage. Oppressor remains partial while the effects or triggers of Particle Collision and Invincibility are unverified. The existing Asphodelos guide is Lv. 90 and is outside this checklist.
 
 #### Trials (8 players)
 

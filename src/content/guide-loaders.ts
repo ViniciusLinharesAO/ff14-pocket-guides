@@ -29,6 +29,7 @@ export const guideLoaders: readonly GuideLoader[] = [
   { dutyId: 'void-ark', difficulty: 'normal', load: () => import('./guides/void-ark').then((m) => m.voidArk) },
   { dutyId: 'weeping-city', difficulty: 'normal', load: () => import('./guides/weeping-city').then((m) => m.weepingCity) },
   { dutyId: 'dun-scaith', difficulty: 'normal', load: () => import('./guides/dun-scaith').then((m) => m.dunScaith) },
+  { dutyId: 'alexander-a1', difficulty: 'normal', load: () => import('./guides/alexander-a1').then((m) => m.alexanderA1) },
   { dutyId: 'asphodelos-1', difficulty: 'normal', load: () => import('./guides/asphodelos-1').then((m) => m.p1n) },
   { dutyId: 'asphodelos-1', difficulty: 'savage', load: () => import('./guides/asphodelos-1').then((m) => m.p1s) },
   { dutyId: 'bowl-of-embers', difficulty: 'hard', load: () => import('./guides/bowl-of-embers').then((m) => m.bowlOfEmbers) },

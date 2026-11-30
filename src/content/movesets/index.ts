@@ -1,4 +1,5 @@
 import type { Moveset } from '../moveset';
+import { alexanderA1Moveset } from './alexander-a1';
 import { bowlOfEmbersMoveset } from './bowl-of-embers';
 import { chimeraMoveset } from './chimera';
 import { howlingEyeMoveset } from './howling-eye';
@@ -20,6 +21,7 @@ export const movesets: Moveset[] = [
   bowlOfEmbersMoveset,
   howlingEyeMoveset,
   navelMoveset,
+  alexanderA1Moveset,
 ];
 
 /**
