@@ -10,6 +10,8 @@ import type { DutyType } from '../content/types';
 export type ArtTheme =
   | 'aurum-vale'
   | 'world-of-darkness'
+  | 'void-ark'
+  | 'weeping-city'
   | 'dun-scaith'
   | 'asphodelos'
   | 'dancing-plague'
@@ -20,6 +22,8 @@ export function artFor(dutyId: string, type: DutyType): ArtTheme {
   const known: Record<string, ArtTheme> = {
     'aurum-vale': 'aurum-vale',
     'world-of-darkness': 'world-of-darkness',
+    'void-ark': 'void-ark',
+    'weeping-city': 'weeping-city',
     'dun-scaith': 'dun-scaith',
     'asphodelos-1': 'asphodelos',
     'dancing-plague': 'dancing-plague',
@@ -38,6 +42,8 @@ interface Palette {
 const palettes: Record<ArtTheme, Palette> = {
   'aurum-vale': { sky: ['#3b2a0c', '#c99a32'], far: '#5a431a', near: '#22180a', glow: '#ffd77a' },
   'world-of-darkness': { sky: ['#090612', '#4a1b4d'], far: '#230d2b', near: '#09040e', glow: '#d89bff' },
+  'void-ark': { sky: ['#08121b', '#264b59'], far: '#132834', near: '#070f16', glow: '#7de8c7' },
+  'weeping-city': { sky: ['#100d1c', '#3d2e4c'], far: '#221933', near: '#0b0812', glow: '#e0b96a' },
   'dun-scaith': { sky: ['#0b0a1c', '#3d2a6b'], far: '#241b45', near: '#0a0816', glow: '#b89bff' },
   asphodelos: { sky: ['#1a0710', '#7a1f3a'], far: '#3c1022', near: '#12040a', glow: '#ffb15c' },
   'dancing-plague': { sky: ['#06142a', '#1c5c6e'], far: '#0f3443', near: '#051019', glow: '#9ff2ff' },
@@ -126,6 +132,49 @@ function Scene({ theme, p, glow }: { theme: ArtTheme; p: Palette; glow: string }
             <path d="M0 136 Q110 122 200 132 T400 128 V160 H0Z" />
           </g>
           <Motes color="#e8c2ff" seed={17} n={18} />
+        </g>
+      );
+    case 'void-ark':
+      return (
+        <g>
+          {/* pale moonlit sea of clouds & drifting ark silhouette */}
+          <circle cx="290" cy="48" r="76" fill={glow} />
+          <circle cx="290" cy="48" r="14" fill="#d8fff2" opacity="0.85" />
+          <path d="M0 112 Q65 92 130 106 T260 96 T400 104 V160 H0Z" fill={p.far} />
+          {/* ark hull silhouette */}
+          <g fill={p.near}>
+            <path d="M108 86 L152 104 L268 100 L306 78 L272 88 L156 90 Z" />
+            <path d="M188 92 V42 L195 36 L195 92 Z" />
+            <path d="M226 90 V50 L232 45 L232 90 Z" />
+            <path d="M150 92 Q188 58 232 62 Q210 82 150 92 Z" opacity="0.7" />
+            <path d="M0 134 Q90 118 190 130 T400 124 V160 H0Z" />
+          </g>
+          {/* arcane keel runes */}
+          <g stroke={p.glow} strokeWidth="1.5" opacity="0.65" fill="none">
+            <path d="M160 95 L260 92" strokeDasharray="6 4" />
+            <circle cx="206" cy="94" r="3" fill={p.glow} />
+          </g>
+          <Motes color={p.glow} seed={19} n={16} />
+        </g>
+      );
+    case 'weeping-city':
+      return (
+        <g>
+          {/* stepped Mhachi pyramid under an arcane sphere */}
+          <circle cx="200" cy="46" r="74" fill={glow} />
+          <circle cx="200" cy="44" r="11" fill="#fff0c9" opacity="0.92" />
+          <ellipse cx="200" cy="44" rx="22" ry="6" fill="none" stroke={p.glow} strokeWidth="1.5" opacity="0.75" />
+          <path d="M0 118 L70 104 L130 116 L200 96 L270 114 L340 102 L400 112 V160 H0Z" fill={p.far} />
+          <g fill={p.near}>
+            {/* stepped pyramid */}
+            <path d="M148 134 L164 108 H236 L252 134 Z" />
+            <path d="M168 108 L180 86 H220 L232 108 Z" />
+            <path d="M184 86 L193 70 H207 L216 86 Z" />
+            {/* ruined marsh arches */}
+            <path d="M44 160 V106 h14 v54Z M82 160 V114 h12 v46Z M44 106 Q69 92 94 114" stroke={p.near} strokeWidth="5" fill="none" />
+            <path d="M0 138 Q100 124 200 134 T400 128 V160 H0Z" />
+          </g>
+          <Motes color={p.glow} seed={23} n={16} />
         </g>
       );
     case 'dun-scaith':

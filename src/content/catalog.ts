@@ -145,14 +145,34 @@ export const duties: Duty[] = [
     id: 'void-ark',
     type: 'alliance-raid',
     expansion: 'hw',
-    variants: [{ difficulty: 'normal', name: 'The Void Ark', level: 60, partySize: 24, patch: '3.1', roulettes: ['alliance-raids'] }],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'The Void Ark',
+        shortName: 'VA',
+        level: 60,
+        itemLevel: 175,
+        partySize: 24,
+        patch: '3.1',
+        roulettes: ['alliance-raids'],
+      },
+    ],
   },
   {
     id: 'weeping-city',
     type: 'alliance-raid',
     expansion: 'hw',
     variants: [
-      { difficulty: 'normal', name: 'The Weeping City of Mhach', level: 60, partySize: 24, patch: '3.3', roulettes: ['alliance-raids'] },
+      {
+        difficulty: 'normal',
+        name: 'The Weeping City of Mhach',
+        shortName: 'WC',
+        level: 60,
+        itemLevel: 205,
+        partySize: 24,
+        patch: '3.3',
+        roulettes: ['alliance-raids'],
+      },
     ],
   },
   {
