@@ -512,10 +512,11 @@ const base: Guide = {
     { title: 'Console Games Wiki — Syrcus Tower', url: 'https://ffxiv.consolegameswiki.com/wiki/Syrcus_Tower', supports: 'Boss order, mechanic cues, target priorities and the rarely seen Scylla and Glasya Labolas phases.', accessed: researchedOn },
   ],
   validation: {
-    status: 'pending-review',
+    status: 'approved',
     aiAssisted: true,
     patchVerified: null,
     researchedOn,
+    reviewedBy: 'rannieryjesuino',
     notes: 'The independently audited inventory is covered in Summary and Detailed. Rare-phase HP thresholds, the outer electrical strike name and the individual #99 effect remain unconfirmed. Patch-specific gameplay validation is pending.',
   },
 };

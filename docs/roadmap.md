@@ -62,17 +62,17 @@ Snapshot: 2026-11-30.
 
 | Roulette | Total | Not implemented | Pending review | Done |
 | --- | ---: | ---: | ---: | ---: |
-| Alliance Raids | 12 | 8 | 2 | 2 |
+| Alliance Raids | 12 | 8 | 1 | 3 |
 | Normal Raids | 36 | 36 | 0 | 0 |
 | Trials | 36 | 35 | 0 | 1 |
-| **Total** | **84** | **79** | **2** | **3** |
+| **Total** | **84** | **79** | **1** | **4** |
 
 #### Alliance Raids (24 players)
 
 | Level | Series | Duty | Status |
 | ---: | --- | --- | --- |
 | 50 | Crystal Tower | The Labyrinth of the Ancients | Pending review |
-| 50 | Crystal Tower | Syrcus Tower | Pending review |
+| 50 | Crystal Tower | Syrcus Tower | Done |
 | 50 | Crystal Tower | The World of Darkness | Done |
 | 60 | Shadow of Mhach | The Void Ark | Not implemented |
 | 60 | Shadow of Mhach | The Weeping City of Mhach | Not implemented |
@@ -84,7 +84,7 @@ Snapshot: 2026-11-30.
 | 80 | YoRHa: Dark Apocalypse | The Puppets' Bunker | Not implemented |
 | 80 | YoRHa: Dark Apocalypse | The Tower at Paradigm's Breach | Not implemented |
 
-The World of Darkness and Dun Scaith are registered and approved; both have complete Summary coverage and partial Detailed coverage. The Void Ark and The Weeping City of Mhach are catalog-only entries.
+Syrcus Tower is approved and has complete Summary and Detailed coverage. The Labyrinth of the Ancients is approved for its current scope and remains Pending review in this checklist while four encounters have Summary gaps. The World of Darkness and Dun Scaith are approved with complete Summary and partial Detailed coverage. The Void Ark and The Weeping City of Mhach are catalog-only entries.
 
 #### Normal Raids (8 players)
 

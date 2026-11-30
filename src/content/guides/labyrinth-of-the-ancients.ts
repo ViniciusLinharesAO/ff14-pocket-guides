@@ -555,10 +555,11 @@ const base: Guide = {
     { title: 'Gamer Escape — Labyrinth of the Ancients', url: 'https://ffxiv.gamerescape.com/wiki/Labyrinth_of_the_Ancients', supports: 'Cross-check for Atomos pad occupancy, meteor cover and Phlegethon’s platforms.', accessed: researchedOn },
   ],
   validation: {
-    status: 'pending-review',
+    status: 'approved',
     aiAssisted: true,
     patchVerified: null,
     researchedOn,
+    reviewedBy: 'rannieryjesuino',
     notes: 'Audited coverage is complete for Bone Dragon and Allagan Bomb. Atomos, Thanatos, King Behemoth and Phlegethon retain named verification gaps in the moveset inventory. Patch-specific gameplay validation is pending.',
   },
 };
