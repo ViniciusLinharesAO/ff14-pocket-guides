@@ -2450,27 +2450,36 @@ select,
 }
 .hero {
   position: relative;
+  z-index: 25;
   max-width: none;
   margin: -6px 0 0;
   padding: 0;
   border-radius: 18px;
-  overflow: hidden;
+  overflow: visible;
   min-height: 230px;
   display: grid;
   align-items: center;
   border: 1px solid var(--border);
   isolation: isolate;
 }
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+}
 .hero-art {
   position: absolute;
   inset: 0;
-  z-index: -2;
+  z-index: 0;
 }
-.hero::after {
+.hero-bg::after {
   content: '';
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 1;
   background: linear-gradient(180deg, rgba(6, 8, 14, 0.15), rgba(6, 8, 14, 0.55));
 }
 .hero-inner {
