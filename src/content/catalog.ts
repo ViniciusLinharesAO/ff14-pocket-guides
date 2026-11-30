@@ -70,16 +70,19 @@ export const duties: Duty[] = [
   // ── Trials ──
   ...(
     [
-      ['bowl-of-embers', 'The Bowl of Embers', 20],
-      ['navel', 'The Navel', 34],
-      ['howling-eye', 'The Howling Eye', 44],
+      ['bowl-of-embers', 'The Bowl of Embers', 20, 49],
+      ['navel', 'The Navel', 34, 57],
+      ['howling-eye', 'The Howling Eye', 44, 52],
     ] as const
   ).map(
-    ([id, name, level]): Duty => ({
+    ([id, name, level, hardItemLevel]): Duty => ({
       id,
       type: 'trial',
       expansion: 'arr',
-      variants: [{ difficulty: 'normal', name, level, partySize: 8, patch: '2.0', roulettes: ['trials'] }],
+      variants: [
+        { difficulty: 'normal', name, level, partySize: 4, patch: '2.0', roulettes: ['leveling'] },
+        { difficulty: 'hard', name: `${name} (Hard)`, level: 50, itemLevel: hardItemLevel, partySize: 8, patch: '2.0', roulettes: ['trials'] },
+      ],
     }),
   ),
   {

@@ -1,5 +1,8 @@
 import type { Moveset } from '../moveset';
+import { bowlOfEmbersMoveset } from './bowl-of-embers';
+import { howlingEyeMoveset } from './howling-eye';
 import { labyrinthOfTheAncientsMoveset } from './labyrinth-of-the-ancients';
+import { navelMoveset } from './navel';
 import { syrcusTowerMoveset } from './syrcus-tower';
 import { voidArkMoveset } from './void-ark';
 import { weepingCityMoveset } from './weeping-city';
@@ -10,6 +13,9 @@ export const movesets: Moveset[] = [
   syrcusTowerMoveset,
   voidArkMoveset,
   weepingCityMoveset,
+  bowlOfEmbersMoveset,
+  howlingEyeMoveset,
+  navelMoveset,
 ];
 
 /**

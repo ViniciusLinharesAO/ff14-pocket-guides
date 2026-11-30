@@ -64,8 +64,8 @@ Snapshot: 2026-11-30.
 | --- | ---: | ---: | ---: | ---: |
 | Alliance Raids | 12 | 6 | 1 | 5 |
 | Normal Raids | 36 | 36 | 0 | 0 |
-| Trials | 36 | 35 | 0 | 1 |
-| **Total** | **84** | **77** | **1** | **6** |
+| Trials | 36 | 32 | 0 | 4 |
+| **Total** | **84** | **74** | **1** | **9** |
 
 #### Alliance Raids (24 players)
 
@@ -137,9 +137,9 @@ Membership checked against [Duty Roulette: Trials](https://ffxiv.consolegameswik
 
 | Level | Duty | Boss | Status |
 | ---: | --- | --- | --- |
-| 50 | The Bowl of Embers (Hard) | Ifrit | Not implemented |
-| 50 | The Howling Eye (Hard) | Garuda | Not implemented |
-| 50 | The Navel (Hard) | Titan | Not implemented |
+| 50 | The Bowl of Embers (Hard) | Ifrit | Done |
+| 50 | The Howling Eye (Hard) | Garuda | Done |
+| 50 | The Navel (Hard) | Titan | Done |
 | 50 | Thornmarch (Hard) | Good King Moggle Mog XII | Not implemented |
 | 50 | A Relic Reborn: The Chimera | Dhorme Chimera | Not implemented |
 | 50 | A Relic Reborn: The Hydra | Hydra | Not implemented |
