@@ -1352,11 +1352,12 @@ const guide: Guide = {
   ],
   sources: [SRC, XIV],
   validation: {
-    status: 'pending-review',
+    status: 'approved',
     aiAssisted: true,
     patchVerified: null,
     researchedOn: ACCESSED,
-    notes: 'Researched from Console Games Wiki and verified action/status names against XIVAPI v2. Pending maintainer review.',
+    reviewedBy: 'rannieryjesuino',
+    notes: 'Researched from Console Games Wiki and verified action/status names against XIVAPI v2. Approved by maintainer.',
   },
 };
 

@@ -62,10 +62,10 @@ Snapshot: 2026-11-30, branch `feat/void-ark-and-weeping-city`.
 
 | Roulette | Total | Not implemented | Pending review | Done |
 | --- | ---: | ---: | ---: | ---: |
-| Alliance Raids | 12 | 8 | 2 | 2 |
+| Alliance Raids | 12 | 8 | 0 | 4 |
 | Normal Raids | 36 | 36 | 0 | 0 |
 | Trials | 36 | 35 | 0 | 1 |
-| **Total** | **84** | **79** | **2** | **3** |
+| **Total** | **84** | **79** | **0** | **5** |
 
 #### Alliance Raids (24 players)
 
@@ -74,8 +74,8 @@ Snapshot: 2026-11-30, branch `feat/void-ark-and-weeping-city`.
 | 50 | Crystal Tower | The Labyrinth of the Ancients | Not implemented |
 | 50 | Crystal Tower | Syrcus Tower | Not implemented |
 | 50 | Crystal Tower | The World of Darkness | Done |
-| 60 | Shadow of Mhach | The Void Ark | Pending review |
-| 60 | Shadow of Mhach | The Weeping City of Mhach | Pending review |
+| 60 | Shadow of Mhach | The Void Ark | Done |
+| 60 | Shadow of Mhach | The Weeping City of Mhach | Done |
 | 60 | Shadow of Mhach | Dun Scaith | Done |
 | 70 | Return to Ivalice | The Royal City of Rabanastre | Not implemented |
 | 70 | Return to Ivalice | The Ridorana Lighthouse | Not implemented |
@@ -84,7 +84,7 @@ Snapshot: 2026-11-30, branch `feat/void-ark-and-weeping-city`.
 | 80 | YoRHa: Dark Apocalypse | The Puppets' Bunker | Not implemented |
 | 80 | YoRHa: Dark Apocalypse | The Tower at Paradigm's Breach | Not implemented |
 
-The World of Darkness and Dun Scaith are registered and approved; The Void Ark and The Weeping City of Mhach are registered and pending maintainer review. All four have complete Summary coverage and partial Detailed coverage.
+The World of Darkness, The Void Ark, The Weeping City of Mhach, and Dun Scaith are registered and approved; all four have complete Summary coverage and partial Detailed coverage.
 
 #### Normal Raids (8 players)
 

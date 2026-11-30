@@ -34,16 +34,10 @@ describe('content validation', () => {
     expect(pending).toEqual([]);
   });
 
-  it('tracks review status accurately (approved guides have reviewedBy, new drafts are pending-review)', () => {
-    const pendingIds = new Set(['void-ark:normal', 'weeping-city:normal']);
+  it('marks every published guide as approved by a reviewer', () => {
     for (const g of guides) {
-      const key = `${g.dutyId}:${g.difficulty}`;
-      if (pendingIds.has(key)) {
-        expect(g.validation.status).toBe('pending-review');
-      } else {
-        expect(g.validation.status).toBe('approved');
-        expect(g.validation.reviewedBy).toBeTruthy();
-      }
+      expect(g.validation.status).toBe('approved');
+      expect(g.validation.reviewedBy).toBeTruthy();
     }
   });
 
