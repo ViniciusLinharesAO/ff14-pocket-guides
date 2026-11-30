@@ -56,7 +56,7 @@ Status definitions (reuse the existing content model; do not introduce a separat
 - **Pending review** — a guide is registered but its review is pending, or its Summary coverage is not yet complete.
 - **Done** — all encounters have complete Summary coverage and the guide has explicit maintainer approval (`validation.status: 'approved'`). Detailed coverage can remain partial and is tracked independently in the guide.
 
-Source of truth: [registered guides](../src/content/index.ts), their validation and encounter coverage metadata, and the [catalog](../src/content/catalog.ts). Update this checklist and the totals when a guide is added, its coverage changes or the maintainer approves it. Do not infer approval from implementation or catalog presence.
+Source of truth: [registered guides](../src/content/index.ts), their validation and encounter coverage metadata, and the [catalog](../src/content/catalog.ts). Update this checklist and the totals when a guide is added, its coverage changes or the maintainer approves it. Do not infer approval from implementation or catalog presence. Follow the mandatory [guide-approval skill](../.agents/skills/guide-approval/SKILL.md): update Pending review during implementation, then synchronize approved guide metadata and Done rows/totals on the PR head before an authorized merge.
 
 Snapshot: 2026-11-30, branch `main`.
 
