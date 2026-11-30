@@ -17,10 +17,13 @@ describe('content validation', () => {
         'asphodelos-1:normal',
         'asphodelos-1:savage',
         'aurum-vale:normal',
+        'bowl-of-embers:hard',
         'dancing-plague:extreme',
         'dancing-plague:normal',
         'dun-scaith:normal',
+        'howling-eye:hard',
         'labyrinth-of-the-ancients:normal',
+        'navel:hard',
         'syrcus-tower:normal',
         'uwu:ultimate',
         'void-ark:normal',
@@ -159,10 +162,24 @@ describe('catalog filter', () => {
     expect(rows.some((r) => r.variant.difficulty === 'extreme')).toBe(false);
   });
 
+  it('lists the level 50 primal guides in Trials and their four-player versions in Leveling', () => {
+    const primalIds = ['bowl-of-embers', 'howling-eye', 'navel'];
+    const trials = filterCatalog(duties, { roulette: 'trials', withGuide: true }, none)
+      .filter((row) => primalIds.includes(row.duty.id));
+    const leveling = filterCatalog(duties, { roulette: 'leveling' }, none)
+      .filter((row) => primalIds.includes(row.duty.id));
+
+    expect(trials.map(({ key }) => key)).toEqual(primalIds.map((id) => `${id}:hard`));
+    expect(trials.every(({ variant }) => variant.level === 50 && variant.partySize === 8)).toBe(true);
+    expect(leveling.map(({ key }) => key).sort()).toEqual(primalIds.map((id) => `${id}:normal`));
+    expect(leveling.every(({ variant }) => variant.partySize === 4)).toBe(true);
+  });
+
   it('filters by level range and guide availability', () => {
     const rows = filterCatalog(duties, { minLevel: 40, maxLevel: 50, withGuide: true }, none);
     expect(rows.map((r) => r.duty.id)).toEqual([
-      'aurum-vale', 'syrcus-tower', 'labyrinth-of-the-ancients', 'world-of-darkness',
+      'aurum-vale', 'bowl-of-embers', 'howling-eye', 'navel',
+      'syrcus-tower', 'labyrinth-of-the-ancients', 'world-of-darkness',
     ]);
   });
 
