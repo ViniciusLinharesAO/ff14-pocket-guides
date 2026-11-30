@@ -1569,11 +1569,12 @@ const guide: Guide = {
   ],
   sources: [SRC, AK, FN, XIV],
   validation: {
-    status: 'pending-review',
+    status: 'approved',
     aiAssisted: true,
     patchVerified: null,
     researchedOn: ACCESSED,
-    notes: 'Researched from Console Games Wiki, Akurosia, Fandom, and XIVAPI v2; independently audited moveset (0 gaps). Pending maintainer re-approval after audit additions.',
+    reviewedBy: 'rannieryjesuino',
+    notes: 'Researched from Console Games Wiki, Akurosia, Fandom, and XIVAPI v2; independently audited moveset (0 gaps). Approved by maintainer.',
   },
 };
 
