@@ -6,13 +6,26 @@ import { syrcusTower } from './guides/syrcus-tower';
 import { p1n, p1s } from './guides/asphodelos-1';
 import { titaniaEx, titaniaNormal } from './guides/dancing-plague';
 import { uwu } from './guides/uwu';
+import { voidArk } from './guides/void-ark';
+import { weepingCity } from './guides/weeping-city';
 import { worldOfDarkness } from './guides/world-of-darkness';
 import type { CoverageLevel, Difficulty, Duty, DutyVariant, Encounter, Guide, Mechanic } from './types';
 
 export { duties, expansions, roulettes };
 
 export const guides: Guide[] = [
-  aurumVale, labyrinthOfTheAncients, syrcusTower, worldOfDarkness, dunScaith, p1n, p1s, titaniaNormal, titaniaEx, uwu,
+  aurumVale,
+  labyrinthOfTheAncients,
+  syrcusTower,
+  worldOfDarkness,
+  voidArk,
+  weepingCity,
+  dunScaith,
+  p1n,
+  p1s,
+  titaniaNormal,
+  titaniaEx,
+  uwu,
 ];
 
 export const variantKey = (dutyId: string, difficulty: Difficulty) => `${dutyId}:${difficulty}`;

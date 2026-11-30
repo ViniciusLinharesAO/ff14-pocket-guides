@@ -58,6 +58,55 @@ function IntemperanceCrystals({ step, params }: OverlayProps) {
   );
 }
 
+/**
+ * Ozma (Weeping City of Mhach): three radial rectangular platforms (A NW, B S,
+ * C NE) connected by an outer circular ring around a deadly central pit.
+ *
+ * params.form?: 'sphere' | 'pyramid' | 'cube' draws Ozma's current geometric form
+ * softly in the centre so the visual tell reinforces the caption.
+ */
+function OzmaArena({ params }: OverlayProps) {
+  const form = params.form as 'sphere' | 'pyramid' | 'cube' | undefined;
+  const angles = [180, 300, 60];
+  return (
+    <g className="ov-ozma">
+      {/* connecting circular ring (r=25..35) */}
+      <circle className="ov-ozma-ring-outer" cx={0} cy={0} r={35} />
+      <circle className="ov-ozma-ring-inner" cx={0} cy={0} r={25} />
+      {/* three radial rectangular platforms */}
+      {angles.map((deg) => (
+        <rect
+          key={deg}
+          className="ov-ozma-platform"
+          x={-9}
+          y={-47}
+          width={18}
+          height={34}
+          rx={1.2}
+          transform={`rotate(${deg})`}
+        />
+      ))}
+      {/* deadly central void pit */}
+      <circle className="ov-ozma-pit" cx={0} cy={0} r={13} />
+      {/* optional geometric form indicator around centre */}
+      {form === 'sphere' && <circle className="ov-ozma-form" cx={0} cy={0} r={9.5} />}
+      {form === 'pyramid' && <polygon className="ov-ozma-form" points="0,-10 9.5,7 -9.5,7" />}
+      {form === 'cube' && <rect className="ov-ozma-form" x={-8.5} y={-8.5} width={17} height={17} />}
+      {/* subtle alliance platform markers */}
+      <text className="ov-ozma-label" x={-41} y={-16} textAnchor="middle">
+        A
+      </text>
+      <text className="ov-ozma-label" x={-11.5} y={43.5} textAnchor="middle">
+        B
+      </text>
+      <text className="ov-ozma-label" x={41} y={-16} textAnchor="middle">
+        C
+      </text>
+    </g>
+  );
+}
+
 export const customOverlays: Record<string, ComponentType<OverlayProps>> = {
   'p1s-intemperance': IntemperanceCrystals,
+  'ozma-arena': OzmaArena,
 };

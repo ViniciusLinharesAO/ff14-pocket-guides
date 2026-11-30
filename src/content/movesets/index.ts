@@ -1,9 +1,16 @@
 import type { Moveset } from '../moveset';
 import { labyrinthOfTheAncientsMoveset } from './labyrinth-of-the-ancients';
 import { syrcusTowerMoveset } from './syrcus-tower';
+import { voidArkMoveset } from './void-ark';
+import { weepingCityMoveset } from './weeping-city';
 
 /** One inventory per guide (dutyId + difficulty). See .agents/skills/moveset-coverage. */
-export const movesets: Moveset[] = [labyrinthOfTheAncientsMoveset, syrcusTowerMoveset];
+export const movesets: Moveset[] = [
+  labyrinthOfTheAncientsMoveset,
+  syrcusTowerMoveset,
+  voidArkMoveset,
+  weepingCityMoveset,
+];
 
 /**
  * Guides written before moveset inventories existed. This list may only

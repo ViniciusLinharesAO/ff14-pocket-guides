@@ -23,6 +23,8 @@ describe('content validation', () => {
         'labyrinth-of-the-ancients:normal',
         'syrcus-tower:normal',
         'uwu:ultimate',
+        'void-ark:normal',
+        'weeping-city:normal',
         'world-of-darkness:normal',
       ].sort(),
     );
@@ -124,6 +126,15 @@ describe('search', () => {
     expect(search('p1s')[0]?.variant.difficulty).toBe('savage');
     expect(search('uwu')[0]?.duty.id).toBe('uwu');
     expect(search('wod')[0]?.duty.id).toBe('world-of-darkness');
+    expect(search('va')[0]?.duty.id).toBe('void-ark');
+    expect(search('wc')[0]?.duty.id).toBe('weeping-city');
+  });
+
+  it('finds Shadow of Mhach duties, bosses, and mechanics', () => {
+    expect(search('void ark')[0]?.duty.id).toBe('void-ark');
+    expect(search('weeping city')[0]?.duty.id).toBe('weeping-city');
+    expect(search('ozma').some((h) => h.kind === 'boss' && h.duty.id === 'weeping-city')).toBe(true);
+    expect(search('mega death').some((h) => h.kind === 'mechanic' && h.mechanic.id === 'mega-death')).toBe(true);
   });
 
   it('includes catalog-only duties', () => {

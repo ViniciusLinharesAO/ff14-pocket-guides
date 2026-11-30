@@ -2162,6 +2162,39 @@ select,
   }
 }
 
+/* Ozma ring + 3 radial platforms overlay */
+.ov-ozma-ring-outer,
+.ov-ozma-ring-inner {
+  fill: none;
+  stroke: var(--arena-rim);
+  stroke-width: 0.7;
+  stroke-dasharray: 2 1.2;
+}
+.ov-ozma-platform {
+  fill: color-mix(in srgb, var(--text) 5%, transparent);
+  stroke: var(--arena-rim);
+  stroke-width: 0.75;
+}
+.ov-ozma-pit {
+  fill: color-mix(in srgb, var(--bg) 62%, transparent);
+  stroke: var(--arena-hazard);
+  stroke-width: 1.4;
+  stroke-dasharray: 1.8 1.4;
+}
+.ov-ozma-form {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 0.7;
+  opacity: 0.65;
+}
+.ov-ozma-label {
+  font-size: 3px;
+  font-weight: 700;
+  fill: var(--muted);
+  font-family: var(--font);
+  pointer-events: none;
+}
+
 /* ───────────────────────── Detailed phases ───────────────────────── */
 .phase + .phase {
   margin-top: 22px;
