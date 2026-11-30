@@ -3,12 +3,10 @@ import type { Duty, Expansion, Roulette } from './types';
 /**
  * Catalog of duties, independent of guide availability.
  *
- * MVP scope: the five representative duties plus a small set of related
- * catalog-only entries used to exercise search, filters, roulette browsing and
- * "no guide yet" states. Facts were checked against the community wiki pages
- * cited in each guide (accessed 2026-11-29). Roulette memberships for Leveling,
- * Main Scenario, Alliance Raids and Normal Raids were confirmed from summary
- * extracts of the Duty Roulette page and are flagged for maintainer review.
+ * Includes duties with published guides alongside catalog-only entries so
+ * players can browse roulettes, track unlocks and see clearly which guides
+ * exist yet. Facts are checked against the community wiki pages cited in each
+ * guide and XIVAPI game data.
  */
 
 export const expansions: { id: Expansion; name: string; short: string }[] = [
@@ -126,6 +124,23 @@ export const duties: Duty[] = [
   },
 
   // ── Alliance raids ──
+  {
+    id: 'world-of-darkness',
+    type: 'alliance-raid',
+    expansion: 'arr',
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'The World of Darkness',
+        shortName: 'WoD',
+        level: 50,
+        itemLevel: 90,
+        partySize: 24,
+        patch: '2.5',
+        roulettes: ['alliance-raids'],
+      },
+    ],
+  },
   {
     id: 'void-ark',
     type: 'alliance-raid',

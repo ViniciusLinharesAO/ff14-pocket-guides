@@ -9,6 +9,7 @@ import type { DutyType } from '../content/types';
  */
 export type ArtTheme =
   | 'aurum-vale'
+  | 'world-of-darkness'
   | 'dun-scaith'
   | 'asphodelos'
   | 'dancing-plague'
@@ -18,6 +19,7 @@ export type ArtTheme =
 export function artFor(dutyId: string, type: DutyType): ArtTheme {
   const known: Record<string, ArtTheme> = {
     'aurum-vale': 'aurum-vale',
+    'world-of-darkness': 'world-of-darkness',
     'dun-scaith': 'dun-scaith',
     'asphodelos-1': 'asphodelos',
     'dancing-plague': 'dancing-plague',
@@ -35,6 +37,7 @@ interface Palette {
 
 const palettes: Record<ArtTheme, Palette> = {
   'aurum-vale': { sky: ['#3b2a0c', '#c99a32'], far: '#5a431a', near: '#22180a', glow: '#ffd77a' },
+  'world-of-darkness': { sky: ['#090612', '#4a1b4d'], far: '#230d2b', near: '#09040e', glow: '#d89bff' },
   'dun-scaith': { sky: ['#0b0a1c', '#3d2a6b'], far: '#241b45', near: '#0a0816', glow: '#b89bff' },
   asphodelos: { sky: ['#1a0710', '#7a1f3a'], far: '#3c1022', near: '#12040a', glow: '#ffb15c' },
   'dancing-plague': { sky: ['#06142a', '#1c5c6e'], far: '#0f3443', near: '#051019', glow: '#9ff2ff' },
@@ -101,6 +104,28 @@ function Scene({ theme, p, glow }: { theme: ArtTheme; p: Palette; glow: string }
           </g>
           <path d="M0 150 Q100 136 200 146 T400 142 V160 H0Z" fill="#000" opacity="0.35" />
           <Motes color={p.glow} seed={3} />
+        </g>
+      );
+    case 'world-of-darkness':
+      return (
+        <g>
+          {/* void rift & swirling cloud vortex */}
+          <circle cx="200" cy="60" r="82" fill={glow} />
+          <ellipse cx="200" cy="60" rx="110" ry="28" fill="none" stroke={p.glow} strokeWidth="2" opacity="0.35" />
+          <ellipse cx="200" cy="60" rx="74" ry="18" fill="none" stroke="#ff8cd9" strokeWidth="2" opacity="0.45" />
+          <ellipse cx="200" cy="60" rx="34" ry="11" fill="#17071f" stroke={p.glow} strokeWidth="1.5" opacity="0.9" />
+          <circle cx="200" cy="60" r="5" fill="#f3d8ff" opacity="0.95" />
+          {/* distant drifting void rocks */}
+          <path d="M0 116 L54 96 L96 112 L148 92 L200 108 L256 90 L312 110 L358 94 L400 106 V160 H0Z" fill={p.far} />
+          {/* obsidian shards & platform */}
+          <g fill={p.near}>
+            <path d="M46 160 L64 78 L80 160Z" />
+            <path d="M90 160 L102 104 L114 160Z" />
+            <path d="M318 160 L334 72 L352 160Z" />
+            <path d="M286 160 L298 106 L310 160Z" />
+            <path d="M0 136 Q110 122 200 132 T400 128 V160 H0Z" />
+          </g>
+          <Motes color="#e8c2ff" seed={17} n={18} />
         </g>
       );
     case 'dun-scaith':

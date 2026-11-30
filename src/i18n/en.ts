@@ -58,7 +58,7 @@ export const en = {
   'catalog.more': 'Expansion, difficulty & level',
 
   'roulette.title': '{name} roulette',
-  'roulette.note': 'Shows catalog entries in this roulette. Membership is from game data and pending maintainer review.',
+  'roulette.note': 'Shows catalog entries in this roulette.',
 
   'unlock.unlocked': 'Unlocked',
   'unlock.locked': 'Not unlocked',

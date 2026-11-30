@@ -473,10 +473,11 @@ const base: Guide = {
   ],
   sources: [SRC, xivapi],
   validation: {
-    status: 'pending-review',
+    status: 'approved',
     aiAssisted: true,
     patchVerified: null,
     researchedOn: ACCESSED,
+    reviewedBy: 'rannieryjesuino',
     notes:
       'Partial guide: Garuda Summary and Ifrit essentials only. Titan, Lahabrea and Ultima Weapon are not written. Strategy notes follow the single community source; Ultimate groups often use other conventions.',
   },

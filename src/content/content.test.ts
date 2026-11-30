@@ -10,7 +10,7 @@ describe('content validation', () => {
     expect(validateContent(duties, roulettes, guides)).toEqual([]);
   });
 
-  it('covers the five representative MVP duties', () => {
+  it('covers all documented duties', () => {
     const keys = guides.map((g) => `${g.dutyId}:${g.difficulty}`).sort();
     expect(keys).toEqual(
       [
@@ -21,19 +21,27 @@ describe('content validation', () => {
         'dancing-plague:normal',
         'dun-scaith:normal',
         'uwu:ultimate',
+        'world-of-darkness:normal',
       ].sort(),
     );
   });
 
-  it('gives every documented mechanic a visual, with at most a few explicit pending ones', () => {
+  it('gives every documented mechanic a functional diagram', () => {
     const all = guides.flatMap((g) => g.encounters.flatMap((e) => e.mechanics));
     const pending = all.filter((m) => !m.diagram);
-    expect(pending.every((m) => !!m.visualPending)).toBe(true);
-    expect(pending.map((m) => m.id)).toEqual(['wormhole']);
+    expect(pending).toEqual([]);
   });
 
-  it('keeps every MVP guide pending human review', () => {
-    for (const g of guides) expect(g.validation.status).toBe('pending-review');
+  it('marks reviewed guides as approved and keeps newly drafted guides pending review', () => {
+    const approvedIds = new Set(['aurum-vale', 'dun-scaith', 'asphodelos-1', 'dancing-plague', 'uwu']);
+    for (const g of guides) {
+      if (approvedIds.has(g.dutyId)) {
+        expect(g.validation.status).toBe('approved');
+        expect(g.validation.reviewedBy).toBeTruthy();
+      } else {
+        expect(g.validation.status).toBe('pending-review');
+      }
+    }
   });
 
   it('detects broken references', () => {
@@ -119,6 +127,7 @@ describe('search', () => {
   it('finds duties by community short name', () => {
     expect(search('p1s')[0]?.variant.difficulty).toBe('savage');
     expect(search('uwu')[0]?.duty.id).toBe('uwu');
+    expect(search('wod')[0]?.duty.id).toBe('world-of-darkness');
   });
 
   it('includes catalog-only duties', () => {
@@ -145,7 +154,7 @@ describe('catalog filter', () => {
 
   it('filters by level range and guide availability', () => {
     const rows = filterCatalog(duties, { minLevel: 40, maxLevel: 50, withGuide: true }, none);
-    expect(rows.map((r) => r.duty.id)).toEqual(['aurum-vale']);
+    expect(rows.map((r) => r.duty.id)).toEqual(['aurum-vale', 'world-of-darkness']);
   });
 
   it('filters to unlocked duties only', () => {
