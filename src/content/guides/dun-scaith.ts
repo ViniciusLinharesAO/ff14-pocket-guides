@@ -2,6 +2,7 @@ import {
   FULL_PARTY,
   addsAppear,
   chased,
+  cluster,
   frontalCone,
   inOrOut,
   lineAt,
@@ -434,8 +435,6 @@ const base: Guide = {
             'Two blue tethers: stand in the perpendicular spot between them, avoiding the overlapping centre (death).',
             'Mixed tethers: stand under the other yellow-tethered Atomos.',
           ],
-          visualPending:
-            'The source describes where to stand relative to each Atomos but not the AoE shapes and positions precisely enough to draw them accurately. Needs footage before a diagram is added.',
           summary: true,
         },
         {
@@ -1127,6 +1126,58 @@ const atomosPhase = addsAppear({
   note: `${ALLIANCE} Add count and line positions illustrative.`,
 });
 
+const WORMHOLE_MID = ring(8, 12, 22.5);
+const WORMHOLE_DONUT = cluster(8, [32, 0], 6.5);
+const WORMHOLE_BLUE_SAFE: Record<string, [number, number]> = {
+  t1: [-14, -28],
+  t2: [14, -28],
+  h1: [-22, -18],
+  h2: [22, -18],
+  d1: [-8, -20],
+  d2: [8, -20],
+  d3: [-18, -36],
+  d4: [18, -36],
+};
+
+const wormhole: DiagramDef = {
+  arena: { shape: 'circle' },
+  steps: [
+    { caption: 'Yellow ring enters a yellow Atomos and exits its yellow pair', duration: 2200 },
+    { caption: 'Yellow ring = room-wide donut: stack right under the other yellow Atomos', duration: 2500 },
+    { caption: 'Blue ball enters a blue Atomos and exits its blue pair', duration: 2200 },
+    { caption: 'Blue ball = huge circle: run far away from the other blue Atomos', duration: 2500 },
+  ],
+  entities: [
+    { kind: 'boss', id: 'boss', pos: [0, 0] },
+    { kind: 'add', id: 'ay1', pos: [-36, 0], label: 'Yellow', size: 3.6 },
+    { kind: 'add', id: 'ay2', pos: [32, 0], label: 'Yellow', size: 3.6 },
+    { kind: 'add', id: 'ab1', pos: [0, -36], label: 'Blue', size: 3.6 },
+    { kind: 'add', id: 'ab2', pos: [0, 34], label: 'Blue', size: 3.6 },
+    ...players(
+      FULL_PARTY,
+      Object.fromEntries(
+        FULL_PARTY.map((m, i) => [m.id, [WORMHOLE_MID[i]!, WORMHOLE_DONUT[i]!, WORMHOLE_MID[i]!, WORMHOLE_BLUE_SAFE[m.id]!]]),
+      ),
+    ),
+  ],
+  effects: [
+    // Yellow ring → donut on its yellow pair
+    { kind: 'tether', from: 'boss', to: 'ay1', tone: 'warn', steps: [0, 0] },
+    { kind: 'donut', at: 'ay1', inner: 4.5, outer: 7.5, tone: 'warn', steps: [0, 0] },
+    { kind: 'arrow', from: [-24, -10], to: [22, -10], steps: [0, 0] },
+    { kind: 'donut', at: 'ay2', inner: 13.5, outer: 95, tone: 'warn', steps: [1, 1], resolve: 1 },
+    { kind: 'circle', at: 'ay2', r: 12.5, tone: 'safe', steps: [1, 1] },
+    // Blue ball → huge circle on its blue pair
+    { kind: 'tether', from: 'boss', to: 'ab1', tone: 'ice', steps: [2, 2] },
+    { kind: 'circle', at: 'ab1', r: 6.5, tone: 'ice', steps: [2, 2] },
+    { kind: 'arrow', from: [12, -24], to: [12, 24], steps: [2, 2] },
+    { kind: 'circle', at: 'ab2', r: 44, tone: 'ice', steps: [3, 3], resolve: 3 },
+  ],
+  alt: 'Ferdiad tethers a yellow ring or blue ball into one Atomos so it emerges from the matching-colour Atomos. A yellow ring fires a room-wide donut around the other yellow Atomos (stack underneath it); a blue ball fires a huge circle around the other blue Atomos (run far away from it).',
+  keyStep: 1,
+  note: `${ALLIANCE} Example Atomos layout; pair positions vary.`,
+};
+
 const dunScaithV = withVisuals(base, {
   // Deathgaze Hollow
   'void-death-iv': voidDeathIV,
@@ -1160,6 +1211,7 @@ const dunScaithV = withVisuals(base, {
   }),
   blackfire,
   debilitator,
+  wormhole,
   'jesters-reap': frontalCone({
     angle: 90,
     r: 36,

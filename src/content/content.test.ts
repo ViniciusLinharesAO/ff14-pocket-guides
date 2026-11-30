@@ -26,11 +26,10 @@ describe('content validation', () => {
     );
   });
 
-  it('gives every documented mechanic a visual, with at most a few explicit pending ones', () => {
+  it('gives every documented mechanic a functional diagram', () => {
     const all = guides.flatMap((g) => g.encounters.flatMap((e) => e.mechanics));
     const pending = all.filter((m) => !m.diagram);
-    expect(pending.every((m) => !!m.visualPending)).toBe(true);
-    expect(pending.map((m) => m.id)).toEqual(['wormhole']);
+    expect(pending).toEqual([]);
   });
 
   it('marks reviewed guides as approved and keeps newly drafted guides pending review', () => {
