@@ -67,7 +67,7 @@ const base: Guide = {
     {
       id: 'bone-dragon',
       name: 'Bone Dragon',
-      coverage: { summary: 'complete', detailed: 'partial' },
+      coverage: { summary: 'partial', detailed: 'partial' },
       overview: 'Stay on raised ground and take down the skeletons when they revive and run for the dragon.',
       mechanics: [
         {
@@ -85,7 +85,7 @@ const base: Guide = {
       id: 'atomos',
       name: 'Atomos',
       subtitle: 'Walk of Lament',
-      coverage: { summary: 'complete', detailed: 'partial' },
+      coverage: { summary: 'partial', detailed: 'partial' },
       overview: 'Check your party letter before entering. A usually takes the left lane, B the middle and C the right.',
       mechanics: [
         {
@@ -105,7 +105,7 @@ const base: Guide = {
     {
       id: 'thanatos',
       name: 'Thanatos',
-      coverage: { summary: 'complete', detailed: 'partial' },
+      coverage: { summary: 'partial', detailed: 'partial' },
       overview: 'Astral Realignment lets your party hit the boss. While waiting for the buff, protect the Magic Pots.',
       mechanics: [
         {
@@ -126,7 +126,7 @@ const base: Guide = {
       id: 'allagan-bomb',
       name: 'Allagan Bomb',
       subtitle: 'Walk of Fire',
-      coverage: { summary: 'complete', detailed: 'partial' },
+      coverage: { summary: 'partial', detailed: 'partial' },
       overview: 'Split across the three Vassagos. Kill the central Allagan Bomb after all three Vassagos fall.',
       mechanics: [
         {
@@ -146,7 +146,7 @@ const base: Guide = {
     {
       id: 'king-behemoth',
       name: 'King Behemoth',
-      coverage: { summary: 'complete', detailed: 'partial' },
+      coverage: { summary: 'partial', detailed: 'partial' },
       overview: 'Drop comets outside the boss ring, keep them intact and hide behind one for Ecliptic Meteor.',
       mechanics: [
         {
@@ -177,7 +177,7 @@ const base: Guide = {
     {
       id: 'phlegethon',
       name: 'Phlegethon',
-      coverage: { summary: 'complete', detailed: 'partial' },
+      coverage: { summary: 'partial', detailed: 'partial' },
       overview: 'Find your party’s outer pad before the pull. Return there whenever Phlegethon runs to the centre for Ancient Flare.',
       mechanics: [
         {
@@ -211,7 +211,7 @@ const base: Guide = {
     aiAssisted: true,
     patchVerified: null,
     researchedOn,
-    notes: 'Summary covers the four bosses and both split-party encounters. Detailed coverage is partial. Patch-specific gameplay validation is pending.',
+    notes: 'Summary and Detailed coverage are partial: see the moveset inventory (src/content/movesets/) for uncovered mechanics. Patch-specific gameplay validation is pending.',
   },
 };
 

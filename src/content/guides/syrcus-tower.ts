@@ -146,7 +146,7 @@ const base: Guide = {
     {
       id: 'scylla',
       name: 'Scylla',
-      coverage: { summary: 'complete', detailed: 'partial' },
+      coverage: { summary: 'partial', detailed: 'partial' },
       overview: 'Use fire to thaw ice and make water for Ancient Flare. Take purple orbs to lightning pillars.',
       mechanics: [
         {
@@ -176,7 +176,7 @@ const base: Guide = {
     {
       id: 'glasya-labolas',
       name: 'Glasya Labolas',
-      coverage: { summary: 'complete', detailed: 'partial' },
+      coverage: { summary: 'partial', detailed: 'partial' },
       overview: 'Dodge the floor attacks. If adds appear, watch for their tethers. The outer-platform phase is uncommon in Duty Finder.',
       mechanics: [
         {
@@ -208,7 +208,7 @@ const base: Guide = {
     {
       id: 'amon',
       name: 'Amon',
-      coverage: { summary: 'complete', detailed: 'partial' },
+      coverage: { summary: 'partial', detailed: 'partial' },
       overview: 'Keep the ice intact for Curtain Call, dodge overlapping spells and switch to dangerous adds.',
       mechanics: [
         {
@@ -253,7 +253,7 @@ const base: Guide = {
     {
       id: 'xande',
       name: 'Xande',
-      coverage: { summary: 'complete', detailed: 'partial' },
+      coverage: { summary: 'partial', detailed: 'partial' },
       overview: 'Cover the golden circles, destroy the Attractors, and stay in a levitation field for Ancient Quaga.',
       mechanics: [
         {
@@ -300,7 +300,7 @@ const base: Guide = {
     aiAssisted: true,
     patchVerified: null,
     researchedOn,
-    notes: 'Summary covers all four bosses. Detailed coverage is partial. Daybreak and the outer-platform phase are marked as uncommon in Duty Finder. Patch-specific gameplay validation is pending.',
+    notes: 'Summary and Detailed coverage are partial: see the moveset inventory (src/content/movesets/) for uncovered mechanics. Daybreak and the outer-platform phase are marked as uncommon in Duty Finder. Patch-specific gameplay validation is pending.',
   },
 };
 
