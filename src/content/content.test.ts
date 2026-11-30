@@ -32,15 +32,10 @@ describe('content validation', () => {
     expect(pending).toEqual([]);
   });
 
-  it('marks reviewed guides as approved and keeps newly drafted guides pending review', () => {
-    const approvedIds = new Set(['aurum-vale', 'dun-scaith', 'asphodelos-1', 'dancing-plague', 'uwu']);
+  it('marks every published guide as approved by a reviewer', () => {
     for (const g of guides) {
-      if (approvedIds.has(g.dutyId)) {
-        expect(g.validation.status).toBe('approved');
-        expect(g.validation.reviewedBy).toBeTruthy();
-      } else {
-        expect(g.validation.status).toBe('pending-review');
-      }
+      expect(g.validation.status).toBe('approved');
+      expect(g.validation.reviewedBy).toBeTruthy();
     }
   });
 

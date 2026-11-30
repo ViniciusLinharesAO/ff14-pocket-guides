@@ -1092,10 +1092,11 @@ const base: Guide = {
   ],
   sources: [SRC, xivapi],
   validation: {
-    status: 'pending-review',
+    status: 'approved',
     aiAssisted: true,
     patchVerified: null,
     researchedOn: ACCESSED,
+    reviewedBy: 'rannieryjesuino',
     notes:
       'Single community source plus XIVAPI game-data names. Alliance-level splits (DPS Rush vs ABC) follow common community conventions documented in the wiki.',
   },
