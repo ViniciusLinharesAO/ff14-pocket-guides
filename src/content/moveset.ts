@@ -34,6 +34,24 @@ export interface EncounterMoveset {
   entries: MovesetEntry[];
 }
 
+/**
+ * Record of the independent audit of an inventory, done by someone who did not
+ * write it, after the inventory and before the cards.
+ */
+export interface MovesetAudit {
+  /** ISO date the audit ran. */
+  on: string;
+  /** Who audited: agent/model and session, or the maintainer's handle. */
+  by: string;
+  method: 'subagent' | 'fresh-session' | 'maintainer';
+  /** Encounter ids audited. Must include every encounter in the inventory. */
+  encounters: string[];
+  /** Entries the audit added to the inventory (0 is valid). */
+  added: number;
+  /** Notes: entries it could not confirm, omissions it questioned. */
+  notes?: string;
+}
+
 export interface Moveset {
   dutyId: string;
   difficulty: Guide['difficulty'];
@@ -45,6 +63,8 @@ export interface Moveset {
    */
   sourceGap?: string;
   encounters: EncounterMoveset[];
+  /** Independent audit. Required before any encounter can be labelled complete. */
+  audit?: MovesetAudit;
 }
 
 const host = (url: string) => {
@@ -96,6 +116,17 @@ export function validateMovesets(guides: Guide[], movesets: Moveset[], legacy: r
     const hosts = new Set(m.sources.map((s) => host(s.url)));
     if (hosts.size < 2 && !m.sourceGap?.trim()) err(where, 'single-host research: add an independent source or explain it in sourceGap');
 
+    const a = m.audit;
+    if (a) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(a.on)) err(where, `audit date must be YYYY-MM-DD: ${a.on}`);
+      else if (a.on < m.researchedOn) err(where, 'audit predates the inventory research');
+      if (!a.by.trim()) err(where, 'audit needs an auditor');
+      if (!Number.isInteger(a.added) || a.added < 0) err(where, 'audit added must be a non-negative integer');
+      for (const e of m.encounters) {
+        if (!a.encounters.includes(e.encounterId)) err(where, `audit does not include encounter ${e.encounterId}`);
+      }
+    }
+
     const invEncounters = new Map(m.encounters.map((e) => [e.encounterId, e]));
     for (const id of invEncounters.keys()) {
       if (!g.encounters.some((e) => e.id === id)) err(where, `inventory encounter ${id} is not in the guide`);
@@ -131,6 +162,8 @@ export function validateMovesets(guides: Guide[], movesets: Moveset[], legacy: r
       for (const id of mechIds) {
         if (!covered.has(id)) err(ew, `mechanic ${id} is not linked from the inventory (add the entries it teaches)`);
       }
+      const claimsComplete = enc.coverage.summary === 'complete' || enc.coverage.detailed === 'complete';
+      if (claimsComplete && !a) err(ew, 'claims complete coverage but the inventory has no independent audit record');
       if (gaps > 0) {
         if (enc.coverage.summary === 'complete') err(ew, `claims complete Summary coverage with ${gaps} uncovered inventory entr${gaps === 1 ? 'y' : 'ies'}`);
         if (enc.coverage.detailed === 'complete') err(ew, `claims complete Detailed coverage with ${gaps} uncovered inventory entr${gaps === 1 ? 'y' : 'ies'}`);

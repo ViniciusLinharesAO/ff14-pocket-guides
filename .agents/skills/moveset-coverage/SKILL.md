@@ -1,6 +1,6 @@
 ---
 name: moveset-coverage
-description: Required house process for FF14 Pocket Guides guide completeness. Use whenever you create, extend, review or approve a duty/boss guide in src/content/guides/, change an encounter's coverage label, or are asked whether a guide is complete (PT-BR - cobertura, mecanicas faltando, guia completo). Defines the moveset inventory (src/content/movesets/) that must be researched BEFORE writing mechanic cards, how each inventory entry links to a card or an explicit omission, the coverage rules the validator enforces, and the independent audit pass.
+description: Required house process for FF14 Pocket Guides guide completeness. Use whenever you create, extend, review or approve a duty/boss guide in src/content/guides/, change an encounter's coverage label, or are asked whether a guide is complete (PT-BR - cobertura, mecanicas faltando, guia completo). Defines the moveset inventory (src/content/movesets/) that must be researched and independently audited BEFORE writing mechanic cards, how each inventory entry links to a card or an explicit omission, the recorded audit, and the coverage rules the validator enforces.
 ---
 
 # Moveset coverage
@@ -52,7 +52,28 @@ Rules:
   failing the entry kills players or wipes the party.
 - Each entry cites the source URLs it comes from.
 
-### 2. Decide each entry
+### 2. Independent audit of the inventory (before any card)
+
+Before writing cards, have someone who did **not** write the inventory audit
+it. Fixing a list is cheap; rewriting cards and diagrams is not.
+- Claude Code: launch the `moveset-auditor` agent (`.claude/agents/moveset-auditor.md`).
+- Other agents (Codex, Gemini…): start a fresh session or sub-agent with
+  [references/audit-prompt.md](references/audit-prompt.md).
+- If neither is possible, stop and ask the maintainer to audit. Do not audit
+  your own inventory.
+
+Apply the findings, then record the audit in the inventory:
+
+```ts
+audit: { on: '2026-12-01', by: 'Claude Code moveset-auditor', method: 'subagent', encounters: ['boss-a', 'boss-b'], added: 4, notes: '…' },
+```
+
+`added` is how many entries the audit added (0 is valid, but be suspicious of
+it). The validator rejects any `complete` coverage label without this record,
+an audit dated before the research, or one that skips an encounter. If you
+later add encounters, the audit must cover them too.
+
+### 3. Decide each entry
 
 Every entry ends in one of three states:
 - `covers: '<mechanic-id>'`: a card teaches it, including its tell and the
@@ -64,32 +85,24 @@ Every entry ends in one of three states:
 - neither: a **gap**. Allowed only while the encounter's coverage is `partial`
   (or `none`).
 
-### 3. Write cards from the inventory
+### 4. Write cards from the inventory
 
 Write cards in risk order. Every card must be linked from at least one
 inventory entry: the validator rejects orphan cards, which usually means the
 inventory is incomplete. Then follow the `mechanic-diagrams` skill for visuals.
 
-### 4. Set coverage honestly
+### 5. Set coverage honestly
 
 - `summary: 'complete'` or `detailed: 'complete'` only with **zero gaps** in
-  that encounter. The validator enforces this.
+  that encounter and an audit record. The validator enforces both.
 - One card per boss is almost never complete. If a boss has fewer than four
   inventory entries, re-check the sources before moving on.
 - Report remaining gaps to the maintainer by name (`movesetGaps()` lists them).
 
-### 5. Independent audit before handing off
+### 6. Hand off
 
-Before reporting a guide as done, have someone who did **not** write the
-inventory audit it:
-- Claude Code: launch the `moveset-auditor` agent (`.claude/agents/moveset-auditor.md`).
-- Other agents: start a fresh session or sub-agent with
-  [references/audit-prompt.md](references/audit-prompt.md). If you cannot,
-  re-read every source top to bottom *without looking at the inventory*,
-  write your own list, then diff.
-
-Apply the findings, then re-run `npm test`. Report in the hand-off that the
-audit ran and what it changed.
+Run `npm test`. In the hand-off, report the audit (who, when, what it added)
+and list every remaining gap by encounter.
 
 ## Review checklist
 
@@ -98,4 +111,4 @@ audit ran and what it changed.
 - [ ] Rare phases, adds and unnamed attacks are present.
 - [ ] Every `omit` reason is acceptable; no lethal entry is omitted.
 - [ ] Encounters labelled complete have no gaps; partial encounters list their gaps in the review notes.
-- [ ] The independent audit ran and its findings were applied.
+- [ ] The `audit` record exists, was done by someone other than the inventory author, ran before the cards, and its findings were applied.

@@ -56,6 +56,20 @@ describe('moveset coverage', () => {
     expect(errors.some((e) => e.includes('missing moveset inventory'))).toBe(true);
   });
 
+  it('requires a complete independent audit before any complete label', () => {
+    const full: Moveset = { ...inv, sourceGap: 'test', encounters: [{ encounterId: 'boss', entries: [
+      { name: 'A', kind: 'cast', effect: 'a', sources: [src], covers: 'a' },
+      { name: 'B', kind: 'cast', effect: 'b', sources: [src], covers: 'orphan' },
+    ] }] };
+    const done = guide({ summary: 'complete', detailed: 'none' });
+    expect(validateMovesets([done], [full], []).some((e) => e.includes('no independent audit record'))).toBe(true);
+    const audit = { on: '2026-01-02', by: 'moveset-auditor', method: 'subagent' as const, encounters: ['boss'], added: 2 };
+    expect(validateMovesets([done], [{ ...full, audit }], [])).toEqual([]);
+    const partial = validateMovesets([done], [{ ...full, audit: { ...audit, on: '2025-12-31', encounters: [] } }], []);
+    expect(partial.some((e) => e.includes('predates'))).toBe(true);
+    expect(partial.some((e) => e.includes('does not include encounter boss'))).toBe(true);
+  });
+
   it('allows gaps when coverage is honestly partial', () => {
     const ok: Moveset = { ...inv, sourceGap: 'test', encounters: [{ encounterId: 'boss', entries: [
       { name: 'A', kind: 'cast', effect: 'a', sources: [src], covers: 'a' },
