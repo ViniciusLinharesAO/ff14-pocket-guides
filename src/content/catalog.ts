@@ -125,6 +125,22 @@ export const duties: Duty[] = [
 
   // ── Alliance raids ──
   {
+    id: 'labyrinth-of-the-ancients',
+    type: 'alliance-raid',
+    expansion: 'arr',
+    variants: [
+      { difficulty: 'normal', name: 'The Labyrinth of the Ancients', shortName: 'LotA', level: 50, itemLevel: 50, partySize: 24, patch: '2.1', roulettes: ['alliance-raids'] },
+    ],
+  },
+  {
+    id: 'syrcus-tower',
+    type: 'alliance-raid',
+    expansion: 'arr',
+    variants: [
+      { difficulty: 'normal', name: 'Syrcus Tower', shortName: 'ST', level: 50, itemLevel: 70, partySize: 24, patch: '2.3', roulettes: ['alliance-raids'] },
+    ],
+  },
+  {
     id: 'world-of-darkness',
     type: 'alliance-raid',
     expansion: 'arr',

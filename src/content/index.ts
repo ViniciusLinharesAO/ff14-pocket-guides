@@ -1,6 +1,8 @@
 import { duties, expansions, roulettes } from './catalog';
 import { aurumVale } from './guides/aurum-vale';
 import { dunScaith } from './guides/dun-scaith';
+import { labyrinthOfTheAncients } from './guides/labyrinth-of-the-ancients';
+import { syrcusTower } from './guides/syrcus-tower';
 import { p1n, p1s } from './guides/asphodelos-1';
 import { titaniaEx, titaniaNormal } from './guides/dancing-plague';
 import { uwu } from './guides/uwu';
@@ -13,6 +15,8 @@ export { duties, expansions, roulettes };
 
 export const guides: Guide[] = [
   aurumVale,
+  labyrinthOfTheAncients,
+  syrcusTower,
   worldOfDarkness,
   voidArk,
   weepingCity,

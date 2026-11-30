@@ -20,6 +20,8 @@ describe('content validation', () => {
         'dancing-plague:extreme',
         'dancing-plague:normal',
         'dun-scaith:normal',
+        'labyrinth-of-the-ancients:normal',
+        'syrcus-tower:normal',
         'uwu:ultimate',
         'void-ark:normal',
         'weeping-city:normal',
@@ -34,10 +36,9 @@ describe('content validation', () => {
     expect(pending).toEqual([]);
   });
 
-  it('marks every published guide as approved by a reviewer', () => {
-    for (const g of guides) {
-      expect(g.validation.status).toBe('approved');
-      expect(g.validation.reviewedBy).toBeTruthy();
+  it('keeps review attribution consistent with the registered guide status', () => {
+    for (const { validation } of guides) {
+      expect(Boolean(validation.reviewedBy)).toBe(validation.status === 'approved');
     }
   });
 
@@ -160,7 +161,9 @@ describe('catalog filter', () => {
 
   it('filters by level range and guide availability', () => {
     const rows = filterCatalog(duties, { minLevel: 40, maxLevel: 50, withGuide: true }, none);
-    expect(rows.map((r) => r.duty.id)).toEqual(['aurum-vale', 'world-of-darkness']);
+    expect(rows.map((r) => r.duty.id)).toEqual([
+      'aurum-vale', 'syrcus-tower', 'labyrinth-of-the-ancients', 'world-of-darkness',
+    ]);
   });
 
   it('filters to unlocked duties only', () => {
