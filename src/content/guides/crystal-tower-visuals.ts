@@ -1,7 +1,50 @@
-import { cluster, FULL_PARTY, players, staging } from '../../diagram/templates';
+import { cluster, frontalCone, FULL_PARTY, players, staging } from '../../diagram/templates';
 import type { DiagramDef, Effect, Vec } from '../../diagram/types';
 
 export const ALLIANCE_NOTE = 'One 8-player party of the 24-player alliance shown.';
+export const ILLUSTRATIVE = `${ALLIANCE_NOTE} Geometry illustrative.`;
+
+/** An untelegraphed cleave: show the impact area and normal tank positioning. */
+export function frontalHit(caption: string, alt: string, radius = 20): DiagramDef {
+  return {
+    arena: { shape: 'circle' },
+    steps: [{ caption }],
+    entities: [
+      { kind: 'boss', id: 'boss', pos: [0, 0], facing: 0 },
+      ...players(FULL_PARTY, staging(FULL_PARTY)),
+    ],
+    effects: [{ kind: 'cone', at: 'boss', dir: 0, angle: 90, r: radius }],
+    alt,
+    note: ILLUSTRATIVE,
+  };
+}
+
+/** A marked cone everyone can dodge, including the tank. */
+export function dodgeCone(captions: [string, string], alt: string, r = 46, angle = 90): DiagramDef {
+  const diagram = frontalCone({ captions, alt, r, angle, note: ILLUSTRATIVE });
+  return {
+    ...diagram,
+    entities: diagram.entities.map((entity) => entity.id === 't1'
+      ? { ...entity, pos: [[0, -14], [-22, -9]] }
+      : entity),
+  };
+}
+
+/** An instant circle around a player: the affected player is spaced from allies. */
+export function targetedHit(caption: string, alt: string, target = 'd2'): DiagramDef {
+  const at: Vec = target === 't1' ? [0, -16] : [29, -16];
+  return {
+    arena: { shape: 'circle' },
+    steps: [{ caption }],
+    entities: [
+      { kind: 'boss', id: 'boss', pos: [0, 0], facing: 0 },
+      ...players(FULL_PARTY, { ...staging(FULL_PARTY), [target]: at }),
+    ],
+    effects: [{ kind: 'circle', at, r: 9 }],
+    alt,
+    note: ILLUSTRATIVE,
+  };
+}
 
 /** Both casts require the obstacle to be between the boss and the players. */
 export function hideBehindCover(
