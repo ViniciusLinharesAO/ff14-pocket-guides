@@ -58,14 +58,14 @@ Status definitions (reuse the existing content model; do not introduce a separat
 
 Source of truth: [registered guides](../src/content/index.ts), their validation and encounter coverage metadata, and the [catalog](../src/content/catalog.ts). Update this checklist and the totals when a guide is added, its coverage changes or the maintainer approves it. Do not infer approval from implementation or catalog presence. Follow the mandatory [guide-approval skill](../.agents/skills/guide-approval/SKILL.md): update Pending review during implementation, then synchronize approved guide metadata and Done rows/totals on the PR head before an authorized merge.
 
-Snapshot: 2026-11-30, branch `main`.
+Snapshot: 2026-11-30, branch `feat/void-ark-and-weeping-city`.
 
 | Roulette | Total | Not implemented | Pending review | Done |
 | --- | ---: | ---: | ---: | ---: |
-| Alliance Raids | 12 | 10 | 0 | 2 |
+| Alliance Raids | 12 | 8 | 2 | 2 |
 | Normal Raids | 36 | 36 | 0 | 0 |
 | Trials | 36 | 35 | 0 | 1 |
-| **Total** | **84** | **81** | **0** | **3** |
+| **Total** | **84** | **79** | **2** | **3** |
 
 #### Alliance Raids (24 players)
 
@@ -74,8 +74,8 @@ Snapshot: 2026-11-30, branch `main`.
 | 50 | Crystal Tower | The Labyrinth of the Ancients | Not implemented |
 | 50 | Crystal Tower | Syrcus Tower | Not implemented |
 | 50 | Crystal Tower | The World of Darkness | Done |
-| 60 | Shadow of Mhach | The Void Ark | Not implemented |
-| 60 | Shadow of Mhach | The Weeping City of Mhach | Not implemented |
+| 60 | Shadow of Mhach | The Void Ark | Pending review |
+| 60 | Shadow of Mhach | The Weeping City of Mhach | Pending review |
 | 60 | Shadow of Mhach | Dun Scaith | Done |
 | 70 | Return to Ivalice | The Royal City of Rabanastre | Not implemented |
 | 70 | Return to Ivalice | The Ridorana Lighthouse | Not implemented |
@@ -84,7 +84,7 @@ Snapshot: 2026-11-30, branch `main`.
 | 80 | YoRHa: Dark Apocalypse | The Puppets' Bunker | Not implemented |
 | 80 | YoRHa: Dark Apocalypse | The Tower at Paradigm's Breach | Not implemented |
 
-The World of Darkness and Dun Scaith are registered and approved; both have complete Summary coverage and partial Detailed coverage. The Void Ark and The Weeping City of Mhach are catalog-only entries.
+The World of Darkness and Dun Scaith are registered and approved; The Void Ark and The Weeping City of Mhach are registered and pending maintainer review. All four have complete Summary coverage and partial Detailed coverage.
 
 #### Normal Raids (8 players)
 

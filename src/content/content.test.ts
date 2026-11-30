@@ -21,6 +21,8 @@ describe('content validation', () => {
         'dancing-plague:normal',
         'dun-scaith:normal',
         'uwu:ultimate',
+        'void-ark:normal',
+        'weeping-city:normal',
         'world-of-darkness:normal',
       ].sort(),
     );
@@ -32,10 +34,16 @@ describe('content validation', () => {
     expect(pending).toEqual([]);
   });
 
-  it('marks every published guide as approved by a reviewer', () => {
+  it('tracks review status accurately (approved guides have reviewedBy, new drafts are pending-review)', () => {
+    const pendingIds = new Set(['void-ark:normal', 'weeping-city:normal']);
     for (const g of guides) {
-      expect(g.validation.status).toBe('approved');
-      expect(g.validation.reviewedBy).toBeTruthy();
+      const key = `${g.dutyId}:${g.difficulty}`;
+      if (pendingIds.has(key)) {
+        expect(g.validation.status).toBe('pending-review');
+      } else {
+        expect(g.validation.status).toBe('approved');
+        expect(g.validation.reviewedBy).toBeTruthy();
+      }
     }
   });
 
@@ -123,6 +131,15 @@ describe('search', () => {
     expect(search('p1s')[0]?.variant.difficulty).toBe('savage');
     expect(search('uwu')[0]?.duty.id).toBe('uwu');
     expect(search('wod')[0]?.duty.id).toBe('world-of-darkness');
+    expect(search('va')[0]?.duty.id).toBe('void-ark');
+    expect(search('wc')[0]?.duty.id).toBe('weeping-city');
+  });
+
+  it('finds Shadow of Mhach duties, bosses, and mechanics', () => {
+    expect(search('void ark')[0]?.duty.id).toBe('void-ark');
+    expect(search('weeping city')[0]?.duty.id).toBe('weeping-city');
+    expect(search('ozma').some((h) => h.kind === 'boss' && h.duty.id === 'weeping-city')).toBe(true);
+    expect(search('mega death').some((h) => h.kind === 'mechanic' && h.mechanic.id === 'mega-death')).toBe(true);
   });
 
   it('includes catalog-only duties', () => {
