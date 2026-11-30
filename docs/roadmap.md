@@ -46,13 +46,13 @@ Iterate independently on the existing experimental implementations using the app
 
 Prioritize duties close to the maintainer's actual unlocked content and current game progression. The maintainer will specify which ones; do not infer the list or autonomously generate missing guides. After the foundational UX and data models have been validated and refined, favor more normal-difficulty guides over deep coverage of a small set. Support publication by boss and depth.
 
-### Raid guide coverage checklist — through Shadowbringers (Lv. 80)
+### Roulette guide coverage checklist — through Shadowbringers (Lv. 80)
 
-Approved scope: all normal-difficulty duties in the Alliance Raids and Normal Raids roulettes from A Realm Reborn through Shadowbringers, including patch content. Excludes Coils of Bahamut, Savage, Ultimate and non-roulette duties. This is a tracking backlog, not authorization to generate guides autonomously.
+Approved scope: all regular-difficulty duties in the Alliance Raids, Normal Raids and Trials roulettes from A Realm Reborn through Shadowbringers, including patch content. Excludes Coils of Bahamut, Extreme, Unreal, Savage, Ultimate and duties outside these three roulettes. This is a tracking backlog, not authorization to generate guides autonomously.
 
 Status definitions (reuse the existing content model; do not introduce a separate application status):
 
-- **Not implemented** — no registered normal-difficulty guide; a catalog-only entry does not count.
+- **Not implemented** — no registered guide for the eligible roulette variant; a catalog-only entry does not count.
 - **Pending review** — a guide is registered but its review is pending, or its Summary coverage is not yet complete.
 - **Done** — all encounters have complete Summary coverage and the guide has explicit maintainer approval (`validation.status: 'approved'`). Detailed coverage can remain partial and is tracked independently in the guide.
 
@@ -64,7 +64,8 @@ Snapshot: 2026-11-30, branch `main`.
 | --- | ---: | ---: | ---: | ---: |
 | Alliance Raids | 12 | 10 | 0 | 2 |
 | Normal Raids | 36 | 36 | 0 | 0 |
-| **Total** | **48** | **46** | **0** | **2** |
+| Trials | 36 | 35 | 0 | 1 |
+| **Total** | **84** | **81** | **0** | **3** |
 
 #### Alliance Raids (24 players)
 
@@ -127,6 +128,68 @@ The World of Darkness and Dun Scaith are registered and approved; both have comp
 | 80 | E12 | Eden's Promise: Eternity | Not implemented |
 
 No normal raid guide in the Lv. 60–80 scope is registered yet. The existing Asphodelos guide is Lv. 90 and is outside this checklist.
+
+#### Trials (8 players)
+
+Membership checked against [Duty Roulette: Trials](https://ffxiv.consolegameswiki.com/wiki/Duty_Roulette#Duty_Roulette:_Trials) on 2026-11-30. Include the regular roulette versions, even when named (Hard). Exclude the original four-player Ifrit/Titan/Garuda trials (Leveling), The Porta Decumana (Main Scenario), Urth's Fount (Mentor only), removed duties and Extreme/Unreal variants.
+
+##### A Realm Reborn (13)
+
+| Level | Duty | Boss | Status |
+| ---: | --- | --- | --- |
+| 50 | The Bowl of Embers (Hard) | Ifrit | Not implemented |
+| 50 | The Howling Eye (Hard) | Garuda | Not implemented |
+| 50 | The Navel (Hard) | Titan | Not implemented |
+| 50 | Thornmarch (Hard) | Good King Moggle Mog XII | Not implemented |
+| 50 | A Relic Reborn: The Chimera | Dhorme Chimera | Not implemented |
+| 50 | A Relic Reborn: The Hydra | Hydra | Not implemented |
+| 50 | The Whorleater (Hard) | Leviathan | Not implemented |
+| 50 | Battle on the Big Bridge | Gilgamesh | Not implemented |
+| 50 | The Striking Tree (Hard) | Ramuh | Not implemented |
+| 50 | The Akh Afah Amphitheatre (Hard) | Shiva | Not implemented |
+| 50 | The Dragon's Neck | Ultros & Typhon | Not implemented |
+| 50 | The Chrysalis | Nabriales | Not implemented |
+| 50 | Battle in the Big Keep | Gilgamesh & Enkidu | Not implemented |
+
+##### Heavensward (7)
+
+| Level | Duty | Boss | Status |
+| ---: | --- | --- | --- |
+| 53 | Thok ast Thok (Hard) | Ravana | Not implemented |
+| 57 | The Limitless Blue (Hard) | Bismarck | Not implemented |
+| 60 | The Singularity Reactor | King Thordan | Not implemented |
+| 60 | Containment Bay S1T7 | Sephirot | Not implemented |
+| 60 | The Final Steps of Faith | Nidhogg | Not implemented |
+| 60 | Containment Bay P1T6 | Sophia | Not implemented |
+| 60 | Containment Bay Z1T9 | Zurvan | Not implemented |
+
+##### Stormblood (9)
+
+| Level | Duty | Boss | Status |
+| ---: | --- | --- | --- |
+| 63 | The Pool of Tribute | Susano | Not implemented |
+| 67 | Emanation | Lakshmi | Not implemented |
+| 70 | The Royal Menagerie | Shinryu | Not implemented |
+| 70 | The Jade Stoa | Byakko | Not implemented |
+| 70 | Castrum Fluminis | Tsukuyomi | Not implemented |
+| 70 | The Great Hunt | Rathalos | Not implemented |
+| 70 | Hells' Kier | Suzaku | Not implemented |
+| 70 | The Wreath of Snakes | Seiryu | Not implemented |
+| 70 | Kugane Ohashi | Yojimbo | Not implemented |
+
+##### Shadowbringers (7)
+
+| Level | Duty | Boss | Status |
+| ---: | --- | --- | --- |
+| 73 | The Dancing Plague | Titania | Done |
+| 79 | The Crown of the Immaculate | Innocence | Not implemented |
+| 80 | The Dying Gasp | Hades | Not implemented |
+| 80 | Cinder Drift | Ruby Weapon | Not implemented |
+| 80 | The Seat of Sacrifice | Warrior of Light | Not implemented |
+| 80 | Castrum Marinum | Emerald Weapon | Not implemented |
+| 80 | The Cloud Deck | Diamond Weapon | Not implemented |
+
+The Dancing Plague (Normal) is registered and approved, with complete Summary and partial Detailed coverage. Its Extreme variant is outside this checklist. The Crown of the Immaculate and The Dying Gasp are catalog-only entries.
 
 ## Phase 3 — Breadth
 
