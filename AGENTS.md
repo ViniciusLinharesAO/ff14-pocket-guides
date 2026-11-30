@@ -38,6 +38,8 @@ When asked to add a guide, follow [content guidelines](docs/content-guidelines.m
 
 **Mandatory:** before creating, extending, reviewing or changing the coverage label of any guide, read and follow the `moveset-coverage` skill in [.agents/skills/moveset-coverage/SKILL.md](.agents/skills/moveset-coverage/SKILL.md). Research a full moveset inventory for every encounter in `src/content/movesets/` *before* writing cards; link each entry to a card or an explicit omission; have it audited by an agent or session that did not write it and record the `audit` before writing any card; never label an encounter complete with inventory gaps or without the audit record (`npm test` enforces both). One card per boss is a red flag, not a finished boss.
 
+**Mandatory:** read and follow the [guide-approval skill](.agents/skills/guide-approval/SKILL.md) when implementing, materially changing, reviewing or approving guide content, updating roadmap progress, or preparing a guide PR for merge. Keep guide review metadata and the versioned roadmap synchronized on the implementation branch before merging; explicit content approval is not merge authorization.
+
 Publish incrementally by boss and depth with explicit coverage status. Human approval is required for guides before publication. Do not silently publish an unreviewed AI draft. Treat maintainer-approved contribution workflows as authoritative; external contributions may be submitted through issues/PRs but require maintainer approval.
 
 ## Reporting
