@@ -46,6 +46,88 @@ Iterate independently on the existing experimental implementations using the app
 
 Prioritize duties close to the maintainer's actual unlocked content and current game progression. The maintainer will specify which ones; do not infer the list or autonomously generate missing guides. After the foundational UX and data models have been validated and refined, favor more normal-difficulty guides over deep coverage of a small set. Support publication by boss and depth.
 
+### Raid guide coverage checklist — through Shadowbringers (Lv. 80)
+
+Approved scope: all normal-difficulty duties in the Alliance Raids and Normal Raids roulettes from A Realm Reborn through Shadowbringers, including patch content. Excludes Coils of Bahamut, Savage, Ultimate and non-roulette duties. This is a tracking backlog, not authorization to generate guides autonomously.
+
+Status definitions (reuse the existing content model; do not introduce a separate application status):
+
+- **Not implemented** — no registered normal-difficulty guide; a catalog-only entry does not count.
+- **Pending review** — a guide is registered but its review is pending, or its Summary coverage is not yet complete.
+- **Done** — all encounters have complete Summary coverage and the guide has explicit maintainer approval (`validation.status: 'approved'`). Detailed coverage can remain partial and is tracked independently in the guide.
+
+Source of truth: [registered guides](../src/content/index.ts), their validation and encounter coverage metadata, and the [catalog](../src/content/catalog.ts). Update this checklist and the totals when a guide is added, its coverage changes or the maintainer approves it. Do not infer approval from implementation or catalog presence.
+
+Snapshot: 2026-11-30, branch `main`.
+
+| Roulette | Total | Not implemented | Pending review | Done |
+| --- | ---: | ---: | ---: | ---: |
+| Alliance Raids | 12 | 10 | 0 | 2 |
+| Normal Raids | 36 | 36 | 0 | 0 |
+| **Total** | **48** | **46** | **0** | **2** |
+
+#### Alliance Raids (24 players)
+
+| Level | Series | Duty | Status |
+| ---: | --- | --- | --- |
+| 50 | Crystal Tower | The Labyrinth of the Ancients | Not implemented |
+| 50 | Crystal Tower | Syrcus Tower | Not implemented |
+| 50 | Crystal Tower | The World of Darkness | Done |
+| 60 | Shadow of Mhach | The Void Ark | Not implemented |
+| 60 | Shadow of Mhach | The Weeping City of Mhach | Not implemented |
+| 60 | Shadow of Mhach | Dun Scaith | Done |
+| 70 | Return to Ivalice | The Royal City of Rabanastre | Not implemented |
+| 70 | Return to Ivalice | The Ridorana Lighthouse | Not implemented |
+| 70 | Return to Ivalice | The Orbonne Monastery | Not implemented |
+| 80 | YoRHa: Dark Apocalypse | The Copied Factory | Not implemented |
+| 80 | YoRHa: Dark Apocalypse | The Puppets' Bunker | Not implemented |
+| 80 | YoRHa: Dark Apocalypse | The Tower at Paradigm's Breach | Not implemented |
+
+The World of Darkness and Dun Scaith are registered and approved; both have complete Summary coverage and partial Detailed coverage. The Void Ark and The Weeping City of Mhach are catalog-only entries.
+
+#### Normal Raids (8 players)
+
+| Level | ID | Duty | Status |
+| ---: | --- | --- | --- |
+| 60 | A1 | Alexander - The Fist of the Father | Not implemented |
+| 60 | A2 | Alexander - The Cuff of the Father | Not implemented |
+| 60 | A3 | Alexander - The Arm of the Father | Not implemented |
+| 60 | A4 | Alexander - The Burden of the Father | Not implemented |
+| 60 | A5 | Alexander - The Fist of the Son | Not implemented |
+| 60 | A6 | Alexander - The Cuff of the Son | Not implemented |
+| 60 | A7 | Alexander - The Arm of the Son | Not implemented |
+| 60 | A8 | Alexander - The Burden of the Son | Not implemented |
+| 60 | A9 | Alexander - The Eyes of the Creator | Not implemented |
+| 60 | A10 | Alexander - The Breath of the Creator | Not implemented |
+| 60 | A11 | Alexander - The Heart of the Creator | Not implemented |
+| 60 | A12 | Alexander - The Soul of the Creator | Not implemented |
+| 70 | O1 | Deltascape V1.0 | Not implemented |
+| 70 | O2 | Deltascape V2.0 | Not implemented |
+| 70 | O3 | Deltascape V3.0 | Not implemented |
+| 70 | O4 | Deltascape V4.0 | Not implemented |
+| 70 | O5 | Sigmascape V1.0 | Not implemented |
+| 70 | O6 | Sigmascape V2.0 | Not implemented |
+| 70 | O7 | Sigmascape V3.0 | Not implemented |
+| 70 | O8 | Sigmascape V4.0 | Not implemented |
+| 70 | O9 | Alphascape V1.0 | Not implemented |
+| 70 | O10 | Alphascape V2.0 | Not implemented |
+| 70 | O11 | Alphascape V3.0 | Not implemented |
+| 70 | O12 | Alphascape V4.0 | Not implemented |
+| 80 | E1 | Eden's Gate: Resurrection | Not implemented |
+| 80 | E2 | Eden's Gate: Descent | Not implemented |
+| 80 | E3 | Eden's Gate: Inundation | Not implemented |
+| 80 | E4 | Eden's Gate: Sepulture | Not implemented |
+| 80 | E5 | Eden's Verse: Fulmination | Not implemented |
+| 80 | E6 | Eden's Verse: Furor | Not implemented |
+| 80 | E7 | Eden's Verse: Iconoclasm | Not implemented |
+| 80 | E8 | Eden's Verse: Refulgence | Not implemented |
+| 80 | E9 | Eden's Promise: Umbra | Not implemented |
+| 80 | E10 | Eden's Promise: Litany | Not implemented |
+| 80 | E11 | Eden's Promise: Anamorphosis | Not implemented |
+| 80 | E12 | Eden's Promise: Eternity | Not implemented |
+
+No normal raid guide in the Lv. 60–80 scope is registered yet. The existing Asphodelos guide is Lv. 90 and is outside this checklist.
+
 ## Phase 3 — Breadth
 
 Expand normal-difficulty dungeons, trials, normal raids and alliance raids, particularly Duty Roulette coverage. Maintain catalog separately from guide availability. Add PT-BR soon after MVP as the first additional language; exact sequencing is to be decided.
