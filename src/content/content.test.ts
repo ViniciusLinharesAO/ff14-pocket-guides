@@ -41,6 +41,7 @@ describe('content validation', () => {
         'howling-eye:hard',
         'labyrinth-of-the-ancients:normal',
         'navel:hard',
+        'royal-city-of-rabanastre:normal',
         'syrcus-tower:normal',
         'thornmarch:hard',
         'uwu:ultimate',

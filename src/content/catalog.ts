@@ -220,6 +220,23 @@ export const duties: Duty[] = [
       { difficulty: 'normal', name: 'Dun Scaith', level: 60, itemLevel: 235, partySize: 24, patch: '3.5', roulettes: ['alliance-raids'] },
     ],
   },
+  {
+    id: 'royal-city-of-rabanastre',
+    type: 'alliance-raid',
+    expansion: 'sb',
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'The Royal City of Rabanastre',
+        shortName: 'Rabanastre',
+        level: 70,
+        itemLevel: 305,
+        partySize: 24,
+        patch: '4.1',
+        roulettes: ['alliance-raids'],
+      },
+    ],
+  },
 
   // ── Normal raids (Alexander: Gordias) ──
   {

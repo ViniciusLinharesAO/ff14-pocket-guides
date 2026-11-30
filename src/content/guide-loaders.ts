@@ -29,6 +29,11 @@ export const guideLoaders: readonly GuideLoader[] = [
   { dutyId: 'void-ark', difficulty: 'normal', load: () => import('./guides/void-ark').then((m) => m.voidArk) },
   { dutyId: 'weeping-city', difficulty: 'normal', load: () => import('./guides/weeping-city').then((m) => m.weepingCity) },
   { dutyId: 'dun-scaith', difficulty: 'normal', load: () => import('./guides/dun-scaith').then((m) => m.dunScaith) },
+  {
+    dutyId: 'royal-city-of-rabanastre',
+    difficulty: 'normal',
+    load: () => import('./guides/royal-city-of-rabanastre').then((m) => m.royalCityOfRabanastre),
+  },
   { dutyId: 'alexander-1', difficulty: 'normal', load: () => import('./guides/alexander-1').then((m) => m.alexander1) },
   { dutyId: 'alexander-2', difficulty: 'normal', load: () => import('./guides/alexander-2').then((m) => m.alexander2) },
   { dutyId: 'alexander-3', difficulty: 'normal', load: () => import('./guides/alexander-3').then((m) => m.alexander3) },
