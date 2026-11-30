@@ -1,9 +1,22 @@
 import { describe, expect, it } from 'vitest';
-import { duties, getDuty, guideCoverage, guides, roulettes, search } from './index';
+import {
+  duties,
+  getDuty,
+  getGuideMeta,
+  getLoadedGuide,
+  guideCoverage,
+  guideIndex,
+  loadAllGuides,
+  loadGuide,
+  roulettes,
+  search,
+} from './index';
 import { validateContent, validateDiagram } from './validate';
 import { filterCatalog } from './filter';
 import { resolveMechanic, strategyFor, summaryMechanics } from './resolve';
 import type { Guide } from './types';
+
+const guides = await loadAllGuides();
 
 describe('content validation', () => {
   it('has no reference, coverage or diagram errors', () => {
@@ -222,5 +235,35 @@ describe('strategy and summary resolution', () => {
     const order = summaryMechanics(enc!).map((m) => m.severity);
     const rank = { lethal: 0, high: 1, moderate: 2, low: 3 } as const;
     expect([...order].sort((a, b) => rank[a] - rank[b])).toEqual(order);
+  });
+});
+
+describe('lazy guide loading & index', () => {
+  it('keeps guideIndex in sync with loaded guides', () => {
+    const expected = guides.map((g) => ({
+      dutyId: g.dutyId,
+      difficulty: g.difficulty,
+      validationStatus: g.validation.status,
+      encounters: g.encounters.map((e) => ({
+        id: e.id,
+        name: e.name,
+        coverage: e.coverage,
+        mechanics: e.mechanics.map((m) => ({ id: m.id, name: m.name })),
+      })),
+    }));
+    expect(guideIndex).toEqual(expected);
+  });
+
+  it('computes identical coverage from GuideMeta and full Guide', () => {
+    for (const g of guides) {
+      expect(guideCoverage(getGuideMeta(g.dutyId, g.difficulty))).toEqual(guideCoverage(g));
+    }
+  });
+
+  it('loads individual guides on demand and returns undefined for catalog-only duties', async () => {
+    const loaded = await loadGuide('aurum-vale', 'normal');
+    expect(loaded?.dutyId).toBe('aurum-vale');
+    expect(getLoadedGuide('aurum-vale', 'normal')).toBe(loaded);
+    await expect(loadGuide('sastasha', 'normal')).resolves.toBeUndefined();
   });
 });

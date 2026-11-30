@@ -1,4 +1,4 @@
-import { duties, expansions, getDuty, getGuide, getVariant, guideCoverage, guides, roulettes, variantKey } from '../content';
+import { duties, expansions, getDuty, getGuideMeta, getVariant, guideCoverage, guideIndex, hasGuide, roulettes, variantKey } from '../content';
 import { DutyArt, artFor } from '../ui/Art';
 import type { DutyType } from '../content/types';
 import { t } from '../i18n';
@@ -17,12 +17,12 @@ export function Home() {
   const lastBoss = useStore((s) => s.lastBoss);
 
   const last = recent.map((r) => ({ r, duty: getDuty(r.dutyId) })).find((x) => x.duty);
-  const lastGuide = last?.duty ? getGuide(last.duty.id, last.r.difficulty) : undefined;
+  const lastGuide = last?.duty ? getGuideMeta(last.duty.id, last.r.difficulty) : undefined;
   const lastEnc = lastGuide?.encounters.find((e) => e.id === lastBoss[variantKey(last!.r.dutyId, last!.r.difficulty)]);
 
-  const featured = [...new Set(guides.map((g) => g.dutyId))].map((id) => ({
+  const featured = [...new Set(guideIndex.map((g) => g.dutyId))].map((id) => ({
     duty: getDuty(id)!,
-    list: guides.filter((g) => g.dutyId === id),
+    list: guideIndex.filter((g) => g.dutyId === id),
   }));
 
   return (
@@ -62,7 +62,7 @@ export function Home() {
         <ul className="tile-grid">
           {roulettes.map((r) => {
             const members = duties.flatMap((d) => d.variants.filter((v) => v.roulettes.includes(r.id)).map((v) => ({ d, v })));
-            const withGuides = members.filter(({ d, v }) => getGuide(d.id, v.difficulty)).length;
+            const withGuides = members.filter(({ d, v }) => hasGuide(d.id, v.difficulty)).length;
             return (
               <li key={r.id}>
                 <a className="tile" href={href.roulette(r.id)}>

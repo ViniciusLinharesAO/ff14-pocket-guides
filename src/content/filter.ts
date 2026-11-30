@@ -1,4 +1,4 @@
-import { getGuide, matchScore, variantKey } from './index';
+import { hasGuide, matchScore, variantKey } from './index';
 import type { Difficulty, Duty, DutyType, DutyVariant, Expansion, RouletteId } from './types';
 
 export interface CatalogFilters {
@@ -37,7 +37,7 @@ export function filterCatalog(
       if (f.roulette && !variant.roulettes.includes(f.roulette)) continue;
       if (f.minLevel !== undefined && variant.level < f.minLevel) continue;
       if (f.maxLevel !== undefined && variant.level > f.maxLevel) continue;
-      if (f.withGuide && !getGuide(duty.id, variant.difficulty)) continue;
+      if (f.withGuide && !hasGuide(duty.id, variant.difficulty)) continue;
       if (f.unlockedOnly && !isUnlocked(key, duty.expansion)) continue;
       if (f.q && f.q.trim().length > 0) {
         const s = Math.max(

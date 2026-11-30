@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { guides } from './index';
+import { loadAllGuides } from './index';
 import { movesetGaps, validateMovesets, type Moveset } from './moveset';
 import { LEGACY_GUIDES_WITHOUT_MOVESET, movesets } from './movesets';
 import type { Guide } from './types';
+
+const guides = await loadAllGuides();
 
 describe('moveset coverage', () => {
   it('every guide matches its moveset inventory', () => {

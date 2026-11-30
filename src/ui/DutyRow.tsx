@@ -1,4 +1,4 @@
-import { getGuide, guideCoverage } from '../content';
+import { getGuideMeta, guideCoverage } from '../content';
 import type { CatalogRow } from '../content/filter';
 import { t } from '../i18n';
 import { href } from '../router';
@@ -8,7 +8,7 @@ import { FavoriteButton, UnlockButton } from './Toggles';
 
 export function DutyRow({ row, showUnlock = true }: { row: CatalogRow; showUnlock?: boolean }) {
   const { duty, variant, key } = row;
-  const guide = getGuide(duty.id, variant.difficulty);
+  const guide = getGuideMeta(duty.id, variant.difficulty);
   const cov = guideCoverage(guide);
   return (
     <li className={`duty-row${guide ? '' : ' no-guide'}`}>

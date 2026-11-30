@@ -4,6 +4,7 @@ export const en = {
   'app.disclaimer':
     'Unofficial fan project. FINAL FANTASY XIV © SQUARE ENIX. Not affiliated with or endorsed by Square Enix.',
   'app.skip': 'Skip to content',
+  'app.loading': 'Loading…',
 
   'nav.home': 'Home',
   'nav.catalog': 'Catalog',
@@ -88,12 +89,18 @@ export const en = {
   'review.gallerySummary': '{n} of {total} documented mechanics have a diagram; {pending} pending verification. For maintainer review.',
   'review.galleryLink': 'Diagram review gallery',
   'review.galleryHint': 'Every documented mechanic and its diagram on one page, for content review.',
+  'review.loading': 'Loading diagrams…',
+  'review.loadErrorTitle': 'Could not load the review gallery',
 
   'duty.level': 'Lv {n}',
   'duty.ilvl': 'i{n}',
   'duty.players': '{n} players',
   'duty.patch': 'Patch {v}',
   'duty.notFound': 'Duty not found',
+  'duty.loading': 'Loading guide…',
+  'duty.loadErrorTitle': 'Could not load this guide',
+  'duty.loadErrorBody': 'Check your connection and try again.',
+  'duty.retry': 'Try again',
   'duty.noGuideTitle': 'No guide for this duty yet',
   'duty.noGuideBody':
     'This duty is in the catalog, but no guide has been written. That does not mean it has no mechanics.',
