@@ -17,11 +17,13 @@ describe('content validation', () => {
         'asphodelos-1:normal',
         'asphodelos-1:savage',
         'aurum-vale:normal',
+        'chimera:normal',
         'dancing-plague:extreme',
         'dancing-plague:normal',
         'dun-scaith:normal',
         'labyrinth-of-the-ancients:normal',
         'syrcus-tower:normal',
+        'thornmarch:hard',
         'uwu:ultimate',
         'void-ark:normal',
         'weeping-city:normal',
@@ -137,6 +139,15 @@ describe('search', () => {
     expect(search('mega death').some((h) => h.kind === 'mechanic' && h.mechanic.id === 'mega-death')).toBe(true);
   });
 
+  it('finds Thornmarch (Hard) and Dhorme Chimera duties, bosses, and mechanics', () => {
+    expect(search('thornmarch')[0]?.duty.id).toBe('thornmarch');
+    expect(search('moggle mog').some((h) => h.kind === 'boss' && h.duty.id === 'thornmarch')).toBe(true);
+    expect(search('twin pom meteor').some((h) => h.kind === 'mechanic' && h.mechanic.id === 'twin-pom-meteor')).toBe(true);
+    expect(search('chimera')[0]?.duty.id).toBe('chimera');
+    expect(search('dhorme').some((h) => h.kind === 'boss' && h.duty.id === 'chimera')).toBe(true);
+    expect(search("ram's voice").some((h) => h.kind === 'mechanic' && h.mechanic.id === 'rams-voice')).toBe(true);
+  });
+
   it('includes catalog-only duties', () => {
     expect(search('sastasha')[0]?.duty.id).toBe('sastasha');
   });
@@ -162,7 +173,7 @@ describe('catalog filter', () => {
   it('filters by level range and guide availability', () => {
     const rows = filterCatalog(duties, { minLevel: 40, maxLevel: 50, withGuide: true }, none);
     expect(rows.map((r) => r.duty.id)).toEqual([
-      'aurum-vale', 'syrcus-tower', 'labyrinth-of-the-ancients', 'world-of-darkness',
+      'aurum-vale', 'chimera', 'thornmarch', 'syrcus-tower', 'labyrinth-of-the-ancients', 'world-of-darkness',
     ]);
   });
 

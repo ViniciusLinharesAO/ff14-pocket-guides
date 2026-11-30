@@ -64,8 +64,8 @@ Snapshot: 2026-11-30.
 | --- | ---: | ---: | ---: | ---: |
 | Alliance Raids | 12 | 6 | 1 | 5 |
 | Normal Raids | 36 | 36 | 0 | 0 |
-| Trials | 36 | 35 | 0 | 1 |
-| **Total** | **84** | **77** | **1** | **6** |
+| Trials | 36 | 33 | 2 | 1 |
+| **Total** | **84** | **75** | **3** | **6** |
 
 #### Alliance Raids (24 players)
 
@@ -140,8 +140,8 @@ Membership checked against [Duty Roulette: Trials](https://ffxiv.consolegameswik
 | 50 | The Bowl of Embers (Hard) | Ifrit | Not implemented |
 | 50 | The Howling Eye (Hard) | Garuda | Not implemented |
 | 50 | The Navel (Hard) | Titan | Not implemented |
-| 50 | Thornmarch (Hard) | Good King Moggle Mog XII | Not implemented |
-| 50 | A Relic Reborn: The Chimera | Dhorme Chimera | Not implemented |
+| 50 | Thornmarch (Hard) | Good King Moggle Mog XII | Pending review |
+| 50 | A Relic Reborn: The Chimera | Dhorme Chimera | Pending review |
 | 50 | A Relic Reborn: The Hydra | Hydra | Not implemented |
 | 50 | The Whorleater (Hard) | Leviathan | Not implemented |
 | 50 | Battle on the Big Bridge | Gilgamesh | Not implemented |
@@ -189,7 +189,7 @@ Membership checked against [Duty Roulette: Trials](https://ffxiv.consolegameswik
 | 80 | Castrum Marinum | Emerald Weapon | Not implemented |
 | 80 | The Cloud Deck | Diamond Weapon | Not implemented |
 
-The Dancing Plague (Normal) is registered and approved, with complete Summary and partial Detailed coverage. Its Extreme variant is outside this checklist. The Crown of the Immaculate and The Dying Gasp are catalog-only entries.
+The Dancing Plague (Normal) is registered and approved, with complete Summary and partial Detailed coverage. Its Extreme variant is outside this checklist. Thornmarch (Hard) and A Relic Reborn: The Chimera are registered as drafts pending maintainer review. The Crown of the Immaculate and The Dying Gasp are catalog-only entries.
 
 ## Phase 3 — Breadth
 
