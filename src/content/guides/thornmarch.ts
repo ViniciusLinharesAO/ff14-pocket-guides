@@ -613,12 +613,13 @@ const guide: Guide = {
   ],
   sources: [CW_SRC, AK_SRC, TH_SRC, XIV_SRC],
   validation: {
-    status: 'pending-review',
+    status: 'approved',
     aiAssisted: true,
     patchVerified: null,
     researchedOn: ACCESSED,
+    reviewedBy: 'rannieryjesuino',
     notes:
-      'Researched from Console Games Wiki, Akurōsia, Thonky, and XIVAPI v2 for the post-Patch 6.2 rework; moveset inventory independently audited with 0 remaining gaps.',
+      'Researched from Console Games Wiki, Akurōsia, Thonky, and XIVAPI v2 for the post-Patch 6.2 rework; moveset inventory independently audited with 0 remaining gaps. Approved by maintainer.',
   },
 };
 

@@ -366,12 +366,13 @@ const guide: Guide = {
   ],
   sources: [CW_SRC, AK_SRC, G8_SRC, RK_SRC, XIV_SRC],
   validation: {
-    status: 'pending-review',
+    status: 'approved',
     aiAssisted: true,
     patchVerified: null,
     researchedOn: ACCESSED,
+    reviewedBy: 'rannieryjesuino',
     notes:
-      'Researched from Console Games Wiki, Akurōsia GitHub mirror, Game8 JP, FF14予習室, and XIVAPI v2. Moveset inventory independently audited with 0 remaining gaps; Detailed phase timing is partial because cast order varies dynamically.',
+      'Researched from Console Games Wiki, Akurōsia GitHub mirror, Game8 JP, FF14予習室, and XIVAPI v2. Moveset inventory independently audited with 0 remaining gaps; Detailed phase timing is partial because cast order varies dynamically. Approved by maintainer.',
   },
 };
 
