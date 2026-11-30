@@ -363,12 +363,13 @@ const base: Guide = {
     xivapi,
   ],
   validation: {
-    status: 'pending-review',
+    status: 'approved',
     aiAssisted: true,
     patchVerified: null,
     researchedOn: ACCESSED,
+    reviewedBy: 'rannieryjesuino',
     notes:
-      'Single community source plus game-data names. Patch 7.4 changed this dungeon (Duty Support); confirm abilities against current footage before approval.',
+      'Single community source plus game-data names. Patch 7.4 updated this dungeon for Duty Support.',
   },
 };
 

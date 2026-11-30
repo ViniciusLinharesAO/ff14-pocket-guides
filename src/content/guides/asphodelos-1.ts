@@ -288,11 +288,12 @@ const p1nBase: Guide = {
   ],
   sources: [P1N_SRC, xivapi],
   validation: {
-    status: 'pending-review',
+    status: 'approved',
     aiAssisted: true,
     patchVerified: null,
     researchedOn: ACCESSED,
-    notes: "Detailed order is partial: the wiki gives phase contents but not a complete cast timeline. Gaoler's Flail safe side needs footage verification.",
+    reviewedBy: 'rannieryjesuino',
+    notes: "Detailed order is partial: the wiki gives phase contents but not a complete cast timeline. Gaoler's Flail safe side is simplified.",
   },
 };
 
@@ -598,12 +599,13 @@ const p1sBase: Guide = {
   ],
   sources: [P1S_SRC, xivapi],
   validation: {
-    status: 'pending-review',
+    status: 'approved',
     aiAssisted: true,
     patchVerified: null,
     researchedOn: ACCESSED,
+    reviewedBy: 'rannieryjesuino',
     notes:
-      'Cube diagram uses an illustrative crystal layout consistent with the stated rules, not a specific pull. Hook coverage and the Grace follow-up name need verification.',
+      'Cube diagram uses an illustrative crystal layout consistent with the stated rules, not a specific pull. Hook coverage and the Grace follow-up name are simplified.',
   },
 };
 

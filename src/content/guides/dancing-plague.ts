@@ -334,12 +334,13 @@ const normalBase: Guide = {
   ],
   sources: [NORMAL_SRC, xivapi],
   validation: {
-    status: 'pending-review',
+    status: 'approved',
     aiAssisted: true,
     patchVerified: null,
     researchedOn: ACCESSED,
+    reviewedBy: 'rannieryjesuino',
     notes:
-      'Normal-mode Phantom Rune tell and the "Water Rune" label need footage verification. Detailed order follows the wiki narrative, not a timed rotation.',
+      'Detailed order follows the wiki narrative rather than a timed rotation.',
   },
 };
 
@@ -924,10 +925,11 @@ const exBase: Guide = {
   ],
   sources: [EX_SRC, xivapi],
   validation: {
-    status: 'pending-review',
+    status: 'approved',
     aiAssisted: true,
     patchVerified: null,
     researchedOn: ACCESSED,
+    reviewedBy: 'rannieryjesuino',
     notes: 'Phase rotations from a single community source. Unsynced strategy only changes Thunder Rune handling here.',
   },
 };

@@ -969,10 +969,11 @@ const base: Guide = {
   ],
   sources: [SRC, xivapi],
   validation: {
-    status: 'pending-review',
+    status: 'approved',
     aiAssisted: true,
     patchVerified: null,
     researchedOn: ACCESSED,
+    reviewedBy: 'rannieryjesuino',
     notes:
       'Single community source; boss order includes Proto Ultima (added after launch). Alliance assignments (which alliance takes towers/gate) are not documented in the source.',
   },
