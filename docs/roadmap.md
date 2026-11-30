@@ -58,21 +58,21 @@ Status definitions (reuse the existing content model; do not introduce a separat
 
 Source of truth: [registered guides](../src/content/index.ts), their validation and encounter coverage metadata, and the [catalog](../src/content/catalog.ts). Update this checklist and the totals when a guide is added, its coverage changes or the maintainer approves it. Do not infer approval from implementation or catalog presence.
 
-Snapshot: 2026-11-30, branch `main`.
+Snapshot: 2026-11-30.
 
 | Roulette | Total | Not implemented | Pending review | Done |
 | --- | ---: | ---: | ---: | ---: |
-| Alliance Raids | 12 | 10 | 0 | 2 |
+| Alliance Raids | 12 | 8 | 2 | 2 |
 | Normal Raids | 36 | 36 | 0 | 0 |
 | Trials | 36 | 35 | 0 | 1 |
-| **Total** | **84** | **81** | **0** | **3** |
+| **Total** | **84** | **79** | **2** | **3** |
 
 #### Alliance Raids (24 players)
 
 | Level | Series | Duty | Status |
 | ---: | --- | --- | --- |
-| 50 | Crystal Tower | The Labyrinth of the Ancients | Not implemented |
-| 50 | Crystal Tower | Syrcus Tower | Not implemented |
+| 50 | Crystal Tower | The Labyrinth of the Ancients | Pending review |
+| 50 | Crystal Tower | Syrcus Tower | Pending review |
 | 50 | Crystal Tower | The World of Darkness | Done |
 | 60 | Shadow of Mhach | The Void Ark | Not implemented |
 | 60 | Shadow of Mhach | The Weeping City of Mhach | Not implemented |

@@ -1,6 +1,8 @@
 import { duties, expansions, roulettes } from './catalog';
 import { aurumVale } from './guides/aurum-vale';
 import { dunScaith } from './guides/dun-scaith';
+import { labyrinthOfTheAncients } from './guides/labyrinth-of-the-ancients';
+import { syrcusTower } from './guides/syrcus-tower';
 import { p1n, p1s } from './guides/asphodelos-1';
 import { titaniaEx, titaniaNormal } from './guides/dancing-plague';
 import { uwu } from './guides/uwu';
@@ -9,7 +11,9 @@ import type { CoverageLevel, Difficulty, Duty, DutyVariant, Encounter, Guide, Me
 
 export { duties, expansions, roulettes };
 
-export const guides: Guide[] = [aurumVale, worldOfDarkness, dunScaith, p1n, p1s, titaniaNormal, titaniaEx, uwu];
+export const guides: Guide[] = [
+  aurumVale, labyrinthOfTheAncients, syrcusTower, worldOfDarkness, dunScaith, p1n, p1s, titaniaNormal, titaniaEx, uwu,
+];
 
 export const variantKey = (dutyId: string, difficulty: Difficulty) => `${dutyId}:${difficulty}`;
 
