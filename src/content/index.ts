@@ -1,54 +1,80 @@
+import { guideIndex } from 'virtual:guide-index';
 import { duties, expansions, roulettes } from './catalog';
-import { aurumVale } from './guides/aurum-vale';
-import { bowlOfEmbers } from './guides/bowl-of-embers';
-import { chimera } from './guides/chimera';
-import { dunScaith } from './guides/dun-scaith';
-import { howlingEye } from './guides/howling-eye';
-import { labyrinthOfTheAncients } from './guides/labyrinth-of-the-ancients';
-import { navel } from './guides/navel';
-import { syrcusTower } from './guides/syrcus-tower';
-import { thornmarch } from './guides/thornmarch';
-import { p1n, p1s } from './guides/asphodelos-1';
-import { titaniaEx, titaniaNormal } from './guides/dancing-plague';
-import { uwu } from './guides/uwu';
-import { voidArk } from './guides/void-ark';
-import { weepingCity } from './guides/weeping-city';
-import { worldOfDarkness } from './guides/world-of-darkness';
-import type { CoverageLevel, Difficulty, Duty, DutyVariant, Encounter, Guide, Mechanic } from './types';
+import { guideLoaders } from './guide-loaders';
+import type {
+  CoverageLevel,
+  Difficulty,
+  Duty,
+  DutyVariant,
+  Encounter,
+  EncounterMeta,
+  Guide,
+  GuideMeta,
+  MechanicMeta,
+} from './types';
 
-export { duties, expansions, roulettes };
-
-export const guides: Guide[] = [
-  aurumVale,
-  thornmarch,
-  chimera,
-  labyrinthOfTheAncients,
-  syrcusTower,
-  worldOfDarkness,
-  voidArk,
-  weepingCity,
-  dunScaith,
-  p1n,
-  p1s,
-  bowlOfEmbers,
-  howlingEye,
-  navel,
-  titaniaNormal,
-  titaniaEx,
-  uwu,
-];
+export { duties, expansions, guideIndex, roulettes };
 
 export const variantKey = (dutyId: string, difficulty: Difficulty) => `${dutyId}:${difficulty}`;
 
-const guideIndex = new Map(guides.map((g) => [variantKey(g.dutyId, g.difficulty), g]));
+const guideMetaMap = new Map(guideIndex.map((g) => [variantKey(g.dutyId, g.difficulty), g]));
 const dutyIndex = new Map(duties.map((d) => [d.id, d]));
+const guideLoaderMap = new Map(guideLoaders.map((entry) => [variantKey(entry.dutyId, entry.difficulty), entry.load]));
+const loadedGuides = new Map<string, Guide>();
+const pendingGuides = new Map<string, Promise<Guide | undefined>>();
 
 export function getDuty(id: string): Duty | undefined {
   return dutyIndex.get(id);
 }
 
-export function getGuide(dutyId: string, difficulty: Difficulty): Guide | undefined {
-  return guideIndex.get(variantKey(dutyId, difficulty));
+export function getGuideMeta(dutyId: string, difficulty: Difficulty): GuideMeta | undefined {
+  return guideMetaMap.get(variantKey(dutyId, difficulty));
+}
+
+export function hasGuide(dutyId: string, difficulty: Difficulty): boolean {
+  return guideMetaMap.has(variantKey(dutyId, difficulty));
+}
+
+export function getLoadedGuide(dutyId: string, difficulty: Difficulty): Guide | undefined {
+  return loadedGuides.get(variantKey(dutyId, difficulty));
+}
+
+export function getAllLoadedGuides(): Guide[] | undefined {
+  const list: Guide[] = [];
+  for (const entry of guideLoaders) {
+    const g = loadedGuides.get(variantKey(entry.dutyId, entry.difficulty));
+    if (!g) return undefined;
+    list.push(g);
+  }
+  return list;
+}
+
+export function loadGuide(dutyId: string, difficulty: Difficulty): Promise<Guide | undefined> {
+  const key = variantKey(dutyId, difficulty);
+  const cached = loadedGuides.get(key);
+  if (cached) return Promise.resolve(cached);
+  const pending = pendingGuides.get(key);
+  if (pending) return pending;
+  const loader = guideLoaderMap.get(key);
+  if (!loader) return Promise.resolve(undefined);
+  const promise = loader().then(
+    (guide) => {
+      loadedGuides.set(key, guide);
+      pendingGuides.delete(key);
+      return guide;
+    },
+    (err) => {
+      pendingGuides.delete(key);
+      throw err;
+    },
+  );
+  pendingGuides.set(key, promise);
+  return promise;
+}
+
+export async function loadAllGuides(): Promise<Guide[]> {
+  const loaded = await Promise.all(guideLoaders.map((entry) => loadGuide(entry.dutyId, entry.difficulty)));
+  return loaded.filter((g): g is Guide => !!g);
 }
 
 export function getVariant(duty: Duty, difficulty?: string): DutyVariant {
@@ -62,7 +88,7 @@ export interface GuideCoverage {
   detailed: { covered: number; complete: number; total: number };
 }
 
-export function guideCoverage(guide: Guide | undefined): GuideCoverage {
+export function guideCoverage(guide: { encounters: readonly Pick<Encounter, 'coverage'>[] } | undefined): GuideCoverage {
   if (!guide) {
     const empty = { covered: 0, complete: 0, total: 0 };
     return { level: 'none', summary: empty, detailed: empty };
@@ -82,28 +108,28 @@ export function guideCoverage(guide: Guide | undefined): GuideCoverage {
 
 /** Best coverage across all variants of a duty, for catalog badges. */
 export function dutyCoverage(duty: Duty): CoverageLevel {
-  const levels = duty.variants.map((v) => guideCoverage(getGuide(duty.id, v.difficulty)).level);
+  const levels = duty.variants.map((v) => guideCoverage(getGuideMeta(duty.id, v.difficulty)).level);
   if (levels.includes('complete') && levels.every((l) => l === 'complete')) return 'complete';
   if (levels.some((l) => l !== 'none')) return 'partial';
   return 'none';
 }
 
 export function hasAnyGuide(duty: Duty) {
-  return duty.variants.some((v) => getGuide(duty.id, v.difficulty));
+  return duty.variants.some((v) => hasGuide(duty.id, v.difficulty));
 }
 
 // ── Search ──
 
 export type SearchHit =
   | { kind: 'duty'; duty: Duty; variant: DutyVariant; score: number }
-  | { kind: 'boss'; duty: Duty; variant: DutyVariant; encounter: Encounter; score: number }
-  | { kind: 'mechanic'; duty: Duty; variant: DutyVariant; encounter: Encounter; mechanic: Mechanic; score: number };
+  | { kind: 'boss'; duty: Duty; variant: DutyVariant; encounter: EncounterMeta; score: number }
+  | { kind: 'mechanic'; duty: Duty; variant: DutyVariant; encounter: EncounterMeta; mechanic: MechanicMeta; score: number };
 
 export function normalize(s: string) {
   return s
     .toLowerCase()
     .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
+    .replace(/[\u0300-\u036f]/g, '')
     .replace(/[’'`]/g, '')
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
@@ -138,7 +164,7 @@ export function search(query: string, limit = 30): SearchHit[] {
         variant.shortName && matchScore(q, variant.shortName) > 0 ? matchScore(q, variant.shortName) + 5 : 0,
       );
       if (nameScore > 0) hits.push({ kind: 'duty', duty, variant, score: nameScore + 20 });
-      const guide = getGuide(duty.id, variant.difficulty);
+      const guide = getGuideMeta(duty.id, variant.difficulty);
       if (!guide) {
         if (variant === duty.variants[0]) {
           for (const boss of duty.bosses ?? []) {

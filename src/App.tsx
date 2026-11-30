@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Component, Suspense, lazy, useEffect, useRef, useState, type ReactNode } from 'react';
 import { t } from './i18n';
 import { href, parseHash, useHash } from './router';
 import { useStore } from './state/store';
@@ -6,10 +6,39 @@ import { Icon } from './ui/Icon';
 import { SearchBox } from './ui/Search';
 import { Home } from './pages/Home';
 import { Catalog } from './pages/Catalog';
-import { DutyPage } from './pages/DutyPage';
 import { Settings } from './pages/Settings';
 import { NotFound } from './pages/NotFound';
-import { Review } from './pages/Review';
+
+const DutyPage = lazy(() => import('./pages/DutyPage').then((m) => ({ default: m.DutyPage })));
+const Review = lazy(() => import('./pages/Review').then((m) => ({ default: m.Review })));
+
+class RouteErrorBoundary extends Component<{ children: ReactNode }, { hasError: boolean }> {
+  state = { hasError: false };
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="page">
+          <div className="notice notice-empty">
+            <Icon name="info" size={22} />
+            <div>
+              <strong>{t('duty.loadErrorTitle')}</strong>
+              <p>{t('duty.loadErrorBody')}</p>
+              <button type="button" className="btn" onClick={() => window.location.reload()}>
+                {t('duty.retry')}
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
 
 function useApplyPrefs() {
   const theme = useStore((s) => s.prefs.theme);
@@ -107,7 +136,19 @@ export function App() {
       </header>
 
       <main id="main" className="app-main">
-        {page}
+        <RouteErrorBoundary key={pageKey}>
+          <Suspense
+            fallback={
+              <div className="page">
+                <p className="notice notice-empty" role="status">
+                  {t('app.loading')}
+                </p>
+              </div>
+            }
+          >
+            {page}
+          </Suspense>
+        </RouteErrorBoundary>
       </main>
 
       <footer className="app-footer">

@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { getDuty, getGuide, getVariant, guideCoverage, variantKey } from '../content';
+import { getDuty, getGuideMeta, getLoadedGuide, getVariant, guideCoverage, hasGuide, loadGuide, variantKey } from '../content';
 import { strategyFor } from '../content/resolve';
 import type { Difficulty, Duty, DutyVariant, Encounter, Guide } from '../content/types';
 import { EncounterView } from '../guide/EncounterView';
@@ -43,12 +43,33 @@ function DutyView({
   encounterId?: string;
   mechanic?: string;
 }) {
-  const guide = getGuide(duty.id, variant.difficulty);
+  const guideMeta = getGuideMeta(duty.id, variant.difficulty);
   const key = variantKey(duty.id, variant.difficulty);
+  const [{ guide, error }, setLoadState] = useState<{ guide?: Guide; error: boolean }>(() => ({
+    guide: getLoadedGuide(duty.id, variant.difficulty),
+    error: false,
+  }));
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     update((s) => pushRecent(s, duty.id, variant.difficulty));
   }, [duty.id, variant.difficulty]);
+
+  useEffect(() => {
+    if (!guideMeta || guide) return;
+    let cancelled = false;
+    loadGuide(duty.id, variant.difficulty).then(
+      (loaded) => {
+        if (!cancelled) setLoadState({ guide: loaded, error: false });
+      },
+      () => {
+        if (!cancelled) setLoadState({ guide: undefined, error: true });
+      },
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, [duty.id, variant.difficulty, guideMeta, guide, attempt]);
 
   const setDifficulty = (d: Difficulty) => navigate(href.duty(duty.id, d), { replace: true });
 
@@ -78,8 +99,8 @@ function DutyView({
                 t('duty.patch', { v: variant.patch }),
               ]}
             />
-            <CoverageBadge level={guideCoverage(guide).level} />
-            {guide?.validation.status === 'pending-review' && (
+            <CoverageBadge level={guideCoverage(guideMeta).level} />
+            {guideMeta?.validationStatus === 'pending-review' && (
               <a className="badge draft-chip" href="#sources" title={t('review.pendingBody')}>
                 <Icon name="info" size={12} />
                 {t('review.draft')}
@@ -90,9 +111,7 @@ function DutyView({
         </div>
       </header>
 
-      {guide ? (
-        <GuideView guide={guide} duty={duty} variant={variant} encounterId={encounterId} mechanic={mechanic} onDifficulty={setDifficulty} />
-      ) : (
+      {!guideMeta ? (
         <>
           {duty.variants.length > 1 && (
             <div className="controls">
@@ -104,6 +123,47 @@ function DutyView({
             <div>
               <strong>{t('duty.noGuideTitle')}</strong>
               <p>{t('duty.noGuideBody')}</p>
+            </div>
+          </div>
+        </>
+      ) : guide ? (
+        <GuideView guide={guide} duty={duty} variant={variant} encounterId={encounterId} mechanic={mechanic} onDifficulty={setDifficulty} />
+      ) : error ? (
+        <>
+          {duty.variants.length > 1 && (
+            <div className="controls">
+              <DifficultyControl duty={duty} value={variant.difficulty} onChange={setDifficulty} />
+            </div>
+          )}
+          <div className="notice notice-empty">
+            <Icon name="info" size={22} />
+            <div>
+              <strong>{t('duty.loadErrorTitle')}</strong>
+              <p>{t('duty.loadErrorBody')}</p>
+              <button
+                type="button"
+                className="btn"
+                onClick={() => {
+                  setLoadState({ guide: undefined, error: false });
+                  setAttempt((a) => a + 1);
+                }}
+              >
+                {t('duty.retry')}
+              </button>
+            </div>
+          </div>
+        </>
+      ) : (
+        <>
+          {duty.variants.length > 1 && (
+            <div className="controls">
+              <DifficultyControl duty={duty} value={variant.difficulty} onChange={setDifficulty} />
+            </div>
+          )}
+          <div className="notice notice-empty" role="status">
+            <Icon name="book" size={22} />
+            <div>
+              <strong>{t('duty.loading')}</strong>
             </div>
           </div>
         </>
@@ -124,10 +184,10 @@ function DifficultyControl({ duty, value, onChange }: { duty: Duty; value: Diffi
         label: (
           <>
             {t(`difficulty.${v.difficulty}`)}
-            {!getGuide(duty.id, v.difficulty) && <span className="no-guide-dot" aria-hidden />}
+            {!hasGuide(duty.id, v.difficulty) && <span className="no-guide-dot" aria-hidden />}
           </>
         ),
-        title: getGuide(duty.id, v.difficulty) ? v.name : `${v.name} — ${t('coverage.none')}`,
+        title: hasGuide(duty.id, v.difficulty) ? v.name : `${v.name} — ${t('coverage.none')}`,
       }))}
       onChange={onChange}
     />

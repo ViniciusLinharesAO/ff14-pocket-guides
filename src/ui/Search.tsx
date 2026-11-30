@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { getGuide, search, type SearchHit } from '../content';
+import { hasGuide, search, type SearchHit } from '../content';
 import { t } from '../i18n';
 import { href, navigate } from '../router';
 import { Icon } from './Icon';
@@ -89,7 +89,7 @@ export function SearchBox({
             </li>
           )}
           {results.map((h, i) => {
-            const hasGuide = !!getGuide(h.duty.id, h.variant.difficulty);
+            const hasGuideFlag = hasGuide(h.duty.id, h.variant.difficulty);
             return (
               <li
                 key={i}
@@ -113,7 +113,7 @@ export function SearchBox({
                       <>
                         <DifficultyTag difficulty={h.variant.difficulty} />
                         {t(`type.${h.duty.type}`)} · {t('duty.level', { n: h.variant.level })}
-                        {!hasGuide && <em className="hit-noguide"> · {t('search.noGuide')}</em>}
+                        {!hasGuideFlag && <em className="hit-noguide"> · {t('search.noGuide')}</em>}
                       </>
                     ) : (
                       <>

@@ -173,6 +173,25 @@ export interface Source {
 
 export type ReviewStatus = 'pending-review' | 'approved';
 
+export interface MechanicMeta {
+  id: string;
+  name: string;
+}
+
+export interface EncounterMeta {
+  id: string;
+  name: string;
+  coverage: { summary: CoverageLevel; detailed: CoverageLevel };
+  mechanics: MechanicMeta[];
+}
+
+export interface GuideMeta {
+  dutyId: string;
+  difficulty: Difficulty;
+  validationStatus: ReviewStatus;
+  encounters: EncounterMeta[];
+}
+
 export interface Guide {
   dutyId: string;
   difficulty: Difficulty;
