@@ -28,7 +28,9 @@ export function Home() {
   return (
     <div className="page home">
       <section className="hero">
-        <DutyArt theme="type-ultimate" className="hero-art" />
+        <div className="hero-bg" aria-hidden>
+          <DutyArt theme="type-ultimate" className="hero-art" />
+        </div>
         <div className="hero-inner">
           <h1 className="hero-title">
             {t('home.heroA')} <span>{t('home.heroB')}</span>
