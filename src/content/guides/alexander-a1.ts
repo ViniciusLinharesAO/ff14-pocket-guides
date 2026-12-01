@@ -8,10 +8,11 @@ const guide: Guide = {
   difficulty: 'normal',
   sources: alexanderA1Moveset.sources,
   validation: {
-    status: 'pending-review',
+    status: 'approved',
     aiAssisted: true,
     patchVerified: null,
     researchedOn: alexanderA1Moveset.researchedOn,
+    reviewedBy: 'rannieryjesuino',
     notes: 'Normal-mode sources and combat data cross-checked. The exact split trigger and wipe-cast duration vary by source. Particle Collision and Invincibility remain open in the Oppressor inventory.',
   },
   encounters: [

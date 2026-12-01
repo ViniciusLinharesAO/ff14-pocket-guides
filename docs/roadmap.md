@@ -58,7 +58,7 @@ Status definitions (reuse the existing content model; do not introduce a separat
 
 Source of truth: [registered guides](../src/content/index.ts), their validation and encounter coverage metadata, and the [catalog](../src/content/catalog.ts). Update this checklist and the totals when a guide is added, its coverage changes or the maintainer approves it. Do not infer approval from implementation or catalog presence. Follow the mandatory [guide-approval skill](../.agents/skills/guide-approval/SKILL.md): update Pending review during implementation, then synchronize approved guide metadata and Done rows/totals on the PR head before an authorized merge.
 
-Snapshot: 2026-11-30.
+Snapshot: 2026-12-01.
 
 | Roulette | Total | Not implemented | Pending review | Done |
 | --- | ---: | ---: | ---: | ---: |
@@ -127,7 +127,7 @@ Syrcus Tower is approved and has complete Summary and Detailed coverage. The Lab
 | 80 | E11 | Eden's Promise: Anamorphosis | Not implemented |
 | 80 | E12 | Eden's Promise: Eternity | Not implemented |
 
-A1 Normal is pending review. Engine Room #262 and Faust have complete coverage. Oppressor remains partial while the effects or triggers of Particle Collision and Invincibility are unverified. The existing Asphodelos guide is Lv. 90 and is outside this checklist.
+A1 Normal is approved for its current scope. Engine Room #262 and Faust have complete coverage. Oppressor has partial Summary and Detailed coverage while the effects or triggers of Particle Collision and Invincibility are unverified, so A1 remains Pending review in this checklist. The existing Asphodelos guide is Lv. 90 and is outside this checklist.
 
 #### Trials (8 players)
 
