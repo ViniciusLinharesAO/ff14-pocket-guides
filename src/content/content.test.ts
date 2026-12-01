@@ -27,6 +27,7 @@ describe('content validation', () => {
     const keys = guides.map((g) => `${g.dutyId}:${g.difficulty}`).sort();
     expect(keys).toEqual(
       [
+        'alexander-a1:normal',
         'asphodelos-1:normal',
         'asphodelos-1:savage',
         'aurum-vale:normal',
@@ -141,6 +142,7 @@ describe('search', () => {
   });
 
   it('finds duties by community short name', () => {
+    expect(search('a1n')[0]?.duty.id).toBe('alexander-a1');
     expect(search('p1s')[0]?.variant.difficulty).toBe('savage');
     expect(search('uwu')[0]?.duty.id).toBe('uwu');
     expect(search('wod')[0]?.duty.id).toBe('world-of-darkness');
@@ -184,6 +186,8 @@ describe('catalog filter', () => {
     expect(rows.every((r) => r.variant.roulettes.includes('trials'))).toBe(true);
     expect(rows.some((r) => r.duty.id === 'dancing-plague' && r.variant.difficulty === 'normal')).toBe(true);
     expect(rows.some((r) => r.variant.difficulty === 'extreme')).toBe(false);
+    const normalRaids = filterCatalog(duties, { roulette: 'normal-raids', withGuide: true }, none);
+    expect(normalRaids.some((r) => r.key === 'alexander-a1:normal')).toBe(true);
   });
 
   it('lists the level 50 primal guides in Trials and their four-player versions in Leveling', () => {

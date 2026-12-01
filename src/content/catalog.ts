@@ -221,6 +221,26 @@ export const duties: Duty[] = [
     ],
   },
 
+  // ── Normal raids (Alexander: Gordias) ──
+  {
+    id: 'alexander-a1',
+    type: 'normal-raid',
+    expansion: 'hw',
+    bosses: ['Faust', 'Oppressor', 'Oppressor 0.5'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'Alexander - The Fist of the Father',
+        shortName: 'A1N',
+        level: 60,
+        itemLevel: 170,
+        partySize: 8,
+        patch: '3.01',
+        roulettes: ['normal-raids'],
+      },
+    ],
+  },
+
   // ── Normal raids (Pandæmonium: Asphodelos) ──
   ...(
     [
