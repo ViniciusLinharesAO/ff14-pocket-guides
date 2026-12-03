@@ -1,4 +1,4 @@
-import { addsAppear, cluster, frontalCone, FULL_PARTY, players, staging } from '../../diagram/templates';
+import { addsAppear, cluster, FULL_PARTY, players, staging } from '../../diagram/templates';
 import type { ArenaDef, DiagramDef, Effect, Entity, Vec } from '../../diagram/types';
 import type { Encounter } from '../types';
 
@@ -68,7 +68,14 @@ export const forwardPortVentilator: Encounter = {
       tell: 'Morbols join the Teredo Moths and Worms.',
       action: 'Pick up the new enemies and dodge the Morbol’s Bad Breath cone. Keep priority on the Knots.',
       roles: { tank: 'Face the Morbol away from allies working on the Knots.' },
-      diagram: frontalCone({ angle: 85, captions: ['Ark Morbol: Bad Breath faces the tank', 'Dodge the cone and keep the Knots as priority'], alt: 'Ark Morbol telegraphs Bad Breath. Dodge the cone, then switch back to the Pagan’s Knots.', note: schematicNote, arena: { shape: 'square' } }),
+      diagram: mhachDiagram(
+        ['Ark Morbol telegraphs Bad Breath', 'Dodge the cone and keep the Knots as priority'],
+        'The tank faces the Ark Morbol away from the group, then sidesteps Bad Breath as the rest of the party stays outside the cone.',
+        [bossAt([0, 0], 0)],
+        [{ kind: 'cone', at: 'boss', dir: 0, angle: 85, r: 40, resolve: 1 }],
+        [staged, { ...staged, t1: [-15, -11] }],
+        { shape: 'square' },
+      ),
     },
   ],
   phases: [{ id: 'ventilator', name: 'Ventilator waves', order: 'variable', sequence: [{ mechanic: 'ventilation' }, { mechanic: 'ark-morbol' }] }],
