@@ -62,10 +62,10 @@ Snapshot: 2026-12-03.
 
 | Roulette | Total | Not implemented | Pending review | Done |
 | --- | ---: | ---: | ---: | ---: |
-| Alliance Raids | 12 | 5 | 1 | 6 |
+| Alliance Raids | 12 | 5 | 0 | 7 |
 | Normal Raids | 36 | 33 | 0 | 3 |
-| Trials | 36 | 30 | 0 | 6 |
-| **Total** | **84** | **68** | **1** | **15** |
+| Trials | 36 | 22 | 0 | 14 |
+| **Total** | **84** | **60** | **0** | **24** |
 
 #### Alliance Raids (24 players)
 
@@ -77,14 +77,14 @@ Snapshot: 2026-12-03.
 | 60 | Shadow of Mhach | The Void Ark | Done |
 | 60 | Shadow of Mhach | The Weeping City of Mhach | Done |
 | 60 | Shadow of Mhach | Dun Scaith | Done |
-| 70 | Return to Ivalice | The Royal City of Rabanastre | Pending review |
+| 70 | Return to Ivalice | The Royal City of Rabanastre | Done |
 | 70 | Return to Ivalice | The Ridorana Lighthouse | Not implemented |
 | 70 | Return to Ivalice | The Orbonne Monastery | Not implemented |
 | 80 | YoRHa: Dark Apocalypse | The Copied Factory | Not implemented |
 | 80 | YoRHa: Dark Apocalypse | The Puppets' Bunker | Not implemented |
 | 80 | YoRHa: Dark Apocalypse | The Tower at Paradigm's Breach | Not implemented |
 
-Six Alliance Raid guides are approved. Syrcus Tower has complete Summary and Detailed coverage. The Labyrinth of the Ancients has four encounters with partial Summary and Detailed coverage. The World of Darkness and Dun Scaith have complete Summary and partial Detailed coverage. The Void Ark and The Weeping City of Mhach have complete Summary and partial Detailed coverage for all bosses plus approved partial interludes (Forward Port Ventilator and Headstone). The Royal City of Rabanastre is pending review with partial Summary and Detailed coverage for its four bosses.
+Seven Alliance Raid guides are approved. Syrcus Tower has complete Summary and Detailed coverage. The Labyrinth of the Ancients has four encounters with partial Summary and Detailed coverage. The World of Darkness and Dun Scaith have complete Summary and partial Detailed coverage. The Void Ark and The Weeping City of Mhach have complete Summary and partial Detailed coverage for all bosses plus approved partial interludes (Forward Port Ventilator and Headstone). The Royal City of Rabanastre is approved with partial Summary and Detailed coverage for its four bosses.
 
 #### Normal Raids (8 players)
 
@@ -142,14 +142,16 @@ Membership checked against [Duty Roulette: Trials](https://ffxiv.consolegameswik
 | 50 | The Navel (Hard) | Titan | Done |
 | 50 | Thornmarch (Hard) | Good King Moggle Mog XII | Done |
 | 50 | A Relic Reborn: The Chimera | Dhorme Chimera | Done |
-| 50 | A Relic Reborn: The Hydra | Hydra | Not implemented |
-| 50 | The Whorleater (Hard) | Leviathan | Not implemented |
-| 50 | Battle on the Big Bridge | Gilgamesh | Not implemented |
-| 50 | The Striking Tree (Hard) | Ramuh | Not implemented |
-| 50 | The Akh Afah Amphitheatre (Hard) | Shiva | Not implemented |
-| 50 | The Dragon's Neck | Ultros & Typhon | Not implemented |
-| 50 | The Chrysalis | Nabriales | Not implemented |
-| 50 | Battle in the Big Keep | Gilgamesh & Enkidu | Not implemented |
+| 50 | A Relic Reborn: The Hydra | Hydra | Done |
+| 50 | The Whorleater (Hard) | Leviathan | Done |
+| 50 | Battle on the Big Bridge | Gilgamesh | Done |
+| 50 | The Striking Tree (Hard) | Ramuh | Done |
+| 50 | The Akh Afah Amphitheatre (Hard) | Shiva | Done |
+| 50 | The Dragon's Neck | Ultros & Typhon | Done |
+| 50 | The Chrysalis | Nabriales | Done |
+| 50 | Battle in the Big Keep | Gilgamesh & Enkidu | Done |
+
+All 13 A Realm Reborn Trial guides are approved. The Striking Tree (Hard) and The Dragon's Neck have complete Summary and partial Detailed coverage. The other six guides added in this batch have partial Summary and Detailed coverage, with the outstanding actions recorded in their moveset inventories.
 
 ##### Heavensward (7)
 

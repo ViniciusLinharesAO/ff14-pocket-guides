@@ -12,6 +12,14 @@ import { syrcusTowerMoveset } from './syrcus-tower';
 import { thornmarchMoveset } from './thornmarch';
 import { voidArkMoveset } from './void-ark';
 import { weepingCityMoveset } from './weeping-city';
+import { hydraMoveset } from './hydra';
+import { whorleaterMoveset } from './whorleater';
+import { battleOnTheBigBridgeMoveset } from './battle-on-the-big-bridge';
+import { strikingTreeMoveset } from './striking-tree';
+import { akhAfahAmphitheatreMoveset } from './akh-afah-amphitheatre';
+import { dragonsNeckMoveset } from './dragons-neck';
+import { chrysalisMoveset } from './chrysalis';
+import { battleInTheBigKeepMoveset } from './battle-in-the-big-keep';
 
 /** One inventory per guide (dutyId + difficulty). See .agents/skills/moveset-coverage. */
 export const movesets: Moveset[] = [
@@ -28,6 +36,14 @@ export const movesets: Moveset[] = [
   bowlOfEmbersMoveset,
   howlingEyeMoveset,
   navelMoveset,
+  hydraMoveset,
+  whorleaterMoveset,
+  battleOnTheBigBridgeMoveset,
+  strikingTreeMoveset,
+  akhAfahAmphitheatreMoveset,
+  dragonsNeckMoveset,
+  chrysalisMoveset,
+  battleInTheBigKeepMoveset,
 ];
 
 /**

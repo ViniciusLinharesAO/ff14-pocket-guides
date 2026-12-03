@@ -111,6 +111,24 @@ export const duties: Duty[] = [
       { difficulty: 'normal', name: 'A Relic Reborn: The Chimera', level: 50, itemLevel: 52, partySize: 8, patch: '2.16', roulettes: ['trials'] },
     ],
   },
+  ...(
+    [
+      ["hydra", "A Relic Reborn: The Hydra", "Hydra", "normal", 52, "2.16"],
+      ["whorleater", "The Whorleater (Hard)", "Leviathan", "hard", 60, "2.2"],
+      ["battle-on-the-big-bridge", "Battle on the Big Bridge", "Gilgamesh", "normal", 50, "2.2"],
+      ["striking-tree", "The Striking Tree (Hard)", "Ramuh", "hard", 65, "2.3"],
+      ["akh-afah-amphitheatre", "The Akh Afah Amphitheatre (Hard)", "Shiva", "hard", 80, "2.4"],
+      ["dragons-neck", "The Dragon's Neck", "Ultros & Typhon", "normal", 80, "2.4"],
+      ["chrysalis", "The Chrysalis", "Nabriales", "normal", 90, "2.5"],
+      ["battle-in-the-big-keep", "Battle in the Big Keep", "Gilgamesh & Enkidu", "normal", 90, "2.5"],
+    ] as const
+  ).map(([id, name, boss, difficulty, itemLevel, patch]): Duty => ({
+    id,
+    type: 'trial',
+    expansion: 'arr',
+    bosses: [boss],
+    variants: [{ difficulty, name, level: 50, itemLevel, partySize: 8, patch, roulettes: ['trials'] }],
+  })),
   {
     id: 'dancing-plague',
     type: 'trial',
