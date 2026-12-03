@@ -58,7 +58,7 @@ Status definitions (reuse the existing content model; do not introduce a separat
 
 Source of truth: [registered guides](../src/content/index.ts), their validation and encounter coverage metadata, and the [catalog](../src/content/catalog.ts). Update this checklist and the totals when a guide is added, its coverage changes or the maintainer approves it. Do not infer approval from implementation or catalog presence. Follow the mandatory [guide-approval skill](../.agents/skills/guide-approval/SKILL.md): update Pending review during implementation, then synchronize approved guide metadata and Done rows/totals on the PR head before an authorized merge.
 
-Snapshot: 2026-12-02.
+Snapshot: 2026-12-03.
 
 | Roulette | Total | Not implemented | Pending review | Done |
 | --- | ---: | ---: | ---: | ---: |
@@ -189,7 +189,7 @@ Membership checked against [Duty Roulette: Trials](https://ffxiv.consolegameswik
 | 80 | Castrum Marinum | Emerald Weapon | Not implemented |
 | 80 | The Cloud Deck | Diamond Weapon | Not implemented |
 
-The Bowl of Embers (Hard), The Howling Eye (Hard), The Navel (Hard), and Thornmarch (Hard) are approved with complete Summary and Detailed coverage. A Relic Reborn: The Chimera and The Dancing Plague (Normal) are approved with complete Summary and partial Detailed coverage. Titania's Extreme variant is outside this checklist. The Crown of the Immaculate and The Dying Gasp are catalog-only entries.
+The Bowl of Embers (Hard), The Howling Eye (Hard), and Thornmarch (Hard) are approved with complete Summary and Detailed coverage. The Navel (Hard), A Relic Reborn: The Chimera, and The Dancing Plague (Normal) are approved with complete Summary and partial Detailed coverage. Titania's Extreme variant is outside this checklist. The Crown of the Immaculate and The Dying Gasp are catalog-only entries.
 
 ## Phase 3 — Breadth
 
