@@ -1,3 +1,5 @@
+import { weepingCityInterludeSources } from '../movesets/weeping-city';
+import { headstone } from './mhach-interludes';
 import {
   FULL_PARTY,
   addsAppear,
@@ -1265,6 +1267,7 @@ const guide: Guide = {
         },
       ],
     },
+    headstone,
     {
       id: 'ozma',
       name: 'Ozma',
@@ -1523,14 +1526,14 @@ const guide: Guide = {
       ],
     },
   ],
-  sources: [SRC, AK, CB, XIV],
+  sources: [SRC, AK, CB, XIV, ...weepingCityInterludeSources],
   validation: {
     status: 'approved',
     aiAssisted: true,
     patchVerified: null,
     researchedOn: ACCESSED,
     reviewedBy: 'rannieryjesuino',
-    notes: 'Researched from Console Games Wiki, Akurosia, Cactbot, and XIVAPI v2; independently audited moveset (0 gaps). Approved by maintainer.',
+    notes: 'Researched from Console Games Wiki, Akurosia, Cactbot, and XIVAPI v2; independently audited boss movesets. Headstone is approved by the maintainer, with pending coverage for Epigraph, Fiery Epigraph, Trembling Epigraph, Murderous Shriek and Tail Slap.',
   },
 };
 
