@@ -58,14 +58,14 @@ Status definitions (reuse the existing content model; do not introduce a separat
 
 Source of truth: [registered guides](../src/content/index.ts), their validation and encounter coverage metadata, and the [catalog](../src/content/catalog.ts). Update this checklist and the totals when a guide is added, its coverage changes or the maintainer approves it. Do not infer approval from implementation or catalog presence. Follow the mandatory [guide-approval skill](../.agents/skills/guide-approval/SKILL.md): update Pending review during implementation, then synchronize approved guide metadata and Done rows/totals on the PR head before an authorized merge.
 
-Snapshot: 2026-12-01.
+Snapshot: 2026-12-02.
 
 | Roulette | Total | Not implemented | Pending review | Done |
 | --- | ---: | ---: | ---: | ---: |
-| Alliance Raids | 12 | 6 | 1 | 5 |
+| Alliance Raids | 12 | 6 | 3 | 3 |
 | Normal Raids | 36 | 35 | 1 | 0 |
 | Trials | 36 | 30 | 0 | 6 |
-| **Total** | **84** | **71** | **2** | **11** |
+| **Total** | **84** | **71** | **4** | **9** |
 
 #### Alliance Raids (24 players)
 
@@ -74,8 +74,8 @@ Snapshot: 2026-12-01.
 | 50 | Crystal Tower | The Labyrinth of the Ancients | Pending review |
 | 50 | Crystal Tower | Syrcus Tower | Done |
 | 50 | Crystal Tower | The World of Darkness | Done |
-| 60 | Shadow of Mhach | The Void Ark | Done |
-| 60 | Shadow of Mhach | The Weeping City of Mhach | Done |
+| 60 | Shadow of Mhach | The Void Ark | Pending review |
+| 60 | Shadow of Mhach | The Weeping City of Mhach | Pending review |
 | 60 | Shadow of Mhach | Dun Scaith | Done |
 | 70 | Return to Ivalice | The Royal City of Rabanastre | Not implemented |
 | 70 | Return to Ivalice | The Ridorana Lighthouse | Not implemented |
@@ -84,7 +84,7 @@ Snapshot: 2026-12-01.
 | 80 | YoRHa: Dark Apocalypse | The Puppets' Bunker | Not implemented |
 | 80 | YoRHa: Dark Apocalypse | The Tower at Paradigm's Breach | Not implemented |
 
-Syrcus Tower is approved and has complete Summary and Detailed coverage. The Labyrinth of the Ancients is approved for its current scope and remains Pending review in this checklist while four encounters have Summary gaps. The World of Darkness, The Void Ark, The Weeping City of Mhach, and Dun Scaith are approved with complete Summary and partial Detailed coverage.
+Syrcus Tower is approved and has complete Summary and Detailed coverage. The Labyrinth of the Ancients is approved for its current scope and remains Pending review in this checklist while four encounters have Summary gaps. The World of Darkness and Dun Scaith are approved with complete Summary and partial Detailed coverage. The Void Ark and The Weeping City of Mhach retain complete Summary coverage for their bosses. The approved Forward Port Ventilator and Headstone interludes have partial Summary coverage, so both duties are Pending review in this checklist.
 
 #### Normal Raids (8 players)
 

@@ -1,3 +1,5 @@
+import { voidArkInterludeSources } from '../movesets/void-ark';
+import { forwardPortVentilator } from './mhach-interludes';
 import {
   FULL_PARTY,
   addsAppear,
@@ -1208,6 +1210,7 @@ const guide: Guide = {
         },
       ],
     },
+    forwardPortVentilator,
     {
       id: 'irminsul-sawtooth',
       name: 'Irminsul & Sawtooth',
@@ -1567,14 +1570,14 @@ const guide: Guide = {
       ],
     },
   ],
-  sources: [SRC, AK, FN, XIV],
+  sources: [SRC, AK, FN, XIV, ...voidArkInterludeSources],
   validation: {
     status: 'approved',
     aiAssisted: true,
     patchVerified: null,
     researchedOn: ACCESSED,
     reviewedBy: 'rannieryjesuino',
-    notes: 'Researched from Console Games Wiki, Akurosia, Fandom, and XIVAPI v2; independently audited moveset (0 gaps). Approved by maintainer.',
+    notes: 'Researched from Console Games Wiki, Akurosia, Fandom, and XIVAPI v2; independently audited boss movesets. The Forward Port Ventilator is approved by the maintainer, with pending coverage for Poison Dust, Venom Puff, Wallop and Clearout.',
   },
 };
 
