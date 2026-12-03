@@ -293,6 +293,51 @@ interface KitBase {
   note?: string;
 }
 
+/** Time Eruption: a 3×3 example of fast clocks, then slow clocks. */
+export function clockTiles(opts: {
+  captions: Cap3;
+  alt: string;
+  note: string;
+  source?: Entity;
+}): DiagramDef {
+  const fast: Vec[] = [[0, 0], [2, 0], [1, 1], [0, 2], [2, 2]];
+  const slow: Vec[] = [[1, 0], [0, 1], [2, 1], [1, 2]];
+  const wait: Vec[] = [
+    [-40, -8], [-30, -1], [-28, 7], [28, -6],
+    [39, 0], [31, 9], [-6, 31], [5, 36],
+  ];
+  const cleared: Vec[] = [
+    [-36, -31], [-28, -35], [-34, 29], [32, -36],
+    [38, -28], [32, 34], [-5, -5], [7, 6],
+  ];
+  const start = staging(FULL_PARTY);
+  const clock = (cell: Vec, label: string, i: number, hit: number): Entity => ({
+    kind: 'add',
+    id: `${label}-${i}`,
+    label,
+    pos: [(cell[0] - 1) * 100 / 3, (cell[1] - 1) * 100 / 3],
+    size: 2.5,
+    steps: [0, hit],
+  });
+  return {
+    arena: { shape: 'square', grid: true },
+    steps: steps3(opts.captions),
+    entities: [
+      ...(opts.source ? [opts.source] : []),
+      ...fast.map((cell, i) => clock(cell, 'Fast', i, 1)),
+      ...slow.map((cell, i) => clock(cell, 'Slow', i, 2)),
+      ...players(FULL_PARTY, mapMembers(FULL_PARTY, (m, i) => [start[m.id]!, wait[i]!, cleared[i]!])),
+    ],
+    effects: [
+      ...fast.map((cell): Effect => ({ kind: 'cell', cell, tone: 'fire', steps: [0, 1], resolve: 1 })),
+      ...slow.map((cell): Effect => ({ kind: 'cell', cell, steps: [1, 2], resolve: 2 })),
+    ],
+    keyStep: 2,
+    alt: opts.alt,
+    note: opts.note,
+  };
+}
+
 /** Enrage: the whole arena is lethal; the boss must die before the cast. */
 export function enrage(opts: KitBase & { caption: string }): DiagramDef {
   const party = opts.party ?? FULL_PARTY;

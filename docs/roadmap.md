@@ -62,10 +62,10 @@ Snapshot: 2026-12-03.
 
 | Roulette | Total | Not implemented | Pending review | Done |
 | --- | ---: | ---: | ---: | ---: |
-| Alliance Raids | 12 | 5 | 0 | 7 |
+| Alliance Raids | 12 | 4 | 1 | 7 |
 | Normal Raids | 36 | 33 | 0 | 3 |
 | Trials | 36 | 22 | 0 | 14 |
-| **Total** | **84** | **60** | **0** | **24** |
+| **Total** | **84** | **59** | **1** | **24** |
 
 #### Alliance Raids (24 players)
 
@@ -79,7 +79,7 @@ Snapshot: 2026-12-03.
 | 60 | Shadow of Mhach | Dun Scaith | Done |
 | 70 | Return to Ivalice | The Royal City of Rabanastre | Done |
 | 70 | Return to Ivalice | The Ridorana Lighthouse | Not implemented |
-| 70 | Return to Ivalice | The Orbonne Monastery | Not implemented |
+| 70 | Return to Ivalice | The Orbonne Monastery | Pending review |
 | 80 | YoRHa: Dark Apocalypse | The Copied Factory | Not implemented |
 | 80 | YoRHa: Dark Apocalypse | The Puppets' Bunker | Not implemented |
 | 80 | YoRHa: Dark Apocalypse | The Tower at Paradigm's Breach | Not implemented |

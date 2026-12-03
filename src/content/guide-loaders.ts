@@ -34,6 +34,11 @@ export const guideLoaders: readonly GuideLoader[] = [
     difficulty: 'normal',
     load: () => import('./guides/royal-city-of-rabanastre').then((m) => m.royalCityOfRabanastre),
   },
+  {
+    dutyId: 'orbonne-monastery',
+    difficulty: 'normal',
+    load: () => import('./guides/orbonne-monastery').then((m) => m.orbonneMonastery),
+  },
   { dutyId: 'alexander-1', difficulty: 'normal', load: () => import('./guides/alexander-1').then((m) => m.alexander1) },
   { dutyId: 'alexander-2', difficulty: 'normal', load: () => import('./guides/alexander-2').then((m) => m.alexander2) },
   { dutyId: 'alexander-3', difficulty: 'normal', load: () => import('./guides/alexander-3').then((m) => m.alexander3) },

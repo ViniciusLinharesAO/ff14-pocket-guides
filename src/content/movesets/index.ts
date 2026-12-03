@@ -7,6 +7,7 @@ import { chimeraMoveset } from './chimera';
 import { howlingEyeMoveset } from './howling-eye';
 import { labyrinthOfTheAncientsMoveset } from './labyrinth-of-the-ancients';
 import { navelMoveset } from './navel';
+import { orbonneMonasteryMoveset } from './orbonne-monastery';
 import { royalCityOfRabanastreMoveset } from './royal-city-of-rabanastre';
 import { syrcusTowerMoveset } from './syrcus-tower';
 import { thornmarchMoveset } from './thornmarch';
@@ -33,6 +34,7 @@ export const movesets: Moveset[] = [
   voidArkMoveset,
   weepingCityMoveset,
   royalCityOfRabanastreMoveset,
+  orbonneMonasteryMoveset,
   bowlOfEmbersMoveset,
   howlingEyeMoveset,
   navelMoveset,
