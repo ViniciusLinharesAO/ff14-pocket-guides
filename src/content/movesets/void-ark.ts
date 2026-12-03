@@ -1,16 +1,25 @@
 import type { Moveset } from '../moveset';
+import type { Source } from '../types';
 
 const CW = 'https://ffxiv.consolegameswiki.com/wiki/The_Void_Ark';
 const AK = 'https://ffxivguide.akurosia.org/hw/the-void-ark.html';
 const FN = 'https://finalfantasy.fandom.com/wiki/The_Void_Ark';
 const XIV = 'https://v2.xivapi.com/api/search?sheets=Action&query=Name~%22Shockwave%20Stomp%22&fields=Name';
 const researchedOn = '2026-11-30';
+const GE = 'https://ffxiv.gamerescape.com/wiki/The_Void_Ark';
+const LOD = 'https://jp.finalfantasyxiv.com/lodestone/character/9622634/blog/2650921/';
+
+export const voidArkInterludeSources: Source[] = [
+  { title: 'The Void Ark — Gamer Escape', url: GE, supports: 'Forward Port Ventilator enemies, Venom Burst and fan pad behavior.', accessed: '2026-12-02' },
+  { title: 'Void Ark mini-guide — Stella Fae', url: LOD, supports: 'Firsthand notes on Pagan’s Knots and ventilation pads.', accessed: '2026-12-02' },
+];
 
 export const voidArkMoveset: Moveset = {
   dutyId: 'void-ark',
   difficulty: 'normal',
   researchedOn,
   sources: [
+    ...voidArkInterludeSources,
     {
       title: 'Console Games Wiki — The Void Ark',
       url: CW,
@@ -39,13 +48,13 @@ export const voidArkMoveset: Moveset = {
   sourceGap:
     'Gamer Escape and HuijiWiki returned Cloudflare challenges to automated fetches; Akurōsia, Fandom, FF14 UA Wiki, JP Lodestone guides, and XIVAPI v2 corroborated Console Games Wiki. Akurosia Paralysis (Cetus), Infirmity (Sawtooth), and XIVAPI 5189–5190 (Death Ray / Impure Pulse) remain uncorroborated in prose guides.',
   audit: {
-    on: '2026-11-30',
-    by: 'Antigravity independent moveset-auditor subagent',
+    on: '2026-12-02',
+    by: 'Antigravity independent moveset-auditor subagent (bosses), Codex moveset_audit subagent (interlude)',
     method: 'subagent',
-    encounters: ['cetus', 'irminsul-sawtooth', 'cuchulainn', 'echidna'],
-    added: 14,
+    encounters: ['cetus', 'forward-port-ventilator', 'irminsul-sawtooth', 'cuchulainn', 'echidna'],
+    added: 19,
     notes:
-      'Cross-checked against Console Games Wiki, Akurosia, XIVAPI v2, FF14 UA Wiki, Fandom, and JP Lodestone guides (Gamer Escape and HuijiWiki blocked automated fetches). Clarified all 8 gap/misattributed entries: Hydrocannon (instant 22y MT line), Feeding Call (Hydrocore barrier split, not Hybodus Pup), Mean Thrash (2.5s 6y rear cone + KB), Rootstorm (arena-wide Unwilling Host expel + 100%-growth enrage), Malaise + Bile Bombardment (targeted 8y poison puddles, not permanent Bleeding), Expel (rear ejection of Devoured players), and Flame Wreath (6s 18y baited/stunnable fire puddle). Flagged unconfirmed Paralysis (Cetus), Infirmity (Sawtooth), and Death Ray / Impure Pulse (XIVAPI 5189-5190). All flagged covers gaps, new detail cards, and diagrams applied.',
+      'Cross-checked against Console Games Wiki, Akurosia, XIVAPI v2, FF14 UA Wiki, Fandom, and JP Lodestone guides (Gamer Escape and HuijiWiki blocked automated fetches). Clarified all 8 gap/misattributed entries: Hydrocannon (instant 22y MT line), Feeding Call (Hydrocore barrier split, not Hybodus Pup), Mean Thrash (2.5s 6y rear cone + KB), Rootstorm (arena-wide Unwilling Host expel + 100%-growth enrage), Malaise + Bile Bombardment (targeted 8y poison puddles, not permanent Bleeding), Expel (rear ejection of Devoured players), and Flame Wreath (6s 18y baited/stunnable fire puddle). Flagged unconfirmed Paralysis (Cetus), Infirmity (Sawtooth), and Death Ray / Impure Pulse (XIVAPI 5189-5190). All flagged covers gaps, new detail cards, and diagrams applied. The Codex audit added 5 entries for the ventilator on 2026-12-02. Exact responses for the remaining log-only casts are unverified.',
   },
   encounters: [
     {
@@ -66,6 +75,25 @@ export const voidArkMoveset: Moveset = {
         { name: 'Hydrocore', kind: 'add', effect: 'Traps one party inside a central barrier while casting Water; guarded by Vulnerability Down.', sources: [CW, AK], covers: 'hydrocore' },
         { name: 'Hydrosphere', kind: 'add', effect: 'Four outside adds tethered to Hydrocore granting Vulnerability Down stacks.', sources: [CW, AK], covers: 'hydrocore' },
         { name: 'Throttle & Hydroburst', kind: 'enrage', effect: 'Barrier-trapped players suffer Throttle (28–45s fatal countdown) and Hydroburst wipes the raid if Hydrocore is not killed in time.', sources: [AK, XIV], covers: 'hydrocore', lethal: true },
+      ],
+    },
+    {
+      encounterId: 'forward-port-ventilator',
+      entries: [
+        { name: 'Teredo Moth', kind: 'add', effect: 'One of the first enemies roaming the ventilator.', sources: [CW, GE], covers: 'ark-morbol' },
+        { name: 'Teredo Worm', kind: 'add', effect: 'One of the first enemies roaming the ventilator.', sources: [CW, GE], covers: 'ark-morbol' },
+        { name: "The Pagan's Knot", kind: 'add', effect: 'Plants appear between sections and must be prioritized.', sources: [CW, GE], covers: 'ventilation' },
+        { name: 'Venom Burst', kind: 'cast', effect: 'A surviving Knot casts this and transforms into a Vine, poisoning the room.', sources: [GE], covers: 'ventilation' },
+        { name: "The Pagan's Vine", kind: 'add', effect: 'The plant left after a Knot finishes Venom Burst.', sources: [CW, GE], covers: 'ventilation' },
+        { name: 'Void Taint', kind: 'debuff', effect: 'Airborne poison can be cleared using a ready ventilation pad.', sources: [GE, LOD], covers: 'ventilation' },
+        { name: 'Ventilation pads', kind: 'arena', effect: 'Each section has a pad that clears the poison when active.', sources: [CW, GE], covers: 'ventilation' },
+        { name: 'Electrified pads', kind: 'arena', effect: 'Pads become hazardous after use and show static.', sources: [CW, GE], lethal: true, covers: 'ventilation' },
+        { name: 'Ark Morbol', kind: 'add', effect: 'Morbols join the ventilator fight after the first enemies.', sources: [CW, GE], covers: 'ark-morbol' },
+        { name: 'Poison Dust', kind: 'cast', effect: 'Logged Teredo Moth attack.', sources: [AK] },
+        { name: 'Venom Puff', kind: 'cast', effect: 'Area attack from a Pagan’s Knot.', sources: [AK] },
+        { name: 'Wallop', kind: 'cast', effect: 'Area attack from a Pagan’s Vine.', sources: [AK] },
+        { name: 'Clearout', kind: 'cast', effect: 'Logged Pagan’s Vine attack.', sources: [AK] },
+        { name: 'Bad Breath', kind: 'cast', effect: 'Ark Morbol uses its status-inflicting frontal attack.', sources: [AK], covers: 'ark-morbol' },
       ],
     },
     {

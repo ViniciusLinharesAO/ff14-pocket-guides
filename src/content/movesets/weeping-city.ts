@@ -1,16 +1,25 @@
 import type { Moveset } from '../moveset';
+import type { Source } from '../types';
 
 const CW = 'https://ffxiv.consolegameswiki.com/wiki/The_Weeping_City_of_Mhach';
 const AK = 'https://ffxivguide.akurosia.org/hw/the-weeping-city-of-mhach.html';
 const XIV = 'https://v2.xivapi.com/api/search?sheets=Action&query=Name~%22Mega%20Death%22&fields=Name';
 const CB = 'https://raw.githubusercontent.com/OverlayPlugin/cactbot/main/ui/raidboss/data/03-hw/alliance/weeping_city.ts';
 const researchedOn = '2026-11-30';
+const GE = 'https://ffxiv.gamerescape.com/wiki/The_Weeping_City_of_Mhach';
+const CQ = 'https://cavendishquests.wordpress.com/instances/alliance-raids/heavensward/';
+
+export const weepingCityInterludeSources: Source[] = [
+  { title: 'The Weeping City of Mhach — Gamer Escape', url: GE, supports: 'Headstone side-room adds and Flaring Epigraph shield buttons.', accessed: '2026-12-02' },
+  { title: 'Shadow of Mhach — Cavendish Quests', url: CQ, supports: 'Firsthand notes on Void Fire and the shield in the Security Corridor.', accessed: '2026-12-02' },
+];
 
 export const weepingCityMoveset: Moveset = {
   dutyId: 'weeping-city',
   difficulty: 'normal',
   researchedOn,
   sources: [
+    ...weepingCityInterludeSources,
     {
       title: 'Console Games Wiki — The Weeping City of Mhach',
       url: CW,
@@ -39,13 +48,13 @@ export const weepingCityMoveset: Moveset = {
   sourceGap:
     'Gamer Escape and Final Fantasy Wiki returned HTTP 403 to automated fetches; Akurōsia combat data, Cactbot raidboss triggers, and XIVAPI v2 corroborated Console Games Wiki. Exact Lurking Lock spawn triggers/timing remain unconfirmed in prose guides and are flagged in the card.',
   audit: {
-    on: '2026-11-30',
-    by: 'Antigravity independent moveset-auditor subagent',
+    on: '2026-12-02',
+    by: 'Antigravity independent moveset-auditor subagent (bosses), Codex moveset_audit subagent (interlude)',
     method: 'subagent',
-    encounters: ['arachne-eve', 'forgall', 'ozma', 'calofisteri'],
-    added: 8,
+    encounters: ['arachne-eve', 'forgall', 'headstone', 'ozma', 'calofisteri'],
+    added: 13,
     notes:
-      "Verified against CGW, Akurosia, XIVAPI v2, and Cactbot. Added 8 missing casts/adds/debuffs across arachne-eve (Skittering Spider/Spider Thread, The Widow's Embrace), forgall (Fire, Void Fire IV/Sweet Steel, Mow/Voidblood), and ozma (Aethernova, Ozmashade red spread markers, Pyramid splash Bleeding). Clarified calofisteri gap entries (Aura Burst 60y raidwide, Mana Drain intermission transition, Lurking Lock/Graft 5y 3s circle AoE with spawn timing unconfirmed in prose guides). All flagged covers gaps and Calofisteri detail cards updated.",
+      "Verified against CGW, Akurosia, XIVAPI v2, and Cactbot. Added 8 missing casts/adds/debuffs across arachne-eve (Skittering Spider/Spider Thread, The Widow's Embrace), forgall (Fire, Void Fire IV/Sweet Steel, Mow/Voidblood), and ozma (Aethernova, Ozmashade red spread markers, Pyramid splash Bleeding). Clarified calofisteri gap entries (Aura Burst 60y raidwide, Mana Drain intermission transition, Lurking Lock/Graft 5y 3s circle AoE with spawn timing unconfirmed in prose guides). All flagged covers gaps and Calofisteri detail cards updated. The Codex audit added 5 entries for Headstone on 2026-12-02. Exact responses for the remaining log-only casts are unverified.",
   },
   encounters: [
     {
@@ -86,6 +95,22 @@ export const weepingCityMoveset: Moveset = {
         { name: 'Mega Death', kind: 'cast', effect: 'Phase 3 instant-kill wipe for anyone lacking Gradual Zombification or Zombification.', sources: [CW, AK], covers: 'mega-death', lethal: true },
         { name: 'Dark Eruption', kind: 'cast', effect: 'Orange target markers drop fire puddles.', sources: [CW, AK], covers: 'dark-eruption' },
         { name: 'Hell Wind', kind: 'cast', effect: 'Phase 3 roomwide dropping everyone to critically low HP.', sources: [CW, AK], covers: 'hell-wind' },
+      ],
+    },
+    {
+      encounterId: 'headstone',
+      entries: [
+        { name: 'Security Corridor split', kind: 'transition', effect: 'Parties take three platforms. Walls separate the side groups while their adds are alive.', sources: [CW, GE], covers: 'void-fire' },
+        { name: 'Void Fire', kind: 'add', effect: 'Fire adds appear in the side rooms and must be destroyed before Big Burst.', sources: [CW, CQ], covers: 'void-fire' },
+        { name: 'Big Burst', kind: 'cast', effect: 'The side-room Void Fire charges a damaging burst.', sources: [CW], covers: 'void-fire' },
+        { name: 'Parthenope', kind: 'add', effect: 'The side-room enemies must die to bring down the separating walls.', sources: [CW, GE], covers: 'void-fire' },
+        { name: 'Shield buttons', kind: 'arena', effect: 'Three circles need a player each to activate the central shield.', sources: [CW, GE], covers: 'flaring-epigraph' },
+        { name: 'Flaring Epigraph', kind: 'cast', effect: 'The alliance must shelter under the shield in the middle.', sources: [CW, GE, CQ], lethal: true, covers: 'flaring-epigraph' },
+        { name: 'Epigraph', kind: 'cast', effect: 'Logged Headstone AoE.', sources: [AK] },
+        { name: 'Fiery Epigraph', kind: 'cast', effect: 'Logged targeted Headstone hit.', sources: [AK] },
+        { name: 'Trembling Epigraph', kind: 'cast', effect: 'Logged Headstone AoE.', sources: [AK] },
+        { name: 'Murderous Shriek', kind: 'cast', effect: 'Logged Parthenope AoE.', sources: [AK] },
+        { name: 'Tail Slap', kind: 'cast', effect: 'Logged Parthenope attack.', sources: [AK] },
       ],
     },
     {
