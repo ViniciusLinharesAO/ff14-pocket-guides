@@ -44,7 +44,8 @@ const guide: Guide = {
     },
   ],
   validation: {
-    status: 'pending-review',
+    status: 'approved',
+    reviewedBy: 'rannieryjesuino',
     aiAssisted: true,
     patchVerified: null,
     researchedOn,
