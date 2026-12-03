@@ -15,6 +15,7 @@ export type ArtTheme =
   | 'void-ark'
   | 'weeping-city'
   | 'dun-scaith'
+  | 'alexander'
   | 'asphodelos'
   | 'dancing-plague'
   | 'uwu'
@@ -29,6 +30,9 @@ export function artFor(dutyId: string, type: DutyType): ArtTheme {
     'void-ark': 'void-ark',
     'weeping-city': 'weeping-city',
     'dun-scaith': 'dun-scaith',
+    'alexander-1': 'alexander',
+    'alexander-2': 'alexander',
+    'alexander-3': 'alexander',
     'asphodelos-1': 'asphodelos',
     'dancing-plague': 'dancing-plague',
     uwu: 'uwu',
@@ -51,6 +55,7 @@ const palettes: Record<ArtTheme, Palette> = {
   'void-ark': { sky: ['#08121b', '#264b59'], far: '#132834', near: '#070f16', glow: '#7de8c7' },
   'weeping-city': { sky: ['#100d1c', '#3d2e4c'], far: '#221933', near: '#0b0812', glow: '#e0b96a' },
   'dun-scaith': { sky: ['#0b0a1c', '#3d2a6b'], far: '#241b45', near: '#0a0816', glow: '#b89bff' },
+  alexander: { sky: ['#141008', '#523b18'], far: '#2c200d', near: '#110c05', glow: '#f3c66a' },
   asphodelos: { sky: ['#1a0710', '#7a1f3a'], far: '#3c1022', near: '#12040a', glow: '#ffb15c' },
   'dancing-plague': { sky: ['#06142a', '#1c5c6e'], far: '#0f3443', near: '#051019', glow: '#9ff2ff' },
   uwu: { sky: ['#0d1a14', '#5a2a12'], far: '#2b2f1d', near: '#0d0f0a', glow: '#ffcf6b' },
@@ -236,6 +241,26 @@ function Scene({ theme, p, glow }: { theme: ArtTheme; p: Palette; glow: string }
             <rect x="207" y="104" width="3" height="6" />
           </g>
           <Motes color="#d9ccff" seed={7} n={18} />
+        </g>
+      );
+    case 'alexander':
+      return (
+        <g>
+          {/* brass steamworks & interlocking clockwork rings */}
+          <circle cx="200" cy="64" r="78" fill={glow} />
+          <g stroke={p.glow} fill="none" opacity="0.4">
+            <circle cx="200" cy="70" r="36" strokeWidth="6" strokeDasharray="10 6" />
+            <circle cx="200" cy="70" r="24" strokeWidth="2.5" />
+            <circle cx="132" cy="86" r="20" strokeWidth="4" strokeDasharray="7 5" />
+            <circle cx="270" cy="88" r="18" strokeWidth="4" strokeDasharray="6 5" />
+          </g>
+          <path d="M0 126 V70 L56 54 L104 82 L152 62 L200 44 L248 62 L296 82 L344 54 L400 70 V126Z" fill={p.far} />
+          <g fill={p.near}>
+            <rect x="78" y="88" width="16" height="72" />
+            <rect x="306" y="88" width="16" height="72" />
+            <path d="M0 134 Q100 120 200 132 T400 126 V160 H0Z" />
+          </g>
+          <Motes color="#ffe29c" seed={29} n={16} />
         </g>
       );
     case 'asphodelos':
