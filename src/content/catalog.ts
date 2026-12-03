@@ -256,6 +256,24 @@ export const duties: Duty[] = [
     ],
   },
 
+  {
+    id: 'ridorana-lighthouse',
+    type: 'alliance-raid',
+    expansion: 'sb',
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'The Ridorana Lighthouse',
+        shortName: 'Ridorana',
+        level: 70,
+        itemLevel: 335,
+        partySize: 24,
+        patch: '4.3',
+        roulettes: ['alliance-raids'],
+      },
+    ],
+  },
+
   // ── Normal raids (Alexander: Gordias) ──
   {
     id: 'alexander-1',
