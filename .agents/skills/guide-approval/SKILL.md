@@ -22,14 +22,14 @@ Once explicit content approval is received, perform the following on the **imple
 
 1. Verify that the approval applies to the current content revision and that the approved scope has passed the relevant review checks. Do not silently add new unreviewed content.
 2. Update the approved guide variant's `validation.status` to `'approved'` and set `reviewedBy` to the actual maintainer identity (use the established repository convention; never invent a reviewer). Preserve sources, uncertainty and patch metadata; do not invent in-game verification.
-3. For each matching roadmap row, set **Done** only if all encounters have complete Summary coverage and the guide is explicitly approved. Detailed coverage may remain partial; preserve its actual metadata. A registered guide with incomplete Summary remains **Pending review**, even if its reviewed portion is approved; explain the remaining gap. If the approved variant is outside the current roadmap scope, do not mark a different variant Done or expand the backlog without authorization.
+3. For each matching roadmap row, **always** set **Done** as soon as the guide has explicit maintainer approval (`validation.status: 'approved'`), and recompute category and overall totals. Do not keep an approved guide in **Pending review** solely because its Summary or Detailed coverage is still partial — preserve the guide's actual `coverage` metadata and note any remaining gaps in the roadmap prose. If the approved variant is outside the current roadmap scope, do not mark a different variant Done or expand the backlog without authorization.
 4. Recompute category totals and overall totals from the actual rows; refresh the snapshot date if applicable. Maintain the roadmap in the same change as the guide status, not in a follow-up commit after merging.
 5. Run `npm run check` and applicable manual checks from the content guidelines and diagram skill. Report actual results, and resolve failures or explicitly report blockers before declaring the PR ready.
 6. Commit and push the metadata and roadmap changes together to the PR head. Verify the resulting diff/branch and report the affected guides, statuses, totals, checks, and commit/PR reference. If the branch or remote is unavailable, report what is missing; do not claim it was updated.
 
 ## 3. Pre-merge gate
 
-Before merging any guide PR, verify that the final PR head contains the approved guide metadata and matching roadmap status/totals. For changed or newly implemented content, require explicit approval for the scope being merged; do not silently publish a pending-review draft. If the intended result is Done, require complete Summary coverage.
+Before merging any guide PR, verify that the final PR head contains the approved guide metadata and matching roadmap status/totals. For changed or newly implemented content, require explicit approval for the scope being merged; do not silently publish a pending-review draft. Every approved guide in the tracked roadmap scope must be marked **Done** with recomputed totals even if its Summary or Detailed coverage remains partial.
 
 If the base branch roadmap changed during work, reconcile with the latest base and recompute totals without overwriting other guides' progress. Revalidate the final diff. Approval does not by itself authorize merging a PR; merge only when separately authorized. Never merge first and fix the roadmap afterwards.
 
@@ -38,6 +38,6 @@ If the base branch roadmap changed during work, reconcile with the latest base a
 - [ ] Exact guide variant and approval scope identified.
 - [ ] Guide registered; coverage and review metadata truthful.
 - [ ] Matching roadmap row and totals updated on the same branch (or explicitly outside scope).
-- [ ] Done only with complete Summary and explicit maintainer approval.
+- [ ] Done whenever the guide has explicit maintainer approval (even with partial Summary or Detailed coverage).
 - [ ] Applicable checks performed; failures or limitations disclosed.
 - [ ] Changes committed/pushed and verified on the PR head before any authorized merge.

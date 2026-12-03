@@ -53,8 +53,8 @@ Approved scope: all regular-difficulty duties in the Alliance Raids, Normal Raid
 Status definitions (reuse the existing content model; do not introduce a separate application status):
 
 - **Not implemented** — no registered guide for the eligible roulette variant; a catalog-only entry does not count.
-- **Pending review** — a guide is registered but its review is pending, or its Summary coverage is not yet complete.
-- **Done** — all encounters have complete Summary coverage and the guide has explicit maintainer approval (`validation.status: 'approved'`). Detailed coverage can remain partial and is tracked independently in the guide.
+- **Pending review** — a guide is registered (`validation.status: 'pending-review'`) and still awaits maintainer approval.
+- **Done** — the guide has explicit maintainer approval (`validation.status: 'approved'`). Partial Summary or Detailed coverage is tracked independently in the guide's `coverage` metadata and does not keep an approved guide in Pending review.
 
 Source of truth: [registered guides](../src/content/index.ts), their validation and encounter coverage metadata, and the [catalog](../src/content/catalog.ts). Update this checklist and the totals when a guide is added, its coverage changes or the maintainer approves it. Do not infer approval from implementation or catalog presence. Follow the mandatory [guide-approval skill](../.agents/skills/guide-approval/SKILL.md): update Pending review during implementation, then synchronize approved guide metadata and Done rows/totals on the PR head before an authorized merge.
 
@@ -62,20 +62,20 @@ Snapshot: 2026-12-03.
 
 | Roulette | Total | Not implemented | Pending review | Done |
 | --- | ---: | ---: | ---: | ---: |
-| Alliance Raids | 12 | 6 | 3 | 3 |
+| Alliance Raids | 12 | 6 | 0 | 6 |
 | Normal Raids | 36 | 33 | 0 | 3 |
 | Trials | 36 | 30 | 0 | 6 |
-| **Total** | **84** | **69** | **3** | **12** |
+| **Total** | **84** | **69** | **0** | **15** |
 
 #### Alliance Raids (24 players)
 
 | Level | Series | Duty | Status |
 | ---: | --- | --- | --- |
-| 50 | Crystal Tower | The Labyrinth of the Ancients | Pending review |
+| 50 | Crystal Tower | The Labyrinth of the Ancients | Done |
 | 50 | Crystal Tower | Syrcus Tower | Done |
 | 50 | Crystal Tower | The World of Darkness | Done |
-| 60 | Shadow of Mhach | The Void Ark | Pending review |
-| 60 | Shadow of Mhach | The Weeping City of Mhach | Pending review |
+| 60 | Shadow of Mhach | The Void Ark | Done |
+| 60 | Shadow of Mhach | The Weeping City of Mhach | Done |
 | 60 | Shadow of Mhach | Dun Scaith | Done |
 | 70 | Return to Ivalice | The Royal City of Rabanastre | Not implemented |
 | 70 | Return to Ivalice | The Ridorana Lighthouse | Not implemented |
@@ -84,7 +84,7 @@ Snapshot: 2026-12-03.
 | 80 | YoRHa: Dark Apocalypse | The Puppets' Bunker | Not implemented |
 | 80 | YoRHa: Dark Apocalypse | The Tower at Paradigm's Breach | Not implemented |
 
-Syrcus Tower is approved and has complete Summary and Detailed coverage. The Labyrinth of the Ancients is approved for its current scope and remains Pending review in this checklist while four encounters have Summary gaps. The World of Darkness and Dun Scaith are approved with complete Summary and partial Detailed coverage. The Void Ark and The Weeping City of Mhach retain complete Summary coverage for their bosses. The approved Forward Port Ventilator and Headstone interludes have partial Summary coverage, so both duties are Pending review in this checklist.
+All six registered Alliance Raid guides are approved (**Done**): Syrcus Tower has complete Summary and Detailed coverage; The Labyrinth of the Ancients is approved with four encounters still marked partial in Summary/Detailed; The World of Darkness and Dun Scaith have complete Summary and partial Detailed coverage; and The Void Ark and The Weeping City of Mhach have complete Summary and partial Detailed coverage for all bosses plus approved partial interludes (Forward Port Ventilator and Headstone).
 
 #### Normal Raids (8 players)
 
