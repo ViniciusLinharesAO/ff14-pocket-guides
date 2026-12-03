@@ -27,6 +27,9 @@ describe('content validation', () => {
     const keys = guides.map((g) => `${g.dutyId}:${g.difficulty}`).sort();
     expect(keys).toEqual(
       [
+        'alexander-1:normal',
+        'alexander-2:normal',
+        'alexander-3:normal',
         'asphodelos-1:normal',
         'asphodelos-1:savage',
         'aurum-vale:normal',
@@ -164,6 +167,15 @@ describe('search', () => {
     expect(search("ram's voice").some((h) => h.kind === 'mechanic' && h.mechanic.id === 'rams-voice')).toBe(true);
   });
 
+  it('finds Alexander Gordias A1–A3 duties, bosses, and mechanics', () => {
+    expect(search('a1n')[0]?.duty.id).toBe('alexander-1');
+    expect(search('a2n')[0]?.duty.id).toBe('alexander-2');
+    expect(search('a3n')[0]?.duty.id).toBe('alexander-3');
+    expect(search('oppressor').some((h) => h.kind === 'boss' && h.duty.id === 'alexander-1')).toBe(true);
+    expect(search('living liquid').some((h) => h.kind === 'boss' && h.duty.id === 'alexander-3')).toBe(true);
+    expect(search('ferrofluid').some((h) => h.kind === 'mechanic' && h.mechanic.id === 'ferrofluid')).toBe(true);
+  });
+
   it('includes catalog-only duties', () => {
     expect(search('sastasha')[0]?.duty.id).toBe('sastasha');
   });
@@ -205,6 +217,14 @@ describe('catalog filter', () => {
       'aurum-vale', 'chimera', 'bowl-of-embers', 'howling-eye', 'navel', 'thornmarch',
       'syrcus-tower', 'labyrinth-of-the-ancients', 'world-of-darkness',
     ]);
+  });
+
+  it('lists the Alexander Gordias normal raid guides in Normal Raids', () => {
+    const rows = filterCatalog(duties, { roulette: 'normal-raids', withGuide: true }, none).filter((r) =>
+      r.duty.id.startsWith('alexander-'),
+    );
+    expect(rows.map((r) => r.key).sort()).toEqual(['alexander-1:normal', 'alexander-2:normal', 'alexander-3:normal']);
+    expect(rows.every((r) => r.variant.level === 60 && r.variant.partySize === 8)).toBe(true);
   });
 
   it('filters to unlocked duties only', () => {

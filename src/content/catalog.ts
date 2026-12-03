@@ -221,6 +221,62 @@ export const duties: Duty[] = [
     ],
   },
 
+  // ── Normal raids (Alexander: Gordias) ──
+  {
+    id: 'alexander-1',
+    type: 'normal-raid',
+    expansion: 'hw',
+    bosses: ['Faust', 'Oppressor', 'Oppressor 0.5'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'Alexander - The Fist of the Father',
+        shortName: 'A1N',
+        level: 60,
+        itemLevel: 170,
+        partySize: 8,
+        patch: '3.01',
+        roulettes: ['normal-raids'],
+      },
+    ],
+  },
+  {
+    id: 'alexander-2',
+    type: 'normal-raid',
+    expansion: 'hw',
+    bosses: ['Hangar 12 Gauntlet', 'Magitek Gobwidow G-IX', 'Jagd Doll'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'Alexander - The Cuff of the Father',
+        shortName: 'A2N',
+        level: 60,
+        itemLevel: 170,
+        partySize: 8,
+        patch: '3.01',
+        roulettes: ['normal-raids'],
+      },
+    ],
+  },
+  {
+    id: 'alexander-3',
+    type: 'normal-raid',
+    expansion: 'hw',
+    bosses: ['Living Liquid', 'Liquid Limb'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'Alexander - The Arm of the Father',
+        shortName: 'A3N',
+        level: 60,
+        itemLevel: 170,
+        partySize: 8,
+        patch: '3.01',
+        roulettes: ['normal-raids'],
+      },
+    ],
+  },
+
   // ── Normal raids (Pandæmonium: Asphodelos) ──
   ...(
     [
